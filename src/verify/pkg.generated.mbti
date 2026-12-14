@@ -1,0 +1,26 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonopt/verify"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitstack/moonopt/spec",
+}
+
+// Values
+pub fn verify_solution(@spec.OptModel, Array[Double], tol? : Double) -> VerifyReport
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct VerifyReport {
+  primal_feasible : Bool
+  max_bound_viol : Double
+  max_row_viol : Double
+  integrality_viol : Double
+  valid : Bool
+}
+
+// Type aliases
+
+// Traits

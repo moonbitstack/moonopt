@@ -1,0 +1,109 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonopt/spec"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct LinearConstraint {
+  name : String
+  terms : Array[LinearTerm]
+  op : RelOp
+  rhs : Double
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct LinearTerm {
+  var_id : Int32
+  coeff : Double
+}
+
+#derive(@debug.Debug)
+pub(all) struct OptModel {
+  sense : Sense
+  vars : Array[Var]
+  lin_obj : Array[Double]
+  quad_obj : Array[QuadTerm]
+  constraints : Array[LinearConstraint]
+  obj_offset : Double
+}
+pub fn OptModel::add_constraint(Self, String, Array[(Int32, Double)], RelOp, Double) -> Unit
+pub fn OptModel::add_quad_obj(Self, Int32, Int32, Double) -> Unit
+pub fn OptModel::add_var(Self, String, Double, Double, kind? : VarKind) -> Int32
+pub fn OptModel::eval_obj(Self, Array[Double]) -> Double
+pub fn OptModel::new(sense? : Sense) -> Self
+pub fn OptModel::set_linear_obj(Self, Array[Double]) -> Unit
+pub fn OptModel::set_obj_coeff(Self, Int32, Double) -> Unit
+
+#derive(Eq, @debug.Debug)
+pub(all) enum OptStatus {
+  Optimal
+  Infeasible
+  Unbounded
+  MaxIter
+  TimeLimit
+  Numerical
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct QuadTerm {
+  var_i : Int32
+  var_j : Int32
+  coeff : Double
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum RelOp {
+  Le
+  Eq
+  Ge
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum Sense {
+  Minimize
+  Maximize
+}
+
+#derive(@debug.Debug)
+pub(all) struct SolveOptions {
+  max_iter : Int32
+  max_nodes : Int32
+  tol : Double
+}
+pub fn SolveOptions::default() -> Self
+
+#derive(@debug.Debug)
+pub(all) struct SolveResult {
+  status : OptStatus
+  objective : Double
+  x : Array[Double]
+  iterations : Int32
+  nodes : Int32
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Var {
+  id : Int32
+  name : String
+  lb : Double
+  ub : Double
+  kind : VarKind
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum VarKind {
+  Continuous
+  Integer
+  Binary
+}
+
+// Type aliases
+
+// Traits

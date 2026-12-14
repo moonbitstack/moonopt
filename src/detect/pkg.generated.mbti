@@ -1,0 +1,36 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonopt/detect"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitstack/moonopt/spec",
+}
+
+// Values
+pub fn detect_problem(@spec.OptModel) -> ModelProfile
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct ModelProfile {
+  num_vars : Int32
+  num_int : Int32
+  num_bin : Int32
+  num_constraints : Int32
+  nnz : Int32
+  has_quad : Bool
+  problem_class : ProblemClass
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum ProblemClass {
+  LP
+  MILP
+  QP
+  MIQP
+}
+
+// Type aliases
+
+// Traits

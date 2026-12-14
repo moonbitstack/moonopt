@@ -1,0 +1,17 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonopt/pdhg"
+
+import {
+  "moonbitstack/moonopt/spec",
+}
+
+// Values
+pub fn solve_pdhg(Array[Double], Array[Array[Double]], Array[Double], Array[Double], Array[Double], max_iter? : Int32, tol? : Double) -> @spec.SolveResult
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

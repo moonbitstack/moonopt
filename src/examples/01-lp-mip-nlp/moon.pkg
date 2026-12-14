@@ -1,0 +1,7 @@
+import {
+  "moonbitstack/moonopt",
+  "moonbitstack/moonopt/spec",
+  "moonbitstack/moonopt/nlp",
+}
+
+pkgtype(kind: "executable")

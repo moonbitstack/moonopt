@@ -1,0 +1,20 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonopt/nlp"
+
+import {
+  "moonbitstack/moonopt/spec",
+  "moonbitstack/moonsym/expr",
+}
+
+// Values
+pub fn solve_bfgs((Array[Double]) -> Double, (Array[Double]) -> Array[Double], Array[Double], max_iter? : Int32, tol? : Double) -> @spec.SolveResult
+
+pub fn solve_symbolic_nlp(@expr.SymArena, @expr.ExprId, Array[String], Array[Double], max_iter? : Int32, tol? : Double) -> @spec.SolveResult
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

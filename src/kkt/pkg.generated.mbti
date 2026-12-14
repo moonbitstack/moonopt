@@ -1,0 +1,24 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonopt/kkt"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn check_lp_kkt(Array[Double], Array[Array[Double]], Array[Double], Array[Double], Array[Double], tol? : Double) -> KktReport
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct KktReport {
+  primal_res : Double
+  dual_res : Double
+  comp_slack : Double
+  valid : Bool
+}
+
+// Type aliases
+
+// Traits

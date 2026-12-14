@@ -1,0 +1,20 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonopt"
+
+import {
+  "moonbitstack/moonopt/spec",
+  "moonbitstack/moonopt/verify",
+}
+
+// Values
+pub fn solve(@spec.OptModel, options? : @spec.SolveOptions) -> @spec.SolveResult
+
+pub fn verify(@spec.OptModel, Array[Double], tol? : Double) -> @verify.VerifyReport
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

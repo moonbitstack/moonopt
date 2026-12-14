@@ -1,0 +1,19 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonopt/cp"
+
+import {
+  "moonbitstack/moonopt/spec",
+}
+
+// Values
+pub fn check_int_lin_sat(Array[(String, Int32, Int32)], Array[(Array[(String, Int32)], @spec.RelOp, Int32)]) -> Result[Bool, String]
+
+pub fn solve_cp_smt(StringView) -> Result[Array[String], String]
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

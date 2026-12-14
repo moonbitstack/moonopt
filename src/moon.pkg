@@ -1,0 +1,16 @@
+import {
+  "moonbitstack/moonopt/spec",
+  "moonbitstack/moonopt/detect",
+  "moonbitstack/moonopt/verify",
+  "moonbitstack/moonopt/simplex",
+  "moonbitstack/moonopt/mip",
+}
+
+import {
+  "moonbitstack/moonopt/kkt",
+  "moonbitstack/moonopt/pdhg",
+  "moonbitstack/moonopt/nlp",
+  "moonbitstack/moonopt/cp",
+  "moonbitstack/moonopt/bo",
+  "moonbitstack/moonsym/expr",
+} for "test"
