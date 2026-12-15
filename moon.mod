@@ -2,6 +2,14 @@ name = "moonbitstack/moonopt"
 
 version = "0.0.1"
 
+readme = "README.md"
+
+repository = "https://github.com/moonbitstack/moonopt"
+
+license = "Apache-2.0"
+
+description = "MoonBit moonopt library."
+
 source = "src"
 
 import {
