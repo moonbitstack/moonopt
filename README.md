@@ -29,3 +29,7 @@ test "readme quick start" {
   assert_eq(res.status, @spec.OptStatus::Optimal)
 }
 ```
+
+## Conformance
+
+- LP/MILP simplex/branch-and-bound and nonlinear optimization KKT/convergence invariants proved in `src/laws` (`moon prove src/laws`) and cross-checked against `scipy.optimize` (`scripts/verify_opt_ref.py`).
