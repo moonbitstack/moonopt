@@ -1653,8 +1653,8 @@ pre:hover::-webkit-scrollbar-thumb,
   }
 }
 
-/* monochrome logo: same ink as page text in both themes */
+/* logo: coloured mark on paper, pure white silhouette in dark theme */
 html[data-theme="dark"] .mast-brand img,
 html[data-theme="dark"] .df-brand img {
-  filter: brightness(0) invert(.93);
+  filter: brightness(0) invert(1);
 }

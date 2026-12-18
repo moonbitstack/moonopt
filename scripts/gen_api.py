@@ -33,13 +33,17 @@ VAR = re.compile(r"^\s+([A-Z]\w*)\s*(?:\([^)]*\))?\s*(?://\s*(.*))?$")
 
 def favicon_uri():
     logo = (DOCS / "assets" / "logo.svg").read_text(encoding="utf-8")
-    paths = re.findall(r"<path[^>]*/>", logo)
+    m = re.search(r"<defs>(.*?)</defs>", logo, re.S)
+    defs = m.group(1).strip() if m else ""
+    paths = "".join(re.findall(r"<path[^>]*/>", logo))
     svg = (
-        "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1024 1024'>"
-        "<style>@media (prefers-color-scheme:dark){path{fill:#ece8dc}}</style>"
-        + "".join(paths).replace('"', "'")
+        "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1024 1024'><defs>"
+        + defs.replace('"', "'")
+        + "<style>@media (prefers-color-scheme:dark){path{fill:#fff}}</style></defs>"
+        + paths.replace('"', "'")
         + "</svg>"
     )
+    svg = re.sub(r"\n\s*", "", svg)
     return "data:image/svg+xml," + urllib.parse.quote(svg, safe="'=:/")
 
 
