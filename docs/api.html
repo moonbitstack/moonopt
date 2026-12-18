@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>moonopt — API reference</title>
+<meta name="description" content="Complete public interface reference for the moonopt MoonBit mathematical optimisation suite, generated from package interfaces.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%201024%201024'%3E%3Cpath%20d='M896.02%20853.21H170.79V127.98c0-23.56-19.1-42.66-42.66-42.66s-42.66%2019.1-42.66%2042.66v767.89c0%2023.56%2019.1%2042.66%2042.66%2042.66h767.89c23.56%200%2042.66-19.1%2042.66-42.66%200-23.56-19.1-42.66-42.66-42.66z'%20fill='%230F967C'/%3E%3Cpath%20d='M282.13%20679.25c5.12%202.13%2011.09%203.41%2016.64%203.41%2016.64%200%2032.42-9.81%2039.24-26.02l28.16-65.7c82.33%20119.02%20220.98%20219.7%20444.52%20219.7%2023.47%200%2042.66-19.2%2042.66-42.66s-19.2-42.66-42.66-42.66c-226.1%200-343.42-113.9-403.57-229.51l29.86-69.96%2083.61%20111.77c8.54%2011.09%2021.33%2017.49%2036.27%2017.06%2014.08-0.85%2027.3-8.53%2034.55-20.9L714.28%20329l119.88-80.2c19.62-13.22%2025.17-39.67%2011.95-59.3-13.23-19.62-39.68-24.74-58.88-11.52L659.25%20263.3c-5.54%203.41-9.81%208.11-13.22%2013.22l-95.14%20159.12-90.01-119.88c-8.96-12.37-23.89-18.77-39.25-16.64-14.93%201.71-28.16%2011.52-34.13%2025.17l-24.75%2058.02c-19.62-70.82-21.33-124.99-21.33-126.28%200-23.46-19.2-42.66-42.66-42.66s-42.66%2019.2-42.66%2042.66c0%2054.61%2014.51%20147.18%2057.59%20241.03l-54.17%20125.85c-9.38%2021.78%200.86%2046.95%2022.61%2056.34z'%20fill='%23E5613A'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header class="doc-mast">
+  <div class="mast-in">
+    <a class="mast-brand" href="index.html"><img src="assets/logo.svg" alt="moonopt logo"><span><span class="wm">moonopt</span><small>Reference index</small></span></a>
+    <nav class="mast-nav" aria-label="Primary">
+      <a class="home-link" href="index.html" data-zh="主页">Home</a>
+      <a href="guide.html" data-zh="指南">Guide</a>
+      <a class="on" href="api.html" data-zh="参考">Reference</a>
+      <a href="workbench.html" data-zh="工作台">Workbench</a>
+      <a class="gh" href="https://github.com/moonbitstack/moonopt"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg><span>GitHub</span></a>
+    </nav>
+    <details class="edition">
+      <summary aria-label="Edition settings"><i></i><span data-zh="版式">Edition</span><span data-edition-state>system</span></summary>
+      <div class="edition-panel">
+        <fieldset>
+          <legend data-zh="主题">Theme</legend>
+          <div class="edition-opts">
+            <label><input type="radio" name="theme" value="system" data-theme-option checked><span data-zh="自动">System</span></label>
+            <label><input type="radio" name="theme" value="light" data-theme-option><span data-zh="浅色">Light</span></label>
+            <label><input type="radio" name="theme" value="dark" data-theme-option><span data-zh="深色">Dark</span></label>
+            <label><input type="radio" name="theme" value="scheduled" data-theme-option><span data-zh="07–19 日间">Scheduled</span></label>
+          </div>
+          <div class="edition-zone">
+            <label for="edition-tz" data-zh="时区">Zone</label>
+            <input id="edition-tz" data-zone-input list="tz-list" placeholder="Asia/Shanghai" autocomplete="off" spellcheck="false">
+            <datalist id="tz-list"><option value="UTC"></option><option value="Asia/Shanghai"></option><option value="Asia/Tokyo"></option><option value="Asia/Singapore"></option><option value="Europe/London"></option><option value="America/New_York"></option><option value="America/Los_Angeles"></option></datalist>
+          </div>
+          <p class="edition-note" data-zh="手动切换仅存于本次会话。定时模式按 07:00–19:00 视为日间。">Manual choices live in this session only. Scheduled treats 07:00–19:00 as day.</p>
+        </fieldset>
+        <fieldset>
+          <legend data-zh="语言">Language</legend>
+          <div class="edition-opts">
+            <label><input type="radio" name="lang" value="en" data-lang-option checked><span>English</span></label>
+            <label><input type="radio" name="lang" value="zh" data-lang-option><span>中文</span></label>
+          </div>
+        </fieldset>
+      </div>
+    </details>
+  </div>
+</header>
+
+<main class="doc-wrap">
+  <section class="doc-hero">
+    <div>
+      <div class="doc-kicker" data-zh="参考档案 · 生成自接口">Reference folio · generated from interfaces</div>
+      <h1 data-zh="每一个公开条目，逐项列出。">Every public entry, <em>listed once</em>.</h1>
+      <p class="lead" data-zh="本页由 scripts/gen_api.py 从各包的 pkg.generated.mbti 与源码中的文档注释确定性生成；CI 重跑后要求零差异。">This page is generated deterministically by <code>scripts/gen_api.py</code> from every package's <code>pkg.generated.mbti</code> and the <code>///</code> doc comments in source; CI reruns it and requires an empty diff.</p>
+      <div class="doc-meta">
+        <div><span data-zh="包">Packages</span><b>12</b></div>
+        <div><span data-zh="公开条目">Public entries</span><b>41</b></div>
+        <div><span data-zh="数据来源">Source</span><b>pkg.generated.mbti</b></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="api-tools">
+    <div class="api-search">
+      <label for="api-filter" data-zh="检索">Filter</label>
+      <input id="api-filter" type="search" placeholder="type a name, package or keyword…" aria-label="Filter API entries">
+    </div>
+    <span class="api-count" id="api-count">41 / 41 entries</span>
+  </div>
+
+  <div class="api-layout">
+    <aside class="api-toc" aria-label="Contents">
+      <div class="toc-title">Packages</div>
+      <a class="pkg" href="#moonopt-top">moonopt</a><a class="sub" href="#moonopt-solve">solve</a><a class="sub" href="#moonopt-verify">verify</a><a class="pkg" href="#spec-top">spec</a><a class="sub" href="#spec-linearconstraint">LinearConstraint</a><a class="sub" href="#spec-linearterm">LinearTerm</a><a class="sub" href="#spec-optmodel">OptModel</a><a class="sub" href="#spec-optstatus">OptStatus</a><a class="sub" href="#spec-quadterm">QuadTerm</a><a class="sub" href="#spec-relop">RelOp</a><a class="sub" href="#spec-sense">Sense</a><a class="sub" href="#spec-solveoptions">SolveOptions</a><a class="sub" href="#spec-solveresult">SolveResult</a><a class="sub" href="#spec-var">Var</a><a class="sub" href="#spec-varkind">VarKind</a><a class="pkg" href="#detect-top">detect</a><a class="sub" href="#detect-detect_problem">detect_problem</a><a class="sub" href="#detect-modelprofile">ModelProfile</a><a class="sub" href="#detect-problemclass">ProblemClass</a><a class="pkg" href="#kkt-top">kkt</a><a class="sub" href="#kkt-check_lp_kkt">check_lp_kkt</a><a class="sub" href="#kkt-kktreport">KktReport</a><a class="pkg" href="#verify-top">verify</a><a class="sub" href="#verify-verify_solution">verify_solution</a><a class="sub" href="#verify-verifyreport">VerifyReport</a><a class="pkg" href="#simplex-top">simplex</a><a class="sub" href="#simplex-solve_lp">solve_lp</a><a class="pkg" href="#pdhg-top">pdhg</a><a class="sub" href="#pdhg-solve_pdhg">solve_pdhg</a><a class="pkg" href="#mip-top">mip</a><a class="sub" href="#mip-solve_mip">solve_mip</a><a class="pkg" href="#nlp-top">nlp</a><a class="sub" href="#nlp-solve_bfgs">solve_bfgs</a><a class="sub" href="#nlp-solve_symbolic_nlp">solve_symbolic_nlp</a><a class="pkg" href="#cp-top">cp</a><a class="sub" href="#cp-check_int_lin_sat">check_int_lin_sat</a><a class="sub" href="#cp-solve_cp_smt">solve_cp_smt</a><a class="pkg" href="#bo-top">bo</a><a class="sub" href="#bo-solve_pso">solve_pso</a><a class="pkg" href="#laws-top">laws</a><a class="sub" href="#laws-law_box_bounds_order">law_box_bounds_order</a><a class="sub" href="#laws-law_branch_partition_covers">law_branch_partition_covers</a><a class="sub" href="#laws-law_duality_gap_nonneg">law_duality_gap_nonneg</a><a class="sub" href="#laws-law_slack_complementarity">law_slack_complementarity</a><a class="sub" href="#laws-law_step_clamped">law_step_clamped</a>
+    </aside>
+    <div>
+      <section class="api-pkg" id="moonopt-top">
+<div class="api-band"><h2>moonopt</h2><span class="route">moonbitstack/moonopt</span></div>
+<p class="api-intro">Root facade and turnkey entry points: solve a model and verify a returned point against the original model.</p>
+<div class="api-entry" data-name="moonopt solve" id="moonopt-solve">
+<h3><span class="kind">fn</span>solve</h3>
+<pre class="sig">pub fn solve(@spec.OptModel, options? : @spec.SolveOptions) -&gt; @spec.SolveResult</pre>
+<div class="doc"><p>Unified solver entry point: inspects <code>model</code> via <code>detect_problem</code>
+and routes to LP Simplex or MILP Branch-and-Bound.</p></div>
+</div>
+<div class="api-entry" data-name="moonopt verify" id="moonopt-verify">
+<h3><span class="kind">fn</span>verify</h3>
+<pre class="sig">pub fn verify(@spec.OptModel, Array[Double], tol? : Double) -&gt; @verify.VerifyReport</pre>
+<div class="doc"><p>Verify a returned point against the untouched original model with <code>tol</code> (default <code>1e-6</code>).</p></div>
+</div>
+</section>
+<section class="api-pkg" id="spec-top">
+<div class="api-band"><h2>spec</h2><span class="route">moonbitstack/moonopt/spec</span></div>
+<p class="api-intro">The contract: variables, linear and quadratic terms, constraints, model container, options, result record and termination status.</p>
+<div class="api-entry" data-name="spec LinearConstraint" id="spec-linearconstraint">
+<h3><span class="kind struct">struct</span>LinearConstraint</h3>
+<div class="doc"><p>A named linear constraint <code>terms op rhs</code>.</p></div>
+<pre class="sig">pub(all) struct LinearConstraint {</pre>
+<ul class="variants"><li>name : String</li><li>terms : Array[LinearTerm]</li><li>op : RelOp</li><li>rhs : Double</li></ul>
+<div class="doc"><p>This type derives <code>Eq</code>, <code>Debug</code>.</p></div>
+<div class="api-entry" data-name="spec LinearTerm" id="spec-linearterm">
+<h3><span class="kind struct">struct</span>LinearTerm</h3>
+<div class="doc"><p>One <code>coeff * x[var_id]</code> term in a linear constraint.</p></div>
+<pre class="sig">pub(all) struct LinearTerm {</pre>
+<ul class="variants"><li>var_id : Int32</li><li>coeff : Double</li></ul>
+<div class="doc"><p>This type derives <code>Eq</code>, <code>Debug</code>.</p></div>
+<div class="api-entry" data-name="spec OptModel" id="spec-optmodel">
+<h3><span class="kind struct">struct</span>OptModel</h3>
+<div class="doc"><p>Mutable optimisation model: variables, objective and linear constraints.</p></div>
+<pre class="sig">pub(all) struct OptModel {</pre>
+<ul class="variants"><li>sense : Sense</li><li>vars : Array[Var]</li><li>lin_obj : Array[Double]</li><li>quad_obj : Array[QuadTerm]</li><li>constraints : Array[LinearConstraint]</li><li>obj_offset : Double</li></ul>
+<div class="doc"><p>This type derives <code>Debug</code>.</p></div>
+<div class="api-entry" data-name="spec OptModel::add_constraint" id="spec-optmodel-add_constraint">
+<h3><span class="kind">method</span>OptModel::add_constraint</h3>
+<pre class="sig">pub fn OptModel::add_constraint(Self, String, Array[(Int32, Double)], RelOp, Double) -&gt; Unit</pre>
+<div class="doc"><p>Add a named linear constraint <code>sum(coeff * x[var_id]) op rhs</code>.</p></div>
+</div>
+<div class="api-entry" data-name="spec OptModel::add_quad_obj" id="spec-optmodel-add_quad_obj">
+<h3><span class="kind">method</span>OptModel::add_quad_obj</h3>
+<pre class="sig">pub fn OptModel::add_quad_obj(Self, Int32, Int32, Double) -&gt; Unit</pre>
+<div class="doc"><p>Add <code>coeff * x_i * x_j</code> to the quadratic objective.</p></div>
+</div>
+<div class="api-entry" data-name="spec OptModel::add_var" id="spec-optmodel-add_var">
+<h3><span class="kind">method</span>OptModel::add_var</h3>
+<pre class="sig">pub fn OptModel::add_var(Self, String, Double, Double, kind? : VarKind) -&gt; Int32</pre>
+<div class="doc"><p>Append a variable named <code>name</code> with bounds <code>[lb, ub]</code> and optional kind (continuous by default); returns its index.</p></div>
+</div>
+<div class="api-entry" data-name="spec OptModel::eval_obj" id="spec-optmodel-eval_obj">
+<h3><span class="kind">method</span>OptModel::eval_obj</h3>
+<pre class="sig">pub fn OptModel::eval_obj(Self, Array[Double]) -&gt; Double</pre>
+<div class="doc"><p>Evaluate the objective at <code>x</code>: linear terms, offset and each quadratic term with its 0.5 factor.</p></div>
+</div>
+<div class="api-entry" data-name="spec OptModel::new" id="spec-optmodel-new">
+<h3><span class="kind">method</span>OptModel::new</h3>
+<pre class="sig">pub fn OptModel::new(sense? : Sense) -&gt; Self</pre>
+<div class="doc"><p>Create an empty model with the requested optimisation sense (minimise by default).</p></div>
+</div>
+<div class="api-entry" data-name="spec OptModel::set_linear_obj" id="spec-optmodel-set_linear_obj">
+<h3><span class="kind">method</span>OptModel::set_linear_obj</h3>
+<pre class="sig">pub fn OptModel::set_linear_obj(Self, Array[Double]) -&gt; Unit</pre>
+<div class="doc"><p>Replace the linear objective vector with <code>coeffs</code>.</p></div>
+</div>
+<div class="api-entry" data-name="spec OptModel::set_obj_coeff" id="spec-optmodel-set_obj_coeff">
+<h3><span class="kind">method</span>OptModel::set_obj_coeff</h3>
+<pre class="sig">pub fn OptModel::set_obj_coeff(Self, Int32, Double) -&gt; Unit</pre>
+<div class="doc"><p>Set a single linear objective coefficient <code>coeff</code> at variable <code>j</code>.</p></div>
+</div>
+<div class="api-entry" data-name="spec OptStatus" id="spec-optstatus">
+<h3><span class="kind enum">enum</span>OptStatus</h3>
+<div class="doc"><p>Termination status reported by a solver.</p></div>
+<pre class="sig">pub(all) enum OptStatus {</pre>
+<ul class="variants"><li>Optimal</li><li>Infeasible</li><li>Unbounded</li><li>MaxIter</li><li>TimeLimit</li><li>Numerical</li></ul>
+<div class="doc"><p>This type derives <code>Eq</code>, <code>Debug</code>.</p></div>
+<div class="api-entry" data-name="spec QuadTerm" id="spec-quadterm">
+<h3><span class="kind struct">struct</span>QuadTerm</h3>
+<div class="doc"><p>One quadratic objective term <code>coeff * x[var_i] * x[var_j]</code>.</p></div>
+<pre class="sig">pub(all) struct QuadTerm {</pre>
+<ul class="variants"><li>var_i : Int32</li><li>var_j : Int32</li><li>coeff : Double</li></ul>
+<div class="doc"><p>This type derives <code>Eq</code>, <code>Debug</code>.</p></div>
+<div class="api-entry" data-name="spec RelOp" id="spec-relop">
+<h3><span class="kind enum">enum</span>RelOp</h3>
+<div class="doc"><p>Relation between a linear expression and its right-hand side.</p></div>
+<pre class="sig">pub(all) enum RelOp {</pre>
+<ul class="variants"><li>Le</li><li>Eq</li><li>Ge</li></ul>
+<div class="doc"><p>This type derives <code>Eq</code>, <code>Debug</code>.</p></div>
+<div class="api-entry" data-name="spec Sense" id="spec-sense">
+<h3><span class="kind enum">enum</span>Sense</h3>
+<div class="doc"><p>Optimisation direction: minimise or maximise the objective.</p></div>
+<pre class="sig">pub(all) enum Sense {</pre>
+<ul class="variants"><li>Minimize</li><li>Maximize</li></ul>
+<div class="doc"><p>This type derives <code>Eq</code>, <code>Debug</code>.</p></div>
+<div class="api-entry" data-name="spec SolveOptions" id="spec-solveoptions">
+<h3><span class="kind struct">struct</span>SolveOptions</h3>
+<div class="doc"><p>Solver budget and tolerance overrides.</p></div>
+<pre class="sig">pub(all) struct SolveOptions {</pre>
+<ul class="variants"><li>max_iter : Int32</li><li>max_nodes : Int32</li><li>tol : Double</li></ul>
+<div class="doc"><p>This type derives <code>Debug</code>.</p></div>
+<div class="api-entry" data-name="spec SolveOptions::default" id="spec-solveoptions-default">
+<h3><span class="kind">method</span>SolveOptions::default</h3>
+<pre class="sig">pub fn SolveOptions::default() -&gt; Self</pre>
+<div class="doc"><p>Default options: 2000 iterations, 2000 nodes and <code>1e-8</code> tolerance.</p></div>
+</div>
+<div class="api-entry" data-name="spec SolveResult" id="spec-solveresult">
+<h3><span class="kind struct">struct</span>SolveResult</h3>
+<div class="doc"><p>Point, objective value and work counters returned by a solver.</p></div>
+<pre class="sig">pub(all) struct SolveResult {</pre>
+<ul class="variants"><li>status : OptStatus</li><li>objective : Double</li><li>x : Array[Double]</li><li>iterations : Int32</li><li>nodes : Int32</li></ul>
+<div class="doc"><p>This type derives <code>Debug</code>.</p></div>
+<div class="api-entry" data-name="spec Var" id="spec-var">
+<h3><span class="kind struct">struct</span>Var</h3>
+<div class="doc"><p>A named decision variable with bounds <code>[lb, ub]</code> and kind.</p></div>
+<pre class="sig">pub(all) struct Var {</pre>
+<ul class="variants"><li>id : Int32</li><li>name : String</li><li>lb : Double</li><li>ub : Double</li><li>kind : VarKind</li></ul>
+<div class="doc"><p>This type derives <code>Eq</code>, <code>Debug</code>.</p></div>
+<div class="api-entry" data-name="spec VarKind" id="spec-varkind">
+<h3><span class="kind enum">enum</span>VarKind</h3>
+<div class="doc"><p>Storage class of a model variable.</p></div>
+<pre class="sig">pub(all) enum VarKind {</pre>
+<ul class="variants"><li>Continuous</li><li>Integer</li><li>Binary</li></ul>
+<div class="doc"><p>This type derives <code>Eq</code>, <code>Debug</code>.</p></div>
+</section>
+<section class="api-pkg" id="detect-top">
+<div class="api-band"><h2>detect</h2><span class="route">moonbitstack/moonopt/detect</span></div>
+<p class="api-intro">Structural fingerprinting that classifies a model as LP, MILP, QP or MIQP before routing.</p>
+<div class="api-entry" data-name="detect detect_problem" id="detect-detect_problem">
+<h3><span class="kind">fn</span>detect_problem</h3>
+<pre class="sig">pub fn detect_problem(@spec.OptModel) -&gt; ModelProfile</pre>
+<div class="doc"><p>Inspect a model and classify it as LP, MILP, QP or MIQP.</p></div>
+</div>
+<div class="api-entry" data-name="detect ModelProfile" id="detect-modelprofile">
+<h3><span class="kind struct">struct</span>ModelProfile</h3>
+<div class="doc"><p>Structural fingerprint: dimensions, non-zeros, quadratic flag and class.</p></div>
+<pre class="sig">pub(all) struct ModelProfile {</pre>
+<ul class="variants"><li>num_vars : Int32</li><li>num_int : Int32</li><li>num_bin : Int32</li><li>num_constraints : Int32</li><li>nnz : Int32</li><li>has_quad : Bool</li><li>problem_class : ProblemClass</li></ul>
+<div class="doc"><p>This type derives <code>Eq</code>, <code>Debug</code>.</p></div>
+<div class="api-entry" data-name="detect ProblemClass" id="detect-problemclass">
+<h3><span class="kind enum">enum</span>ProblemClass</h3>
+<div class="doc"><p>Coarse model class detected from variable kinds and quadratic terms.</p></div>
+<pre class="sig">pub(all) enum ProblemClass {</pre>
+<ul class="variants"><li>LP</li><li>MILP</li><li>QP</li><li>MIQP</li></ul>
+<div class="doc"><p>This type derives <code>Eq</code>, <code>Debug</code>.</p></div>
+</section>
+<section class="api-pkg" id="kkt-top">
+<div class="api-band"><h2>kkt</h2><span class="route">moonbitstack/moonopt/kkt</span></div>
+<p class="api-intro">KKT residual checks for linear programs: primal feasibility, dual feasibility and complementary slackness.</p>
+<div class="api-entry" data-name="kkt check_lp_kkt" id="kkt-check_lp_kkt">
+<h3><span class="kind">fn</span>check_lp_kkt</h3>
+<pre class="sig">pub fn check_lp_kkt(Array[Double], Array[Array[Double]], Array[Double], Array[Double], Array[Double], tol? : Double) -&gt; KktReport</pre>
+<div class="doc"><p>Check KKT optimality for standard-form LP: min c^T x s.t. A x &lt;= b, x &gt;= 0.
+Dual multipliers y &gt;= 0, dual slack s = c + A^T y &gt;= 0.</p></div>
+</div>
+<div class="api-entry" data-name="kkt KktReport" id="kkt-kktreport">
+<h3><span class="kind struct">struct</span>KktReport</h3>
+<div class="doc"><p>Residuals from the LP KKT check: primal, dual and complementarity slackness.</p></div>
+<pre class="sig">pub(all) struct KktReport {</pre>
+<ul class="variants"><li>primal_res : Double</li><li>dual_res : Double</li><li>comp_slack : Double</li><li>valid : Bool</li></ul>
+<div class="doc"><p>This type derives <code>Eq</code>, <code>Debug</code>.</p></div>
+</section>
+<section class="api-pkg" id="verify-top">
+<div class="api-band"><h2>verify</h2><span class="route">moonbitstack/moonopt/verify</span></div>
+<p class="api-intro">Independent substitution of a candidate point back into the untouched original model.</p>
+<div class="api-entry" data-name="verify verify_solution" id="verify-verify_solution">
+<h3><span class="kind">fn</span>verify_solution</h3>
+<pre class="sig">pub fn verify_solution(@spec.OptModel, Array[Double], tol? : Double) -&gt; VerifyReport</pre>
+<div class="doc"><p>Substitute <code>x</code> into <code>model</code> and measure bound, row and integrality violations.</p></div>
+</div>
+<div class="api-entry" data-name="verify VerifyReport" id="verify-verifyreport">
+<h3><span class="kind struct">struct</span>VerifyReport</h3>
+<div class="doc"><p>Original-model feasibility report measured on a candidate point.</p></div>
+<pre class="sig">pub(all) struct VerifyReport {</pre>
+<ul class="variants"><li>primal_feasible : Bool</li><li>max_bound_viol : Double</li><li>max_row_viol : Double</li><li>integrality_viol : Double</li><li>valid : Bool</li></ul>
+<div class="doc"><p>This type derives <code>Eq</code>, <code>Debug</code>.</p></div>
+</section>
+<section class="api-pkg" id="simplex-top">
+<div class="api-band"><h2>simplex</h2><span class="route">moonbitstack/moonopt/simplex</span></div>
+<p class="api-intro">Revised two-phase simplex solver for linear programs with equality, inequality and ranged bounds.</p>
+<div class="api-entry" data-name="simplex solve_lp" id="simplex-solve_lp">
+<h3><span class="kind">fn</span>solve_lp</h3>
+<pre class="sig">pub fn solve_lp(@spec.OptModel, max_iter? : Int32, tol? : Double) -&gt; @spec.SolveResult</pre>
+<div class="doc"><p>Solve a linear program with the revised two-phase simplex method.</p></div>
+</div>
+</section>
+<section class="api-pkg" id="pdhg-top">
+<div class="api-band"><h2>pdhg</h2><span class="route">moonbitstack/moonopt/pdhg</span></div>
+<p class="api-intro">First-order Chambolle-Pock primal-dual hybrid gradient method for box-constrained linear programs.</p>
+<div class="api-entry" data-name="pdhg solve_pdhg" id="pdhg-solve_pdhg">
+<h3><span class="kind">fn</span>solve_pdhg</h3>
+<pre class="sig">pub fn solve_pdhg(Array[Double], Array[Array[Double]], Array[Double], Array[Double], Array[Double], max_iter? : Int32, tol? : Double) -&gt; @spec.SolveResult</pre>
+<div class="doc"><p>First-order Primal-Dual Hybrid Gradient (PDHG / Chambolle-Pock)
+for min c^T x s.t. A x &lt;= b, lb &lt;= x &lt;= ub.</p></div>
+</div>
+</section>
+<section class="api-pkg" id="mip-top">
+<div class="api-band"><h2>mip</h2><span class="route">moonbitstack/moonopt/mip</span></div>
+<p class="api-intro">Depth-first branch-and-bound solver for mixed-integer linear programs.</p>
+<div class="api-entry" data-name="mip solve_mip" id="mip-solve_mip">
+<h3><span class="kind">fn</span>solve_mip</h3>
+<pre class="sig">pub fn solve_mip(@spec.OptModel, max_nodes? : Int32, tol? : Double) -&gt; @spec.SolveResult</pre>
+<div class="doc"><p>Solve a mixed-integer linear program with depth-first branch-and-bound.</p></div>
+</div>
+</section>
+<section class="api-pkg" id="nlp-top">
+<div class="api-band"><h2>nlp</h2><span class="route">moonbitstack/moonopt/nlp</span></div>
+<p class="api-intro">Derivative-supplied BFGS and symbolic-autodiff nonlinear solvers built on `moonsym`.</p>
+<div class="api-entry" data-name="nlp solve_bfgs" id="nlp-solve_bfgs">
+<h3><span class="kind">fn</span>solve_bfgs</h3>
+<pre class="sig">pub fn solve_bfgs((Array[Double]) -&gt; Double, (Array[Double]) -&gt; Array[Double], Array[Double], max_iter? : Int32, tol? : Double) -&gt; @spec.SolveResult</pre>
+<div class="doc"><p>BFGS quasi-Newton solver with Armijo backtracking line search.</p></div>
+</div>
+<div class="api-entry" data-name="nlp solve_symbolic_nlp" id="nlp-solve_symbolic_nlp">
+<h3><span class="kind">fn</span>solve_symbolic_nlp</h3>
+<pre class="sig">pub fn solve_symbolic_nlp(@expr.SymArena, @expr.ExprId, Array[String], Array[Double], max_iter? : Int32, tol? : Double) -&gt; @spec.SolveResult</pre>
+<div class="doc"><p>Symbolic-autodiff NLP solver powered by <code>moonsym</code> (<code>SymArena</code> + <code>cas.diff</code>).</p></div>
+</div>
+</section>
+<section class="api-pkg" id="cp-top">
+<div class="api-band"><h2>cp</h2><span class="route">moonbitstack/moonopt/cp</span></div>
+<p class="api-intro">SMT-backed integer-linear feasibility and raw SMT-LIB2 queries through `moonsmt`.</p>
+<div class="api-entry" data-name="cp check_int_lin_sat" id="cp-check_int_lin_sat">
+<h3><span class="kind">fn</span>check_int_lin_sat</h3>
+<pre class="sig">pub fn check_int_lin_sat(Array[(String, Int32, Int32)], Array[(Array[(String, Int32)], @spec.RelOp, Int32)]) -&gt; Result[Bool, String]</pre>
+<div class="doc"><p>Encode integer-linear feasibility problem in SMT-LIB2 (<code>QF_LIA</code>) and check satisfiability.</p></div>
+</div>
+<div class="api-entry" data-name="cp solve_cp_smt" id="cp-solve_cp_smt">
+<h3><span class="kind">fn</span>solve_cp_smt</h3>
+<pre class="sig">pub fn solve_cp_smt(StringView) -&gt; Result[Array[String], String]</pre>
+<div class="doc"><p>Run a raw SMT-LIB2 constraint problem via <code>moonsmt</code>.</p></div>
+</div>
+</section>
+<section class="api-pkg" id="bo-top">
+<div class="api-band"><h2>bo</h2><span class="route">moonbitstack/moonopt/bo</span></div>
+<p class="api-intro">Derivative-free particle swarm optimisation for box-constrained black-box functions.</p>
+<div class="api-entry" data-name="bo solve_pso" id="bo-solve_pso">
+<h3><span class="kind">fn</span>solve_pso</h3>
+<pre class="sig">pub fn solve_pso((Array[Double]) -&gt; Double, Array[Double], Array[Double], n_particles? : Int32, max_iter? : Int32, seed? : UInt64) -&gt; @spec.SolveResult</pre>
+<div class="doc"><p>Particle Swarm Optimisation (PSO) for black-box box-constrained minimisation.</p></div>
+</div>
+</section>
+<section class="api-pkg" id="laws-top">
+<div class="api-band"><h2>laws</h2><span class="route">moonbitstack/moonopt/laws</span></div>
+<p class="api-intro">Formal invariant obligations checked with `moon prove`.</p>
+<div class="api-entry" data-name="laws law_box_bounds_order" id="laws-law_box_bounds_order">
+<h3><span class="kind">fn</span>law_box_bounds_order</h3>
+<pre class="sig">pub fn law_box_bounds_order(Int32, Int32) -&gt; Bool</pre>
+<div class="doc"><p>Proof obligation: lower and upper bounds preserve order after clamping.</p></div>
+</div>
+<div class="api-entry" data-name="laws law_branch_partition_covers" id="laws-law_branch_partition_covers">
+<h3><span class="kind">fn</span>law_branch_partition_covers</h3>
+<pre class="sig">pub fn law_branch_partition_covers(Int32, Int32, Int32) -&gt; Bool</pre>
+<div class="doc"><p>Proof obligation: integer branch split covers every value in the interval.</p></div>
+</div>
+<div class="api-entry" data-name="laws law_duality_gap_nonneg" id="laws-law_duality_gap_nonneg">
+<h3><span class="kind">fn</span>law_duality_gap_nonneg</h3>
+<pre class="sig">pub fn law_duality_gap_nonneg(Int32, Int32) -&gt; Bool</pre>
+<div class="doc"><p>Proof obligation: weak duality gap is non-negative for feasible primal and dual values.</p></div>
+</div>
+<div class="api-entry" data-name="laws law_slack_complementarity" id="laws-law_slack_complementarity">
+<h3><span class="kind">fn</span>law_slack_complementarity</h3>
+<pre class="sig">pub fn law_slack_complementarity(Int32, Int32, Int32) -&gt; Bool</pre>
+<div class="doc"><p>Proof obligation: slack and multiplier complementarity identity.</p></div>
+</div>
+<div class="api-entry" data-name="laws law_step_clamped" id="laws-law_step_clamped">
+<h3><span class="kind">fn</span>law_step_clamped</h3>
+<pre class="sig">pub fn law_step_clamped(Int32, Int32) -&gt; Bool</pre>
+<div class="doc"><p>Proof obligation: step length clamping keeps progress non-negative.</p></div>
+</div>
+</section>
+      <p class="api-empty" data-zh="没有匹配的条目。">No entries match that filter.</p>
+    </div>
+  </div>
+</main>
+<footer class="doc-footer">
+  <div class="doc-wrap df-in">
+    <span class="df-brand"><img src="assets/logo.svg" alt="moonopt"> <b>moonopt</b> · API reference</span>
+    <span>Generated from package interfaces · <a href="https://github.com/moonbitstack/moonopt">GitHub ↗</a></span>
+    <span><a href="index.html">Home</a> · <a href="guide.html">Guide</a> · <a href="workbench.html">Workbench</a> · <a href="https://mooncakes.io/docs/moonbitstack/moonopt">mooncakes</a></span>
+  </div>
+</footer>
+<script src="assets/site.js"></script>
+</body>
+</html>

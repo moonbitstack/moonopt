@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>moonopt — Guide</title>
+<meta name="description" content="Progressive guide to modelling, solving and verifying optimisation problems with moonopt in MoonBit.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%201024%201024'%3E%3Cpath%20d='M896.02%20853.21H170.79V127.98c0-23.56-19.1-42.66-42.66-42.66s-42.66%2019.1-42.66%2042.66v767.89c0%2023.56%2019.1%2042.66%2042.66%2042.66h767.89c23.56%200%2042.66-19.1%2042.66-42.66%200-23.56-19.1-42.66-42.66-42.66z'%20fill='%230F967C'/%3E%3Cpath%20d='M282.13%20679.25c5.12%202.13%2011.09%203.41%2016.64%203.41%2016.64%200%2032.42-9.81%2039.24-26.02l28.16-65.7c82.33%20119.02%20220.98%20219.7%20444.52%20219.7%2023.47%200%2042.66-19.2%2042.66-42.66s-19.2-42.66-42.66-42.66c-226.1%200-343.42-113.9-403.57-229.51l29.86-69.96%2083.61%20111.77c8.54%2011.09%2021.33%2017.49%2036.27%2017.06%2014.08-0.85%2027.3-8.53%2034.55-20.9L714.28%20329l119.88-80.2c19.62-13.22%2025.17-39.67%2011.95-59.3-13.23-19.62-39.68-24.74-58.88-11.52L659.25%20263.3c-5.54%203.41-9.81%208.11-13.22%2013.22l-95.14%20159.12-90.01-119.88c-8.96-12.37-23.89-18.77-39.25-16.64-14.93%201.71-28.16%2011.52-34.13%2025.17l-24.75%2058.02c-19.62-70.82-21.33-124.99-21.33-126.28%200-23.46-19.2-42.66-42.66-42.66s-42.66%2019.2-42.66%2042.66c0%2054.61%2014.51%20147.18%2057.59%20241.03l-54.17%20125.85c-9.38%2021.78%200.86%2046.95%2022.61%2056.34z'%20fill='%23E5613A'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header class="doc-mast">
+  <div class="mast-in">
+    <a class="mast-brand" href="index.html"><img src="assets/logo.svg" alt="moonopt logo"><span><span class="wm">moonopt</span><small>Field guide</small></span></a>
+    <nav class="mast-nav" aria-label="Primary">
+      <a class="home-link" href="index.html" data-zh="主页">Home</a>
+      <a class="on" href="guide.html" data-zh="指南">Guide</a>
+      <a href="api.html" data-zh="参考">Reference</a>
+      <a href="workbench.html" data-zh="工作台">Workbench</a>
+      <a class="gh" href="https://github.com/moonbitstack/moonopt"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg><span>GitHub</span></a>
+    </nav>
+    <details class="edition">
+      <summary aria-label="Edition settings"><i></i><span data-zh="版式">Edition</span><span data-edition-state>system</span></summary>
+      <div class="edition-panel">
+        <fieldset>
+          <legend data-zh="主题">Theme</legend>
+          <div class="edition-opts">
+            <label><input type="radio" name="theme" value="system" data-theme-option checked><span data-zh="自动">System</span></label>
+            <label><input type="radio" name="theme" value="light" data-theme-option><span data-zh="浅色">Light</span></label>
+            <label><input type="radio" name="theme" value="dark" data-theme-option><span data-zh="深色">Dark</span></label>
+            <label><input type="radio" name="theme" value="scheduled" data-theme-option><span data-zh="07–19 日间">Scheduled</span></label>
+          </div>
+          <div class="edition-zone">
+            <label for="edition-tz" data-zh="时区">Zone</label>
+            <input id="edition-tz" data-zone-input list="tz-list" placeholder="Asia/Shanghai" autocomplete="off" spellcheck="false">
+            <datalist id="tz-list"><option value="UTC"></option><option value="Asia/Shanghai"></option><option value="Asia/Tokyo"></option><option value="Asia/Singapore"></option><option value="Europe/London"></option><option value="America/New_York"></option><option value="America/Los_Angeles"></option></datalist>
+          </div>
+          <p class="edition-note" data-zh="手动切换仅存于本次会话。定时模式按 07:00–19:00 视为日间。">Manual choices live in this session only. Scheduled treats 07:00–19:00 as day.</p>
+        </fieldset>
+        <fieldset>
+          <legend data-zh="语言">Language</legend>
+          <div class="edition-opts">
+            <label><input type="radio" name="lang" value="en" data-lang-option checked><span>English</span></label>
+            <label><input type="radio" name="lang" value="zh" data-lang-option><span>中文</span></label>
+          </div>
+        </fieldset>
+      </div>
+    </details>
+  </div>
+</header>
+
+<main class="doc-wrap">
+  <section class="doc-hero">
+    <div>
+      <div class="doc-kicker" data-zh="实操指南 · 十步走完">Working guide · ten pieces</div>
+      <h1 data-zh="从空白模型，到可核验的答案。">From a blank model to a <em>checked answer</em>.</h1>
+      <p class="lead" data-zh="按顺序读完十段：建模、形态识别、KKT 残差、混合整数、一阶 PDHG、非线性 BFGS、符号自动微分、SMT 可行性、黑盒 PSO 与形式化不变量。每段代码都在本仓源上真实编译，并附上示例程序实际运行输出。">Ten short pieces, in order: model construction, shape detection, KKT residuals, mixed-integer branch-and-bound, first-order PDHG, nonlinear BFGS, symbolic autodiff, SMT feasibility, black-box PSO and the formal law companion. Every block compiles against this repository and carries real output from the tour example.</p>
+      <div class="doc-meta">
+        <div><span data-zh="顺序">Order</span><b>01 → 10</b></div>
+        <div><span data-zh="示例程序">Tour example</span><b>src/examples/02-guide-tour</b></div>
+        <div><span data-zh="检查">Check</span><b>scripts/check_snippets.py</b></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="guide-layout">
+    <aside class="toc" aria-label="Guide contents">
+      <div class="toc-title">Contents</div>
+      <a href="#first-model"><span>01</span><span data-zh="First model">First model</span></a>
+<a href="#shape"><span>02</span><span data-zh="Shape detection">Shape detection</span></a>
+<a href="#kkt"><span>03</span><span data-zh="KKT residuals">KKT residuals</span></a>
+<a href="#mip"><span>04</span><span data-zh="Integer decisions">Integer decisions</span></a>
+<a href="#pdhg"><span>05</span><span data-zh="First-order PDHG">First-order PDHG</span></a>
+<a href="#nlp"><span>06</span><span data-zh="Nonlinear BFGS">Nonlinear BFGS</span></a>
+<a href="#symbolic"><span>07</span><span data-zh="Symbolic NLP">Symbolic NLP</span></a>
+<a href="#cp"><span>08</span><span data-zh="Constraint feasibility">Constraint feasibility</span></a>
+<a href="#bo"><span>09</span><span data-zh="Black-box PSO">Black-box PSO</span></a>
+<a href="#laws"><span>10</span><span data-zh="Formal laws">Formal laws</span></a>
+    </aside>
+    <div>
+      <section class="chapter" id="first-model">
+  <div class="chapter-no"><i>01</i><span>Piece 01 · Linear program</span></div>
+  <h2>A model, a solve, a <em>check</em>.</h2>
+  <p class="intro">Install the package, declare two variables and two constraints, then hand the model to the root facade. The return record carries the point and objective; verification presses the point back into the untouched model.</p>
+  <div class="snippet">
+    <div class="snippet-head"><span><b>01-first-model.mbt</b></span><em>compiles on all four targets</em></div>
+    <pre data-lang="mbt"><code>test "guide: first lp" {
+  let m = @spec.OptModel::new(sense=@spec.Sense::Minimize)
+  let x = m.add_var("x", 0.0, 1.0e30)
+  let y = m.add_var("y", 0.0, 1.0e30)
+  m.set_linear_obj([-3.0, -2.0])
+  m.add_constraint("c1", [(x, 1.0), (y, 1.0)], @spec.RelOp::Le, 4.0)
+  m.add_constraint("c2", [(x, 2.0), (y, 1.0)], @spec.RelOp::Le, 5.0)
+
+  let res = @moonopt.solve(m)
+  assert_eq(res.status, @spec.OptStatus::Optimal)
+  assert_eq(res.x, [1.0, 3.0])
+  let rep = @moonopt.verify(m, res.x)
+  assert_true(rep.valid)
+}</code></pre>
+  </div>
+  <pre class="output"><span class="out-tag">actual output</span>01 LP: status=Optimal
+01 obj=-9 x=[1, 3] iters=2
+01 verify: valid=true bound=0 row=0 int=0</pre>
+  <div class="callout"><b>Note.</b> The optimum is (1, 3) with objective −9 in two simplex pivots. `solve` classifies the model first and routes LP models to the simplex package.</div>
+  <div class="guide-nav"><span></span><a href="#shape">02 Shape detection →</a></div>
+</section><section class="chapter" id="shape">
+  <div class="chapter-no"><i>02</i><span>Piece 02 · Fingerprint</span></div>
+  <h2>Let the model say what it <em>is</em>.</h2>
+  <p class="intro">Before choosing an algorithm, inspect the structural profile: dimensions, integer count, non-zeros and whether a quadratic objective is present.</p>
+  <div class="snippet">
+    <div class="snippet-head"><span><b>02-detect-shape.mbt</b></span><em>compiles on all four targets</em></div>
+    <pre data-lang="mbt"><code>test "guide: detect shape" {
+  let m = @spec.OptModel::new(sense=@spec.Sense::Minimize)
+  let x = m.add_var("x", 0.0, 10.0)
+  let y = m.add_var("y", 0.0, 10.0)
+  m.set_linear_obj([-3.0, -2.0])
+  m.add_constraint("c1", [(x, 1.0), (y, 1.0)], @spec.RelOp::Le, 4.0)
+  m.add_constraint("c2", [(x, 2.0), (y, 1.0)], @spec.RelOp::Le, 5.0)
+
+  let prof = @detect.detect_problem(m)
+  assert_eq(prof.problem_class, @detect.ProblemClass::LP)
+  assert_eq(prof.num_vars, 2)
+  assert_eq(prof.num_constraints, 2)
+  assert_eq(prof.nnz, 4)
+}</code></pre>
+  </div>
+  <pre class="output"><span class="out-tag">actual output</span>02 detect: class=LP vars=2 int=0 cons=2 nnz=4 quad=false</pre>
+  <div class="callout"><b>Note.</b> Integer or binary variables move the class to MILP; quadratic objective terms move an LP to QP and a MILP to MIQP.</div>
+  <div class="guide-nav"><a href="#first-model">← 01 First model</a><a href="#kkt">03 KKT residuals →</a></div>
+</section><section class="chapter" id="kkt">
+  <div class="chapter-no"><i>03</i><span>Piece 03 · Optimality check</span></div>
+  <h2>Residuals are part of the <em>answer</em>.</h2>
+  <p class="intro">Given primal and dual multipliers, the KKT checker reports primal feasibility, dual feasibility and complementarity slackness for a standard-form linear program.</p>
+  <div class="snippet">
+    <div class="snippet-head"><span><b>03-kkt.mbt</b></span><em>compiles on all four targets</em></div>
+    <pre data-lang="mbt"><code>test "guide: kkt residuals" {
+  let kkt = @kkt.check_lp_kkt(
+    [-3.0, -2.0],
+    [[1.0, 1.0], [2.0, 1.0]],
+    [4.0, 5.0],
+    [1.0, 3.0],
+    [1.0, 1.0],
+    tol=1.0e-7,
+  )
+  assert_true(kkt.valid)
+  assert_true(kkt.primal_res &lt; 1.0e-9)
+  assert_true(kkt.dual_res &lt; 1.0e-9)
+}</code></pre>
+  </div>
+  <pre class="output"><span class="out-tag">actual output</span>03 kkt: valid=true primal=0 dual=0 comp=0</pre>
+  <div class="callout"><b>Note.</b> Both constraints are active at (1, 3), so the dual vector (1, 1) leaves one non-negative reduced-cost component on each variable.</div>
+  <div class="guide-nav"><a href="#shape">← 02 Shape detection</a><a href="#mip">04 Integer decisions →</a></div>
+</section><section class="chapter" id="mip">
+  <div class="chapter-no"><i>04</i><span>Piece 04 · Branch and bound</span></div>
+  <h2>When variables must be <em>whole</em>.</h2>
+  <p class="intro">Mark variables as integer or binary. The mixed-integer solver relaxes them to continuous variables, branches on fractional entries and prunes by bound.</p>
+  <div class="snippet">
+    <div class="snippet-head"><span><b>04-mip.mbt</b></span><em>compiles on all four targets</em></div>
+    <pre data-lang="mbt"><code>test "guide: mip branch and bound" {
+  let m = @spec.OptModel::new(sense=@spec.Sense::Minimize)
+  let x = m.add_var("x", 0.0, 2.0, kind=@spec.VarKind::Integer)
+  let y = m.add_var("y", 0.0, 2.0, kind=@spec.VarKind::Integer)
+  m.set_linear_obj([-1.0, -2.0])
+  m.add_constraint("cap", [(x, 2.0), (y, 2.0)], @spec.RelOp::Le, 5.0)
+
+  let res = @mip.solve_mip(m)
+  assert_eq(res.status, @spec.OptStatus::Optimal)
+  assert_eq(res.x, [0.0, 2.0])
+  assert_eq(res.objective, -4.0)
+}</code></pre>
+  </div>
+  <pre class="output"><span class="out-tag">actual output</span>04 MIP: status=Optimal obj=-4 x=[0, 2] nodes=3 iters=5</pre>
+  <div class="callout"><b>Note.</b> The LP relaxation gives x = 0.5, y = 2 (objective −4.5). Branching on x produces the integer optimum (0, 2) in three nodes.</div>
+  <div class="guide-nav"><a href="#kkt">← 03 KKT residuals</a><a href="#pdhg">05 First-order PDHG →</a></div>
+</section><section class="chapter" id="pdhg">
+  <div class="chapter-no"><i>05</i><span>Piece 05 · First-order</span></div>
+  <h2>A different route to the <em>same</em> point.</h2>
+  <p class="intro">The Chambolle-Pock primal-dual hybrid gradient method works on raw matrix/vector inputs with box bounds. It returns a nearby point rather than a basis.</p>
+  <div class="snippet">
+    <div class="snippet-head"><span><b>05-pdhg.mbt</b></span><em>compiles on all four targets</em></div>
+    <pre data-lang="mbt"><code>test "guide: pdhg first-order lp" {
+  let res = @pdhg.solve_pdhg(
+    [-3.0, -2.0],
+    [[1.0, 1.0], [2.0, 1.0]],
+    [4.0, 5.0],
+    [0.0, 0.0],
+    [10.0, 10.0],
+    max_iter=8000,
+    tol=1.0e-5,
+  )
+  assert_eq(res.status, @spec.OptStatus::Optimal)
+  assert_true(res.objective &lt; -8.99)
+}</code></pre>
+  </div>
+  <pre class="output"><span class="out-tag">actual output</span>05 PDHG: status=Optimal obj=-8.994088851186202 x=[1.0023278662504769, 2.9935526262173857] iters=1150</pre>
+  <div class="callout"><b>Note.</b> PDHG stops on a step-difference tolerance, so its output is within a small neighbourhood of the exact optimum; follow with `@moonopt.verify` when a certificate is required.</div>
+  <div class="guide-nav"><a href="#mip">← 04 Integer decisions</a><a href="#nlp">06 Nonlinear BFGS →</a></div>
+</section><section class="chapter" id="nlp">
+  <div class="chapter-no"><i>06</i><span>Piece 06 · Nonlinear</span></div>
+  <h2>Curved valleys, analytic <em>gradients</em>.</h2>
+  <p class="intro">For unconstrained smooth problems, supply the objective and its gradient. BFGS builds a quasi-Newton curvature estimate with Armijo backtracking.</p>
+  <div class="snippet">
+    <div class="snippet-head"><span><b>06-bfgs.mbt</b></span><em>compiles on all four targets</em></div>
+    <pre data-lang="mbt"><code>test "guide: bfgs rosenbrock" {
+  let f = fn(v : Array[Double]) -&gt; Double {
+    let a = 1.0 - v[0]
+    let b = v[1] - v[0] * v[0]
+    a * a + 100.0 * b * b
+  }
+  let g = fn(v : Array[Double]) -&gt; Array[Double] {
+    let b = v[1] - v[0] * v[0]
+    [-2.0 * (1.0 - v[0]) - 400.0 * v[0] * b, 200.0 * b]
+  }
+  let res = @nlp.solve_bfgs(f, g, [-1.2, 1.0])
+  assert_eq(res.status, @spec.OptStatus::Optimal)
+  assert_true(res.objective &lt; 1.0e-12)
+  assert_true(res.iterations &gt; 0)
+}</code></pre>
+  </div>
+  <pre class="output"><span class="out-tag">actual output</span>06 BFGS: status=Optimal obj=4.250986085227112e-21 x=[0.9999999999405564, 0.9999999998784344] iters=35</pre>
+  <div class="callout"><b>Note.</b> Starting from (−1.2, 1) on the Rosenbrock banana, BFGS reaches the minimum (1, 1) with objective essentially zero.</div>
+  <div class="guide-nav"><a href="#pdhg">← 05 First-order PDHG</a><a href="#symbolic">07 Symbolic NLP →</a></div>
+</section><section class="chapter" id="symbolic">
+  <div class="chapter-no"><i>07</i><span>Piece 07 · Symbolic autodiff</span></div>
+  <h2>Derivatives from a <em>symbol tree</em>.</h2>
+  <p class="intro">Build the expression once in a `SymArena`, then let the symbolic solver differentiate it through `moonsym` and pass the generated gradient to the optimiser.</p>
+  <div class="snippet">
+    <div class="snippet-head"><span><b>07-symbolic.mbt</b></span><em>compiles on all four targets</em></div>
+    <pre data-lang="mbt"><code>test "guide: symbolic nlp" {
+  let arena = @expr.SymArena::new()
+  let x = arena.sym("x")
+  let y = arena.sym("y")
+  let dx = arena.sub(x, arena.int(2L))
+  let dy = arena.add(y, arena.int(3L))
+  let obj = arena.add(arena.mul(dx, dx), arena.mul(dy, dy))
+
+  let res = @nlp.solve_symbolic_nlp(arena, obj, ["x", "y"], [0.0, 0.0])
+  assert_eq(res.status, @spec.OptStatus::Optimal)
+  assert_true(res.objective &lt; 1.0e-12)
+}</code></pre>
+  </div>
+  <pre class="output"><span class="out-tag">actual output</span>07 SymNLP: status=Optimal obj=0 x=[2, -3] iters=1</pre>
+  <div class="callout"><b>Note.</b> The objective (x − 2)² + (y + 3)² is quadratic; the symbolic gradient is exact and a single Newton-like step lands on (2, −3).</div>
+  <div class="guide-nav"><a href="#nlp">← 06 Nonlinear BFGS</a><a href="#cp">08 Constraint feasibility →</a></div>
+</section><section class="chapter" id="cp">
+  <div class="chapter-no"><i>08</i><span>Piece 08 · SMT feasibility</span></div>
+  <h2>Ask a <em>yes or no</em> question.</h2>
+  <p class="intro">When the question is feasibility rather than an objective, encode integer-linear constraints into the `moonsmt` backend and ask for a model.</p>
+  <div class="snippet">
+    <div class="snippet-head"><span><b>08-cp.mbt</b></span><em>compiles on all four targets</em></div>
+    <pre data-lang="mbt"><code>test "guide: integer linear satisfiability" {
+  let sat = @cp.check_int_lin_sat(
+    [("x", 0, 5), ("y", 0, 5)],
+    [
+      ([("x", 1), ("y", 1)], @spec.RelOp::Eq, 7),
+      ([("x", 1)], @spec.RelOp::Ge, 3),
+    ],
+  )
+  assert_true(sat == Ok(true))
+  let unsat = @cp.check_int_lin_sat(
+    [("x", 0, 2), ("y", 0, 2)],
+    [([("x", 1), ("y", 1)], @spec.RelOp::Ge, 5)],
+  )
+  assert_true(unsat == Ok(false))
+}</code></pre>
+  </div>
+  <pre class="output"><span class="out-tag">actual output</span>08 CP: sat=Ok(true) unsat=Ok(false)</pre>
+  <div class="callout"><b>Note.</b> The first system admits x + y = 7 with x ≥ 3; the second asks two bounded integers to sum above 5, which is impossible.</div>
+  <div class="guide-nav"><a href="#symbolic">← 07 Symbolic NLP</a><a href="#bo">09 Black-box PSO →</a></div>
+</section><section class="chapter" id="bo">
+  <div class="chapter-no"><i>09</i><span>Piece 09 · Derivative-free</span></div>
+  <h2>When there is no gradient to <em>give</em>.</h2>
+  <p class="intro">Particle swarm optimisation samples a bounded box using only objective values. A seed makes the run reproducible across builds.</p>
+  <div class="snippet">
+    <div class="snippet-head"><span><b>09-pso.mbt</b></span><em>compiles on all four targets</em></div>
+    <pre data-lang="mbt"><code>test "guide: pso sphere" {
+  let sphere = fn(v : Array[Double]) -&gt; Double {
+    (v[0] - 1.5) * (v[0] - 1.5) + (v[1] + 0.5) * (v[1] + 0.5)
+  }
+  let res = @bo.solve_pso(sphere, [-5.0, -5.0], [5.0, 5.0])
+  assert_eq(res.status, @spec.OptStatus::Optimal)
+  assert_true(res.objective &lt; 1.0e-10)
+}</code></pre>
+  </div>
+  <pre class="output"><span class="out-tag">actual output</span>09 PSO: status=Optimal obj=6.255300691785604e-14 x=[1.5000001587582377, -0.499999806741549] iters=120</pre>
+  <div class="callout"><b>Note.</b> The swarm converges on the analytic centre (1.5, −0.5). The solver returns its best sampled particle, not an exact certificate.</div>
+  <div class="guide-nav"><a href="#cp">← 08 Constraint feasibility</a><a href="#laws">10 Formal laws →</a></div>
+</section><section class="chapter" id="laws">
+  <div class="chapter-no"><i>10</i><span>Piece 10 · Formal companion</span></div>
+  <h2>Invariants, checked by <em>proof</em>.</h2>
+  <p class="intro">The `laws` package collects small algebraic obligations that can be discharged with `moon prove`, separate from runtime tests.</p>
+  <div class="snippet">
+    <div class="snippet-head"><span><b>10-laws.mbt</b></span><em>compiles on all four targets</em></div>
+    <pre data-lang="mbt"><code>test "guide: formal law companion" {
+  assert_true(@laws.law_box_bounds_order(0, 5))
+  assert_true(@laws.law_duality_gap_nonneg(7, 4))
+  assert_true(@laws.law_step_clamped(3, 8))
+}</code></pre>
+  </div>
+  <pre class="output"><span class="out-tag">actual output</span>10 law: bounds_order=true</pre>
+  <div class="callout"><b>Note.</b> Run `moon prove src/laws` on Linux with Z3 installed to discharge the bundled proof obligations.</div>
+  <div class="guide-nav"><a href="#bo">← 09 Black-box PSO</a><a href="api.html">Reference ↗</a></div>
+</section>
+      <div class="callout verdict"><b>Next stop.</b> Open the <a href="workbench.html">live workbench</a> to drive the compiled library in the browser, or jump to the generated <a href="api.html">API reference</a> for every signature.</div>
+    </div>
+  </div>
+</main>
+<footer class="doc-footer">
+  <div class="doc-wrap df-in">
+    <span class="df-brand"><img src="assets/logo.svg" alt="moonopt"> <b>moonopt</b> · Guide</span>
+    <span>Compiled snippets · <a href="https://github.com/moonbitstack/moonopt">GitHub ↗</a></span>
+    <span><a href="index.html">Home</a> · <a href="api.html">Reference</a> · <a href="workbench.html">Workbench</a> · <a href="https://mooncakes.io/docs/moonbitstack/moonopt">mooncakes</a></span>
+  </div>
+</footer>
+<script src="assets/site.js"></script>
+</body>
+</html>

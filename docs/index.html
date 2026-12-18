@@ -1,0 +1,1206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>moonopt — Operations Review 07 · Halden Cold Chain</title>
+<meta name="description" content="moonopt documentation home: a board-ready operations review solved and independently verified with the MoonBit optimisation suite.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%201024%201024'%3E%3Cpath%20d='M896.02%20853.21H170.79V127.98c0-23.56-19.1-42.66-42.66-42.66s-42.66%2019.1-42.66%2042.66v767.89c0%2023.56%2019.1%2042.66%2042.66%2042.66h767.89c23.56%200%2042.66-19.1%2042.66-42.66%200-23.56-19.1-42.66-42.66-42.66z'%20fill='%230F967C'/%3E%3Cpath%20d='M282.13%20679.25c5.12%202.13%2011.09%203.41%2016.64%203.41%2016.64%200%2032.42-9.81%2039.24-26.02l28.16-65.7c82.33%20119.02%20220.98%20219.7%20444.52%20219.7%2023.47%200%2042.66-19.2%2042.66-42.66s-19.2-42.66-42.66-42.66c-226.1%200-343.42-113.9-403.57-229.51l29.86-69.96%2083.61%20111.77c8.54%2011.09%2021.33%2017.49%2036.27%2017.06%2014.08-0.85%2027.3-8.53%2034.55-20.9L714.28%20329l119.88-80.2c19.62-13.22%2025.17-39.67%2011.95-59.3-13.23-19.62-39.68-24.74-58.88-11.52L659.25%20263.3c-5.54%203.41-9.81%208.11-13.22%2013.22l-95.14%20159.12-90.01-119.88c-8.96-12.37-23.89-18.77-39.25-16.64-14.93%201.71-28.16%2011.52-34.13%2025.17l-24.75%2058.02c-19.62-70.82-21.33-124.99-21.33-126.28%200-23.46-19.2-42.66-42.66-42.66s-42.66%2019.2-42.66%2042.66c0%2054.61%2014.51%20147.18%2057.59%20241.03l-54.17%20125.85c-9.38%2021.78%200.86%2046.95%2022.61%2056.34z'%20fill='%23E5613A'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f6f4ee;
+    --paper-2:#efece3;
+    --panel:#fbfaf6;
+    --ink:#14231e;
+    --ink-2:#2d3d37;
+    --muted:#6e7872;
+    --rule:rgba(20,35,30,.16);
+    --rule-strong:rgba(20,35,30,.42);
+    --teal:#0e6a57;
+    --teal-wash:#e3ede8;
+    --rust:#c9512a;
+    --rust-wash:#f5e6dd;
+    --blue:#2b5b86;
+    --blue-wash:#e4ebf2;
+    --amber:#a87314;
+    --serif:"Newsreader","Georgia",serif;
+    --sans:"Instrument Sans","Segoe UI",sans-serif;
+    --mono:"JetBrains Mono","Consolas",monospace;
+  }
+  *{box-sizing:border-box}
+  html{background:var(--paper);scroll-behavior:smooth;overscroll-behavior-y:none}
+  html,body{margin:0}
+  body{
+    background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.55;
+    font-variant-ligatures:no-contextual;font-variant-numeric:tabular-nums;
+    -webkit-user-select:none;user-select:none;overflow-x:hidden;
+  }
+  pre,code{-webkit-user-select:text;user-select:text}
+  img,svg,canvas,a{-webkit-user-drag:none}
+  a{color:inherit;text-decoration:none}
+  ::selection{background:var(--teal);color:var(--paper)}
+  button{font-family:inherit;color:inherit}
+
+  @supports selector(::-webkit-scrollbar){
+    html::-webkit-scrollbar{width:10px;height:10px}
+    html::-webkit-scrollbar-track{background:var(--paper)}
+    html::-webkit-scrollbar-thumb{background:var(--ink);border:2px solid var(--paper);border-radius:99px}
+    html::-webkit-scrollbar-thumb:hover{background:var(--teal)}
+  }
+  @supports not selector(::-webkit-scrollbar){
+    html{scrollbar-width:thin;scrollbar-color:var(--ink) var(--paper)}
+    .bar nav{scrollbar-width:none}
+  }
+
+  /* persistent review bar */
+  .bar{
+    position:fixed;left:0;right:0;top:0;z-index:60;height:54px;
+    background:color-mix(in srgb,var(--paper) 92%, transparent);
+    backdrop-filter:blur(10px);border-bottom:1px solid var(--rule-strong);
+  }
+  .bar-in{
+    max-width:1240px;height:100%;margin:0 auto;padding:0 32px;display:flex;align-items:center;gap:22px;justify-content:space-between;
+  }
+  .doc-id{display:flex;align-items:baseline;gap:10px;white-space:nowrap}
+  .doc-id b{font:700 14px/1 var(--sans);letter-spacing:-.01em}
+  .doc-id span{font:500 9px/1 var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
+  .bar nav{display:flex;gap:0;align-self:stretch;align-items:stretch}
+  .bar nav a{
+    display:flex;align-items:center;gap:7px;padding:0 15px;font:500 10.5px/1 var(--mono);letter-spacing:.04em;
+    color:var(--muted);border-bottom:2px solid transparent;transition:color .18s,border-color .18s;white-space:nowrap;
+  }
+  .bar nav a i{font-style:normal;font-size:9px;opacity:.65}
+  .bar nav a:hover{color:var(--ink)}
+  .bar nav a.on{color:var(--ink);border-bottom-color:var(--rust)}
+  .bar-tools{display:flex;align-items:center;gap:16px}
+  .bar-tools a{font:600 10px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;display:flex;align-items:center;gap:6px;white-space:nowrap}
+  .bar-tools a:hover{color:var(--teal)}
+  .bar-tools .gh svg{width:15px;height:15px}
+
+  .wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+  main{padding-top:54px}
+
+  /* report hero */
+  .memo-meta{
+    display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--rule-strong);
+    margin-top:26px;
+  }
+  .memo-meta div{padding:10px 16px 11px;border-right:1px solid var(--rule)}
+  .memo-meta div:first-child{padding-left:0}
+  .memo-meta div:last-child{border-right:0;padding-right:0;text-align:right}
+  .memo-meta span{display:block;font:500 8.5px/1 var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+  .memo-meta b{font:500 11.5px/1.3 var(--sans);letter-spacing:.01em}
+
+  .hero{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,.82fr);gap:54px;padding:46px 0 38px;align-items:start}
+  .kicker{display:flex;align-items:center;gap:10px;font:500 10px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--teal);margin-bottom:22px}
+  .kicker:before{content:"";width:22px;height:2px;background:var(--teal)}
+  h1{
+    font-family:var(--serif);font-weight:400;font-size:clamp(2.7rem,5.1vw,5rem);line-height:.98;letter-spacing:-.028em;
+    margin:0 0 24px;text-wrap:balance;
+  }
+  h1 em{font-style:italic;color:var(--rust);font-weight:500}
+  .hero-lead{font-size:16px;line-height:1.62;color:var(--ink-2);max-width:38rem;margin:0 0 26px}
+  .hero-lead b{font-weight:600;color:var(--ink)}
+  .source-line{display:flex;gap:18px;flex-wrap:wrap;font:400 10px/1.5 var(--mono);letter-spacing:.03em;color:var(--muted);border-top:1px solid var(--rule);padding-top:12px;max-width:38rem}
+  .source-line span{display:flex;align-items:center;gap:6px}
+  .source-line i{width:6px;height:6px;background:var(--teal);display:inline-block}
+
+  /* decision sheet */
+  .sheet{border:1px solid var(--rule-strong);background:var(--panel);position:relative}
+  .sheet:before{content:"";position:absolute;left:0;top:0;width:4px;height:38px;background:var(--rust)}
+  .sheet-head{display:flex;justify-content:space-between;align-items:center;padding:16px 20px 13px 22px;border-bottom:1px solid var(--rule);font:500 9px/1 var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
+  .sheet-head b{color:var(--ink);font-weight:600}
+  .sheet-big{padding:20px 22px 18px;border-bottom:1px solid var(--rule)}
+  .sheet-big .lbl{font:500 9px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:10px;display:block}
+  .big-money{font-family:var(--serif);font-weight:400;font-size:clamp(3rem,5.4vw,4.5rem);line-height:.9;letter-spacing:-.035em;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+  .big-money small{font-family:var(--sans);font-size:13px;font-weight:500;letter-spacing:0;color:var(--muted);white-space:nowrap}
+  .big-money .cur{font-size:.55em;vertical-align:.22em;margin-right:2px}
+  .big-delta{display:flex;gap:14px;align-items:center;margin-top:12px;font:500 11px/1.4 var(--mono)}
+  .big-delta .down{background:var(--teal);color:var(--paper);padding:4px 7px;letter-spacing:.04em}
+  .big-delta > span{color:var(--muted)}
+  .sheet-rows{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--rule)}
+  .sheet-rows div{padding:13px 22px 13px;border-right:1px solid var(--rule)}
+  .sheet-rows div:last-child{border-right:0}
+  .sheet-rows > div > span{display:block;font:500 8.5px/1 var(--mono);letter-spacing:.11em;text-transform:uppercase;color:var(--muted);margin-bottom:7px}
+  .sheet-rows b{font-family:var(--serif);font-size:26px;font-weight:400;line-height:1;letter-spacing:-.02em}
+  .sheet-rows small{font:500 10px/1 var(--mono);color:var(--muted);margin-left:4px}
+  .sheet-proof{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 22px;background:var(--paper-2)}
+  .sheet-proof span{font:500 9px/1.4 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--ink-2)}
+
+  /* KPI band */
+  .kpi-band{border-top:1px solid var(--rule-strong);border-bottom:1px solid var(--rule-strong);display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+  .kpi{padding:17px 22px 16px;border-right:1px solid var(--rule)}
+  .kpi:first-child{padding-left:0}
+  .kpi:last-child{border-right:0;padding-right:0}
+  .kpi > span{display:block;font:500 8.5px/1 var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin-bottom:9px}
+  .kpi b{font-family:var(--serif);font-weight:400;font-size:29px;line-height:1;letter-spacing:-.02em;display:block;margin-bottom:6px}
+  .kpi em{font-style:normal;font:500 10px/1.3 var(--mono);color:var(--muted)}
+  .kpi em.good{color:var(--teal)}
+
+  /* section shell */
+  section{padding:74px 0 0}
+  .sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:40px;align-items:end;margin-bottom:28px}
+  .sec-no{display:flex;align-items:center;gap:12px;font:600 10px/1 var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--rust);margin-bottom:15px}
+  .sec-no i{font-style:normal;background:var(--ink);color:var(--paper);padding:4px 6px;font-size:9px;letter-spacing:.04em}
+  h2{font-family:var(--serif);font-weight:400;font-size:clamp(2.1rem,3.6vw,3.45rem);line-height:1.02;letter-spacing:-.025em;margin:0}
+  h2 em{font-style:italic;color:var(--teal);font-weight:500}
+  .sec-head p{margin:0;font-size:13.5px;line-height:1.65;color:var(--muted)}
+
+  /* 01 decision */
+  .decision-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:36px;border-top:1px solid var(--rule-strong);padding-top:24px}
+  .rec-label{font:500 9px/1 var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin-bottom:16px}
+  .recs{display:flex;flex-direction:column}
+  .rec{display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:16px;align-items:start;padding:17px 0;border-bottom:1px solid var(--rule)}
+  .rec:first-child{padding-top:2px}
+  .rec .r-no{font:600 11px/1.6 var(--mono);color:var(--rust)}
+  .rec h3{font:600 15px/1.35 var(--sans);margin:0 0 4px;letter-spacing:-.01em}
+  .rec p{margin:0;font-size:12.5px;line-height:1.55;color:var(--muted)}
+  .rec .r-impact{font:500 10.5px/1.5 var(--mono);text-align:right;white-space:nowrap;color:var(--teal)}
+  .rec .r-impact small{display:block;color:var(--muted);font-size:8.5px;letter-spacing:.08em;text-transform:uppercase;margin-top:3px}
+
+  .econ-table{border:1px solid var(--rule-strong);background:var(--panel)}
+  .econ-table .et-head{display:flex;justify-content:space-between;align-items:center;padding:11px 16px;border-bottom:1px solid var(--rule-strong);font:500 9px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .et-row,.et-top{display:grid;grid-template-columns:minmax(0,1.3fr) 88px 88px 82px;gap:8px;padding:10px 16px;border-bottom:1px solid var(--rule);align-items:baseline}
+  .et-top{font:500 8.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding-top:9px;padding-bottom:8px;background:var(--paper-2)}
+  .et-row span:first-child{font-size:12.5px}
+  .et-row span:not(:first-child),.et-top span:not(:first-child){text-align:right;font:500 11px/1.3 var(--mono)}
+  .et-row .d{color:var(--teal)}
+  .et-total{display:grid;grid-template-columns:minmax(0,1.3fr) 88px 88px 82px;gap:8px;padding:13px 16px;align-items:baseline;background:var(--ink);color:var(--paper)}
+  .et-total b{font:600 12px/1.2 var(--sans)}
+  .et-total span{text-align:right;font:500 11px/1.2 var(--mono)}
+  .et-total .d{color:#8fd3bd}
+  .et-note{padding:9px 16px;font:400 9px/1.5 var(--mono);color:var(--muted);letter-spacing:.02em}
+
+  /* 02 network */
+  .network-grid{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:34px;align-items:start}
+  .net-copy p{font-size:14px;line-height:1.68;color:var(--ink-2);margin:0 0 16px}
+  .net-facts{list-style:none;margin:20px 0 0;padding:0;border-top:1px solid var(--rule)}
+  .net-facts li{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid var(--rule);font-size:12px}
+  .net-facts li span:first-child{color:var(--muted)}
+  .net-facts li b{font:500 11px/1.4 var(--mono);text-align:right}
+  .seg-ctrl{display:flex;gap:0;border:1px solid var(--rule-strong);width:max-content;margin-bottom:14px;background:var(--panel)}
+  .seg-ctrl button{
+    border:0;background:transparent;padding:9px 14px;font:600 9.5px/1 var(--mono);letter-spacing:.07em;text-transform:uppercase;cursor:pointer;
+    transition:background .16s,color .16s;border-right:1px solid var(--rule-strong);
+  }
+  .seg-ctrl button:last-child{border-right:0}
+  .seg-ctrl button:hover{background:var(--paper-2)}
+  .seg-ctrl button.on{background:var(--ink);color:var(--paper)}
+  .net-board{border:1px solid var(--rule-strong);background:var(--panel);position:relative}
+  .net-board svg{display:block;width:100%;height:auto}
+  .net-cap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:10px 14px;border-top:1px solid var(--rule);font:400 9px/1.5 var(--mono);letter-spacing:.02em;color:var(--muted)}
+  .net-cap b{color:var(--ink);font-weight:500}
+  #netSvg .opt-only{opacity:0;transition:opacity .35s}
+  #netSvg.opt .opt-only{opacity:1}
+  #netSvg .base-only{opacity:1;transition:opacity .35s}
+  #netSvg.opt .base-only{opacity:0;pointer-events:none}
+  #netSvg .new-hub{opacity:0;transition:opacity .35s}
+  #netSvg.opt .new-hub{opacity:1}
+  .pulse-ring{opacity:0}
+  #netSvg.opt .pulse-ring{opacity:1;animation:pulse 2.2s ease-out infinite}
+  @keyframes pulse{0%{r:14;opacity:.5}100%{r:32;opacity:0}}
+
+  /* 03 model */
+  .model-grid{display:grid;grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr);gap:36px;align-items:stretch}
+  .math-sheet{border:1px solid var(--rule-strong);background:var(--panel);padding:22px 24px 18px}
+  .math-sheet .mh{display:flex;justify-content:space-between;font:500 9px/1 var(--mono);letter-spacing:.11em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--rule);padding-bottom:10px;margin-bottom:16px}
+  .math-line{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;padding:9px 0;border-bottom:1px dashed var(--rule);font-family:var(--serif);font-size:16.5px;line-height:1.5}
+  .math-line:last-of-type{border-bottom:0}
+  .math-line .eq{font-family:var(--mono);font-size:9px;color:var(--rust);padding-top:5px}
+  .math-line em{font-style:italic}
+  .math-line .op{display:inline-block;margin:0 5px;color:var(--muted);font-family:var(--mono);font-size:11px}
+  .math-line small{display:block;font:400 10px/1.5 var(--mono);color:var(--muted);margin-top:2px;letter-spacing:.01em}
+  .math-foot{display:flex;gap:18px;flex-wrap:wrap;border-top:1px solid var(--rule);margin-top:10px;padding-top:10px;font:500 9px/1.6 var(--mono);color:var(--muted);letter-spacing:.03em}
+  .code-sheet{background:var(--ink);color:#e9e6dc;border:1px solid var(--ink);display:flex;flex-direction:column}
+  .code-head{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid rgba(233,230,220,.16);font:500 9px/1 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:#9ba8a1}
+  .code-head em{font-style:normal;color:#8fd3bd}
+  pre{margin:0;padding:18px 18px 20px;overflow-x:auto;font:400 11.5px/1.78 var(--mono);tab-size:2}
+  pre code{white-space:pre}
+  .c1{color:#f0a987}.c2{color:#8fd3bd}.c3{color:#e8d48a}.c4{color:#93a19a;font-style:italic}
+  .code-foot{padding:9px 16px;border-top:1px solid rgba(233,230,220,.16);font:400 9px/1.5 var(--mono);color:#9ba8a1}
+
+  /* 04 solvers */
+  .run-meta{display:flex;gap:18px;flex-wrap:wrap;align-items:center;margin-bottom:16px;font:500 9.5px/1.5 var(--mono);color:var(--muted);letter-spacing:.02em}
+  .run-meta span{display:flex;align-items:center;gap:7px}
+  .run-meta i{width:5px;height:5px;background:var(--rust);display:inline-block}
+  .run-grid{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);border:1px solid var(--rule-strong);background:var(--panel)}
+  .run-table{border-right:1px solid var(--rule-strong);min-width:0}
+  .rt-head,.rt-row{display:grid;grid-template-columns:minmax(0,1.35fr) 62px 108px minmax(0,1fr);gap:10px;align-items:center;padding:11px 14px;border-bottom:1px solid var(--rule)}
+  .rt-head{font:500 8.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);background:var(--paper-2)}
+  .rt-row{border-left:0;border-right:0;border-top:0;background:transparent;width:100%;text-align:left;cursor:pointer;transition:background .14s}
+  .rt-row:last-child{border-bottom:0}
+  .rt-row:hover{background:rgba(14,106,87,.06)}
+  .rt-row.on{background:var(--ink);color:var(--paper)}
+  .rt-row .m{font:600 12.5px/1.25 var(--sans);letter-spacing:-.005em}
+  .rt-row .m small{display:block;font:400 9px/1.4 var(--mono);color:var(--muted);margin-top:2px}
+  .rt-row.on .m small,.rt-row.on .cert{color:#a9b8b0}
+  .rt-row .t,.rt-row .w{font:400 10px/1.4 var(--mono);color:var(--muted)}
+  .rt-row.on .t,.rt-row.on .w{color:#b6c2bc}
+  .rt-row .cert{font:500 9.5px/1.4 var(--mono)}
+  .run-chart{padding:14px 16px 12px;display:flex;flex-direction:column;min-width:0}
+  .rc-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:4px}
+  .rc-top b{font:600 10.5px/1 var(--mono);letter-spacing:.04em}
+  .rc-top span{font:400 9px/1 var(--mono);color:var(--muted)}
+  .run-chart svg{width:100%;height:auto;display:block;margin:4px 0}
+  .rc-read{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--rule);padding-top:11px;gap:10px}
+  .rc-read span{display:block;font:500 8px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+  .rc-read b{font:500 11px/1.2 var(--mono)}
+
+  /* 05 stress */
+  .stress-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:36px;align-items:start}
+  .scenario-chips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:22px}
+  .scenario-chips button{
+    border:1px solid var(--rule-strong);background:var(--panel);padding:8px 11px;cursor:pointer;
+    font:600 9.5px/1 var(--mono);letter-spacing:.03em;transition:background .15s,color .15s,border-color .15s;
+  }
+  .scenario-chips button:hover{border-color:var(--ink)}
+  .scenario-chips button.on{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+  .bars{display:flex;flex-direction:column;gap:0;border-top:1px solid var(--rule-strong)}
+  .bar-row{display:grid;grid-template-columns:126px minmax(0,1fr) 72px;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid var(--rule);cursor:pointer;background:transparent;border-left:0;border-right:0;border-top:0;text-align:left;width:100%}
+  .bar-row:hover .bar-track{background:var(--paper-2)}
+  .bar-row .bl{font:500 11px/1.3 var(--sans);color:var(--muted);transition:color .15s}
+  .bar-row.on .bl{color:var(--ink);font-weight:600}
+  .bar-track{height:15px;background:var(--paper-2);position:relative}
+  .bar-fill{height:100%;background:var(--teal-wash);border:1px solid var(--teal);transition:width .3s,background .2s;display:block}
+  .bar-row.on .bar-fill{background:var(--teal)}
+  .bar-row .bv{text-align:right;font:600 10.5px/1 var(--mono)}
+  .bar-axis{display:grid;grid-template-columns:126px minmax(0,1fr) 72px;gap:12px;margin-top:7px;font:400 8.5px/1 var(--mono);color:var(--muted)}
+  .bar-axis .ticks{display:flex;justify-content:space-between}
+  .shock-card{border:1px solid var(--rule-strong);background:var(--panel);padding:20px 22px 18px;position:relative}
+  .shock-card .sh-head{display:flex;justify-content:space-between;gap:12px;align-items:baseline;border-bottom:1px solid var(--rule);padding-bottom:10px;margin-bottom:14px}
+  .shock-card .sh-head b{font:500 9px/1 var(--mono);letter-spacing:.11em;text-transform:uppercase}
+  .shock-card .sh-head span{font:500 9px/1 var(--mono);color:var(--rust);letter-spacing:.05em;text-transform:uppercase}
+  .shock-big{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+  .shock-big b{font-family:var(--serif);font-weight:400;font-size:44px;line-height:.95;letter-spacing:-.025em}
+  .shock-big span{font:500 10px/1.4 var(--mono);color:var(--teal)}
+  .shock-card p{font-size:13px;line-height:1.65;color:var(--ink-2);margin:0 0 16px}
+  .shock-mini{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--rule);margin:0 -22px -18px}
+  .shock-mini div{padding:11px 22px;border-right:1px solid var(--rule)}
+  .shock-mini div:last-child{border-right:0}
+  .shock-mini span{display:block;font:500 8px/1 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin-bottom:5px}
+  .shock-mini b{font:500 11px/1.2 var(--mono)}
+
+  /* 06 audit */
+  .audit-head{display:flex;justify-content:space-between;gap:18px;align-items:center;flex-wrap:wrap;background:var(--teal);color:var(--paper);padding:12px 18px;border:1px solid var(--teal)}
+  .audit-head b{font:600 11px/1.3 var(--sans);letter-spacing:.01em}
+  .audit-head span{font:500 9px/1.4 var(--mono);letter-spacing:.05em;opacity:.88}
+  .audit-head .ah-left{display:flex;align-items:center;gap:10px}
+  .audit-head svg{width:16px;height:16px}
+  .audit-grid{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);gap:32px;margin-top:22px;align-items:start}
+  .audit-tbl{border:1px solid var(--rule-strong);background:var(--panel)}
+  .audit-tbl .at-head,.audit-tbl .at-row{display:grid;grid-template-columns:minmax(0,1.25fr) 96px 76px 58px;gap:8px;padding:10px 14px;border-bottom:1px solid var(--rule);align-items:center}
+  .at-head{font:500 8.5px/1 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--muted);background:var(--paper-2)}
+  .at-row{font-size:12px}
+  .at-row span:nth-child(2),.at-row span:nth-child(3){font:500 10px/1.2 var(--mono);text-align:right}
+  .at-row span:nth-child(2){color:var(--ink)}
+  .at-row span:nth-child(3){color:var(--muted)}
+  .at-row .pass{font:600 8.5px/1 var(--mono);letter-spacing:.07em;text-align:right;color:var(--teal)}
+  .audit-tbl .at-foot{padding:9px 14px;font:400 9px/1.5 var(--mono);color:var(--muted)}
+  .dual-block{border:1px solid var(--rule-strong);background:var(--panel)}
+  .dual-block .db-head{display:flex;justify-content:space-between;padding:11px 14px;border-bottom:1px solid var(--rule-strong);font:500 9px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .db-row{display:grid;grid-template-columns:minmax(0,1.2fr) 92px 80px;gap:8px;padding:10px 14px;border-bottom:1px solid var(--rule);align-items:baseline}
+  .db-row span{font-size:12px}
+  .db-row b,.db-row em{text-align:right;font:500 10px/1.3 var(--mono)}
+  .db-row em{font-style:normal;color:var(--rust)}
+  .db-note{padding:11px 14px;font-size:12px;line-height:1.55;color:var(--ink-2)}
+  .db-note b{font-weight:600}
+  .cert-strip{margin-top:16px;border:1px solid var(--rule-strong);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:12px 16px;background:var(--paper-2);font:500 9px/1.5 var(--mono);letter-spacing:.04em;color:var(--ink-2)}
+  .cert-strip b{color:var(--ink)}
+
+  /* closing links */
+  .closing{margin-top:80px;border-top:1px solid var(--rule-strong);padding:28px 0 0;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:36px;align-items:start}
+  .closing h3{font-family:var(--serif);font-weight:400;font-size:32px;letter-spacing:-.02em;line-height:1.05;margin:0 0 10px}
+  .closing p{font-size:13px;line-height:1.65;color:var(--muted);margin:0 0 16px;max-width:36rem}
+  .pkg-line{display:flex;flex-wrap:wrap;gap:6px 14px;font:500 10px/1.6 var(--mono);color:var(--ink-2)}
+  .pkg-line span:after{content:"·";margin-left:14px;color:var(--muted)}
+  .pkg-line span:last-child:after{content:""}
+  .links-row{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--rule-strong);background:var(--panel)}
+  .links-row a{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 14px;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);font:600 10.5px/1.2 var(--sans);transition:background .15s}
+  .links-row a:nth-child(2n){border-right:0}
+  .links-row a:nth-last-child(-n+2){border-bottom:0}
+  .links-row a:hover{background:var(--teal-wash)}
+  .links-row a span{font:500 9px/1 var(--mono);color:var(--muted)}
+  footer{margin-top:44px;border-top:1px solid var(--rule-strong);padding:16px 0 34px}
+  .foot{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;font:500 8.5px/1.6 var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+  .foot b{color:var(--ink);font-weight:500}
+  .foot a:hover{color:var(--teal)}
+
+  @media (max-width:1080px){
+    .bar nav a{padding:0 10px;font-size:9.5px}
+    .bar-tools .guide-link{display:none}
+    .hero{grid-template-columns:1fr;gap:34px}
+    .sheet{max-width:560px}
+    .sec-head{grid-template-columns:1fr;gap:12px}
+    .decision-grid,.network-grid,.model-grid,.run-grid,.stress-grid,.audit-grid,.closing{grid-template-columns:1fr}
+    .run-table{border-right:0;border-bottom:1px solid var(--rule-strong)}
+    .net-copy{max-width:640px}
+    .code-sheet{min-width:0}
+    .shock-card{max-width:560px}
+  }
+  @media (max-width:760px){
+    .wrap{padding:0 18px}
+    .bar-in{padding:0 18px;gap:10px}
+    .doc-id span{display:none}
+    .bar nav{overflow-x:auto}
+    .bar nav::-webkit-scrollbar{display:none}
+    .bar nav a{padding:0 9px;white-space:nowrap}
+    .bar nav a i{display:none}
+    .bar-tools{gap:9px}
+    .bar-tools .gh span{display:none}
+    .memo-meta{grid-template-columns:1fr 1fr;margin-top:18px}
+    .memo-meta div{padding:9px 10px 10px;border-bottom:1px solid var(--rule)}
+    .memo-meta div:nth-child(2n){border-right:0}
+    .memo-meta div:nth-child(-n+2){padding-top:10px}
+    .memo-meta div:first-child{padding-left:0}
+    .memo-meta div:last-child{text-align:left;padding-right:0}
+    .memo-meta div:nth-child(3){padding-left:0}
+    .hero{padding:32px 0 30px;gap:28px}
+    h1{font-size:clamp(2.3rem,10.2vw,3.4rem)}
+    .hero-lead{font-size:14.5px}
+    .kpi-band{grid-template-columns:1fr 1fr}
+    .kpi{padding:14px 14px 13px!important;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+    .kpi:nth-child(2n){border-right:0}
+    .kpi:first-child{padding-left:0!important}
+    .kpi:nth-child(3){padding-left:0!important;border-bottom:0}
+    .kpi:nth-child(4){border-bottom:0}
+    .kpi b{font-size:25px}
+    section{padding-top:56px}
+    h2{font-size:clamp(1.85rem,8.4vw,2.6rem)}
+    .rec{grid-template-columns:30px minmax(0,1fr);gap:10px}
+    .rec .r-impact{grid-column:2;text-align:left;margin-top:2px}
+    .et-row,.et-top,.et-total{grid-template-columns:minmax(0,1.2fr) 70px 70px 62px;padding-left:11px;padding-right:11px;gap:5px}
+    .et-row span:first-child{font-size:11.5px}
+    .et-row span:not(:first-child),.et-top span:not(:first-child),.et-total span{font-size:10px}
+    .net-board{min-width:0}
+    .seg-ctrl button{padding:8px 10px;font-size:8.5px}
+    .math-sheet{padding:16px 15px 14px}
+    .math-line{font-size:15px;grid-template-columns:26px minmax(0,1fr)}
+    pre{font-size:10.5px;padding:14px 12px 16px}
+    .rt-head{display:none}
+    .rt-row{grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:11px 12px}
+    .rt-row .m{grid-column:1;grid-row:1}
+    .rt-row .cert{grid-column:2;grid-row:1;text-align:right}
+    .rt-row .t{grid-column:1;grid-row:2}
+    .rt-row .w{grid-column:2;grid-row:2;text-align:right}
+    .run-chart{padding:12px 12px 11px}
+    .bars{min-width:0}
+    .bar-row{grid-template-columns:104px minmax(0,1fr) 60px;gap:8px}
+    .bar-axis{grid-template-columns:104px minmax(0,1fr) 60px;gap:8px}
+    .shock-big b{font-size:36px}
+    .audit-head{align-items:flex-start;flex-direction:column;gap:6px}
+    .at-head,.at-row{grid-template-columns:minmax(0,1.15fr) 80px 58px 42px;padding-left:10px;padding-right:10px;gap:5px}
+    .at-head{font-size:7.5px}
+    .at-row{font-size:11px}
+    .at-row span:nth-child(2),.at-row span:nth-child(3){font-size:9px}
+    .db-row{grid-template-columns:minmax(0,1fr) 78px 68px;padding:9px 11px;gap:5px}
+    .db-row span{font-size:11px}
+    .db-row b,.db-row em{font-size:9px}
+    .closing h3{font-size:27px}
+  }
+  @media (max-width:430px){
+    .bar nav a:nth-child(n+5){display:none}
+    .big-money{font-size:3rem}
+    .sheet-head,.sheet-big,.sheet-rows div{padding-left:16px;padding-right:16px}
+    .sheet-proof{padding-left:16px;padding-right:16px}
+    .scenario-chips button{font-size:8.8px;padding:7px 8px}
+    .math-line{font-size:14px}
+    .shock-mini div{padding:10px 16px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  }
+
+  /* shared report theme layer */
+  :root{--on-ink-muted:#a9b8b0;--on-ink-accent:#8fd3bd}
+  html[data-theme="dark"]{
+    --paper:#0d1311;--paper-2:#141c19;--panel:#111915;--ink:#ece8dc;--ink-2:#cbd4ce;--muted:#8e9c95;
+    --rule:rgba(236,232,220,.15);--rule-strong:rgba(236,232,220,.38);
+    --teal:#3fc3a5;--teal-wash:#123028;--rust:#ff7b54;--rust-wash:#3a1d15;
+    --blue:#74addd;--blue-wash:#12283a;--amber:#e6b75c;--sand:#1b2420;
+    --on-ink-muted:#5f7169;--on-ink-accent:#0b6f5c;
+  }
+  .bar-logo{width:34px;height:34px;display:block;flex:none}
+  .doc-id{align-items:center;gap:9px}
+  .doc-id .id-text{display:flex;flex-direction:column;gap:4px}
+  .doc-id b{font-family:var(--serif);font-weight:500;font-size:22px;letter-spacing:-.025em;line-height:1}
+  .bar-tools{gap:12px}
+  .bar-tools .edition{display:flex;align-items:center}
+  .bar-tools .edition>summary{background:transparent;border-color:var(--rule-strong)}
+  .bar-tools .edition>summary:hover,.bar-tools .edition[open]>summary{background:var(--ink);color:var(--paper)}
+  .et-total .d{color:var(--on-ink-accent)}
+  .rt-row.on .m small,.rt-row.on .cert{color:var(--on-ink-muted)}
+  .rt-row.on .t,.rt-row.on .w{color:var(--on-ink-muted)}
+  .code-sheet{background:#121a17;border-color:rgba(236,232,220,.3);color:#e9e6dc}
+  .code-head{border-bottom-color:rgba(233,230,220,.16);color:#93a19a}
+  .code-head em{color:#8fd3bd}
+  .code-foot{border-top-color:rgba(233,230,220,.16);color:#93a19a}
+  .net-board{background:#fbfaf6}
+  .net-board .net-cap{background:#f6f4ee;color:#6e7872;border-top-color:rgba(20,35,30,.16)}
+  .net-board .net-cap b{color:#14231e}
+  .net-board .seg-ctrl{background:#fbfaf6;border-color:rgba(20,35,30,.42)}
+  .net-board .seg-ctrl button{color:#14231e}
+  .net-board .seg-ctrl button:hover{background:#efece3}
+  .net-board .seg-ctrl button.on{background:#14231e;color:#f6f4ee}
+  #rcSvg text{fill:var(--muted)}
+  .seal-note{color:var(--on-ink-muted)}
+  .foot .f-logo{width:24px;height:24px;display:block}
+  .foot-brand{display:flex;align-items:center;gap:9px}
+  .foot-links{display:flex;gap:14px;flex-wrap:wrap}
+  .foot-links a{border-bottom:1px solid var(--rule);padding-bottom:1px}
+  .foot-links a:hover{color:var(--teal);border-color:var(--teal)}
+  @media (max-width:1180px){.bar-tools .guide-link{display:none}}
+  @media (max-width:760px){
+    .bar-logo{width:29px;height:29px}
+    .doc-id b{font-size:19px}
+    .bar-tools .edition>summary span{display:none}
+    .foot-links{gap:10px}
+  }
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="bar-in">
+    <a class="doc-id" href="index.html" aria-label="moonopt home">
+      <img class="bar-logo" src="assets/logo.svg" alt="moonopt logo">
+      <span class="id-text"><b>moonopt</b><span data-zh="运营复盘 · 第 07 期">Operations Review · 07</span></span>
+    </a>
+    <nav aria-label="Report sections">
+      <a href="#decision"><i>01</i><span data-zh="决策">Decision</span></a>
+      <a href="#network"><i>02</i><span data-zh="网络">Network</span></a>
+      <a href="#model"><i>03</i><span data-zh="模型">Model</span></a>
+      <a href="#run"><i>04</i><span data-zh="求解">Solvers</span></a>
+      <a href="#stress"><i>05</i><span data-zh="压力">Stress</span></a>
+      <a href="#audit"><i>06</i><span data-zh="核验">Audit</span></a>
+    </nav>
+    <div class="bar-tools">
+      <a class="guide-link" href="guide.html" data-zh="指南 ↗">Guide ↗</a>
+      <a class="guide-link" href="api.html">API ↗</a>
+      <a class="guide-link" href="workbench.html" data-zh="工作台 ↗">Workbench ↗</a>
+      <details class="edition">
+        <summary aria-label="Edition settings"><i></i><span data-zh="版式">Edition</span><span data-edition-state>system</span></summary>
+        <div class="edition-panel">
+          <fieldset>
+            <legend data-zh="主题">Theme</legend>
+            <div class="edition-opts">
+              <label><input type="radio" name="theme" value="system" data-theme-option checked><span data-zh="自动">System</span></label>
+              <label><input type="radio" name="theme" value="light" data-theme-option><span data-zh="浅色">Light</span></label>
+              <label><input type="radio" name="theme" value="dark" data-theme-option><span data-zh="深色">Dark</span></label>
+              <label><input type="radio" name="theme" value="scheduled" data-theme-option><span data-zh="07–19 日间">Scheduled</span></label>
+            </div>
+            <div class="edition-zone">
+              <label for="edition-tz-index" data-zh="时区">Zone</label>
+              <input id="edition-tz-index" data-zone-input list="tz-list-index" placeholder="Asia/Shanghai" autocomplete="off" spellcheck="false">
+              <datalist id="tz-list-index">
+                <option value="UTC"></option><option value="Asia/Shanghai"></option><option value="Asia/Tokyo"></option>
+                <option value="Asia/Singapore"></option><option value="Europe/London"></option><option value="America/New_York"></option>
+                <option value="America/Los_Angeles"></option>
+              </datalist>
+            </div>
+            <p class="edition-note" data-zh="手册切换仅存于本次会话。定时模式按 07:00–19:00 视为日间。">Manual choices live in this session only. Scheduled treats 07:00–19:00 as day.</p>
+          </fieldset>
+          <fieldset>
+            <legend data-zh="语言">Language</legend>
+            <div class="edition-opts">
+              <label><input type="radio" name="lang" value="en" data-lang-option checked><span>English</span></label>
+              <label><input type="radio" name="lang" value="zh" data-lang-option><span>中文</span></label>
+            </div>
+          </fieldset>
+        </div>
+      </details>
+      <a class="gh" href="https://github.com/moonbitstack/moonopt" aria-label="GitHub repository">
+        <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+        <span>GitHub</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap">
+    <div class="memo-meta">
+      <div><span data-zh="呈报">Prepared for</span><b>Halden Cold Chain · Board</b></div>
+      <div><span data-zh="议题">Subject</span><b>Q3 capacity &amp; lane plan</b></div>
+      <div><span data-zh="模型">Model</span><b>m-2417 · 31-day horizon</b></div>
+      <div><span data-zh="决策期限">Decision due</span><b>30 Sep 2026</b></div>
+    </div>
+
+    <section class="hero" aria-label="Executive summary">
+      <div>
+        <div class="kicker" data-zh="董事会简报 · 运营复盘">Board brief · Operations review</div>
+        <h1 data-zh="每月从冷链中省下 ¥0.84M——不牺牲服务。">Take <em>¥0.84M</em> a month out of the cold chain — without touching service.</h1>
+        <p class="hero-lead" data-zh="Halden 运营 3 个仓、42 条干线、118 个温控交付点。本季高峰方案新增郑州越库仓并把 14 条长途线路改为电动冷藏；比现行方案便宜 10.7%、履约率高 1.8 个百分点，每个数字都回代原始模型复核。">Halden runs three depots, 42 lanes and 118 temperature-controlled delivery points. This quarter's peak plan adds one cross-dock in Zhengzhou and converts 14 long-haul lanes to electric. It is <b>10.7% cheaper than the current plan, 1.8 points more reliable</b>, and every figure on this page is re-checked against the original model.</p>
+        <div class="source-line">
+          <span><i></i>Model m-2417</span>
+          <span>18,642 continuous · 96 binary · 27,910 rows</span>
+          <span>Verified by @moonopt.verify</span>
+        </div>
+      </div>
+
+      <aside class="sheet" aria-label="Decision summary">
+        <div class="sheet-head"><span><b>Decision sheet</b> · base case</span><span id="sheetScenario">Scenario · Base</span></div>
+        <div class="sheet-big">
+          <span class="lbl" data-zh="月度到岸成本节省">Monthly landed-cost saving</span>
+          <div class="big-money"><span class="cur">¥</span><span id="bigSave">840k</span><small>per month</small></div>
+          <div class="big-delta"><span class="down" id="bigPct">−10.7%</span><span>vs. ¥<span id="bigBase">7.84M</span> current plan</span></div>
+        </div>
+        <div class="sheet-rows">
+          <div><span>Optimized cost</span><b>¥<span id="sheetOpt">7.00</span><small>M / mo</small></b></div>
+          <div><span>Service level (24h)</span><b><span id="sheetFill">98.9</span><small>%</small></b></div>
+        </div>
+        <div class="sheet-proof">
+          <span>Verified residual <b>1.2e−11</b></span>
+          <span>Original model · no edits</span>
+        </div>
+      </aside>
+    </section>
+
+    <div class="kpi-band" aria-label="Key results">
+      <div class="kpi"><span data-zh="月度到岸成本">Monthly landed cost</span><b>¥<span id="kpiCost">7.00M</span></b><em class="good" id="kpiCostDelta">↓ ¥0.84M vs. current plan</em></div>
+      <div class="kpi"><span data-zh="24 小时履约率">Service level · 24h</span><b><span id="kpiFill">98.9%</span></b><em class="good" id="kpiFillDelta">↑ 1.8 pts · target 98.5%</em></div>
+      <div class="kpi"><span data-zh="碳排 · tCO₂e / 月">Carbon · tCO₂e / mo</span><b><span id="kpiCarbon">1,601</span></b><em class="good">↓ 13.9% · 259 t avoided</em></div>
+      <div class="kpi"><span data-zh="证书残差">Certificate residual</span><b>1.2e−11</b><em>primal · dual · integrality</em></div>
+    </div>
+  </div>
+
+  <!-- 01 DECISION -->
+  <section id="decision">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="sec-no"><i>01</i> <span data-zh="决策">The decision</span></div>
+          <h2 data-zh="三步动作，一份方案。">Three moves. One <em>plan</em>.</h2>
+        </div>
+        <p data-zh="建议来自同一个 31 天网络模型：在硬碳排上限与 98.5% 履约下限内，联合决定仓内装载、线路分配、车队结构、月台预约和一个新增越库仓。">The recommendation comes from a single 31-day network model. It jointly chooses depot loading, lane allocation, fleet mix, dock appointments and one new cross-dock under a hard carbon cap and a 98.5% service floor.</p>
+      </div>
+      <div class="decision-grid">
+        <div>
+          <div class="rec-label" data-zh="致董事会建议">Recommendation to the board</div>
+          <div class="recs">
+            <div class="rec">
+              <span class="r-no">01</span>
+              <div>
+                <h3 data-zh="在郑州新增 6,400 托越库仓">Open a 6,400-pallet cross-dock in Zhengzhou</h3>
+                <p>Lease starts 1 Oct. Absorbs the northbound overflow corridor currently trucked from Xi'an; fixed cost ¥185k/month is paid back by lower line-haul and spoilage.</p>
+              </div>
+              <div class="r-impact">−¥480k<small>freight + spoilage / mo</small></div>
+            </div>
+            <div class="rec">
+              <span class="r-no">02</span>
+              <div>
+                <h3 data-zh="将 14 条长途干线改为电动冷藏">Convert 14 long-haul lanes to electric reefer</h3>
+                <p>Depot-to-depot and Zhengzhou spokes only; leased battery units with night charging inside the existing power envelope.</p>
+              </div>
+              <div class="r-impact">−¥230k<small>energy + carbon / mo</small></div>
+            </div>
+            <div class="rec">
+              <span class="r-no">03</span>
+              <div>
+                <h3 data-zh="将月台预约纳入优化器">Move dock appointments into the optimizer</h3>
+                <p>Replace the 04:00 manual cut-off with scheduled windows. Cuts temperature excursions and expedited runs without adding shifts.</p>
+              </div>
+              <div class="r-impact">−¥130k<small>expedite + overtime / mo</small></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="econ-table" aria-label="Base-case economics">
+          <div class="et-head"><span>Base-case economics</span><span>Monthly · CNY</span></div>
+          <div class="et-top"><span>Cost line</span><span>Current</span><span>Optimized</span><span>Delta</span></div>
+          <div class="et-row"><span>Line-haul &amp; last-mile freight</span><span>4,260,000</span><span>3,890,000</span><span class="d">−370,000</span></div>
+          <div class="et-row"><span>Depot handling &amp; storage</span><span>2,150,000</span><span>2,030,000</span><span class="d">−120,000</span></div>
+          <div class="et-row"><span>Spoilage &amp; excursion loss</span><span>860,000</span><span>610,000</span><span class="d">−250,000</span></div>
+          <div class="et-row"><span>Expedited freight &amp; overtime</span><span>570,000</span><span>470,000</span><span class="d">−100,000</span></div>
+          <div class="et-total"><b>Total landed cost</b><span>7,840,000</span><span>7,000,000</span><span class="d">−840,000</span></div>
+          <div class="et-note">Fixed lease of ¥185k included in optimized depot cost. All rows come from model m-2417; rounding on display only.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 NETWORK -->
+  <section id="network">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="sec-no"><i>02</i> <span data-zh="网络">The network</span></div>
+          <h2 data-zh="瓶颈不是仓容，而是月台的时间。">The bottleneck is not <em>space</em>. It is <em>time</em> at the dock.</h2>
+        </div>
+        <p>Halden's current plan fills Xi'an cold storage to 97% between Tuesday and Thursday, then pays for emergency trucks. Moving volume to a fourth node only helps if dock windows, battery range and cold chain hold together.</p>
+      </div>
+      <div class="network-grid">
+        <div class="net-copy">
+          <p>In the current plan, 11,240 pallets a month travel the Zhengzhou corridor from Xi'an. The optimizer sends 8,900 of them through a new Zhengzhou cross-dock and keeps 2,340 on direct electric lanes. That removes <b>2,140 vehicle-km per week</b> and frees 9% of Xi'an's cold storage.</p>
+          <ul class="net-facts">
+            <li><span>Depots in scope</span><b>3 existing + 1 new</b></li>
+            <li><span>Delivery lanes</span><b>42 lanes</b></li>
+            <li><span>Temperature band</span><b>2–8°C · no excursion</b></li>
+            <li><span>Service floor</span><b>98.5% within 24h</b></li>
+            <li><span>Carbon cap</span><b>1,650 tCO₂e / month</b></li>
+          </ul>
+        </div>
+        <div>
+          <div class="seg-ctrl" role="group" aria-label="Network plan switch">
+            <button type="button" class="on" id="netBase">Current plan</button>
+            <button type="button" id="netOpt">Optimized plan</button>
+          </div>
+          <div class="net-board">
+            <svg id="netSvg" viewBox="0 0 760 440" role="img" aria-label="Stylized depot and lane network diagram comparing current and optimized plan">
+              <defs>
+                <pattern id="gridp" width="24" height="24" patternUnits="userSpaceOnUse">
+                  <path d="M24 0H0V24" fill="none" stroke="#14231e" stroke-opacity=".055" stroke-width="1"/>
+                </pattern>
+                <marker id="arrOpt" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#0e6a57"/></marker>
+              </defs>
+              <rect width="760" height="440" fill="url(#gridp)"/>
+              <!-- region grid labels -->
+              <g font-family="JetBrains Mono,monospace" font-size="8.5" fill="#6e7872" letter-spacing="1">
+                <text x="18" y="22">WEST / SOUTH-WEST</text>
+                <text x="652" y="22" text-anchor="end">CENTRAL / EAST</text>
+                <text x="18" y="428">FIG. 1 — PRIMARY LANE FLOWS · PAL / MONTH</text>
+              </g>
+              <!-- baseline lanes (Xi'an long haul) -->
+              <g class="base-only" fill="none" stroke="#2b5b86" stroke-opacity=".55" stroke-width="2.4">
+                <path d="M258 128 C 350 60, 470 78, 584 96" />
+                <path d="M258 128 C 360 120, 470 128, 584 150" />
+                <path d="M258 128 C 330 180, 470 190, 584 206" />
+              </g>
+              <g class="base-only" fill="none" stroke="#c9512a" stroke-width="3.2" stroke-dasharray="7 5">
+                <path d="M258 128 C 380 92, 500 110, 620 280" />
+              </g>
+              <!-- optimized lanes from Zhengzhou -->
+              <g class="opt-only" fill="none" stroke="#0e6a57" stroke-width="3.4" marker-end="url(#arrOpt)">
+                <path d="M482 196 C 520 148, 548 120, 584 96" />
+                <path d="M482 196 C 520 176, 548 160, 584 150" />
+                <path d="M482 196 C 520 202, 548 204, 584 206" />
+                <path d="M482 196 C 520 224, 556 238, 584 262" />
+              </g>
+              <g class="opt-only" fill="none" stroke="#0e6a57" stroke-width="2.2" stroke-opacity=".8">
+                <path d="M258 128 C 320 150, 400 172, 482 196" stroke-dasharray="2 5"/>
+                <path d="M196 288 C 300 300, 380 240, 482 196" stroke-dasharray="2 5"/>
+              </g>
+              <!-- existing lanes -->
+              <g fill="none" stroke="#2b5b86" stroke-opacity=".5" stroke-width="2.2">
+                <path d="M196 288 C 150 210, 200 170, 258 128"/>
+                <path d="M196 288 C 120 360, 80 370, 62 352"/>
+                <path d="M196 288 C 260 350, 300 372, 344 372"/>
+                <path d="M196 288 C 240 260, 300 250, 360 280"/>
+                <path d="M620 280 C 570 300, 520 300, 480 326"/>
+                <path d="M620 280 C 640 230, 640 180, 640 126"/>
+                <path d="M620 280 C 650 330, 680 348, 706 356"/>
+                <path d="M258 128 C 310 100, 380 110, 452 118" stroke-opacity=".35"/>
+              </g>
+              <!-- baseline flow labels -->
+              <g class="base-only" font-family="JetBrains Mono,monospace" font-size="8.5" fill="#6e7872">
+                <text x="383" y="66">11,240 pallets / mo via Xi'an</text>
+                <text x="438" y="300" fill="#c9512a">overflow corridor · 2,140 km/wk</text>
+              </g>
+              <g class="opt-only" font-family="JetBrains Mono,monospace" font-size="8.5" fill="#0e6a57">
+                <text x="500" y="122">8,900 pallets / mo</text>
+                <text x="304" y="164">balance 2,340 elec.</text>
+              </g>
+              <!-- destination nodes -->
+              <g fill="#f6f4ee" stroke="#14231e" stroke-width="1.3">
+                <circle cx="584" cy="96" r="5"/>
+                <circle cx="584" cy="150" r="5"/>
+                <circle cx="584" cy="206" r="5"/>
+                <circle cx="584" cy="262" r="5"/>
+                <circle cx="62" cy="352" r="5"/>
+                <circle cx="344" cy="372" r="5"/>
+                <circle cx="360" cy="280" r="5"/>
+                <circle cx="480" cy="326" r="5"/>
+                <circle cx="640" cy="126" r="5"/>
+                <circle cx="706" cy="356" r="5"/>
+              </g>
+              <g font-family="JetBrains Mono,monospace" font-size="8.2" fill="#6e7872">
+                <text x="596" y="99">Shijiazhuang</text>
+                <text x="596" y="153">Jinan</text>
+                <text x="596" y="209">Hefei</text>
+                <text x="596" y="265">Nanchang</text>
+                <text x="48" y="373" text-anchor="middle">Chongqing</text>
+                <text x="344" y="392" text-anchor="middle">Guiyang</text>
+                <text x="360" y="268" text-anchor="middle">Kunming</text>
+                <text x="480" y="344" text-anchor="middle">Changsha</text>
+                <text x="640" y="115" text-anchor="middle">Taiyuan</text>
+                <text x="706" y="376" text-anchor="middle">Fuzhou</text>
+              </g>
+              <!-- existing hubs -->
+              <g>
+                <rect x="238" y="108" width="40" height="40" fill="#14231e"/>
+                <text x="258" y="133" text-anchor="middle" font-family="Instrument Sans,sans-serif" font-weight="600" font-size="11" fill="#f6f4ee">XA</text>
+                <text x="210" y="166" font-family="Instrument Sans,sans-serif" font-weight="600" font-size="11">Xi'an</text>
+                <text x="210" y="179" font-family="JetBrains Mono,monospace" font-size="8" fill="#6e7872">cold store 97%</text>
+
+                <rect x="176" y="268" width="40" height="40" fill="#14231e"/>
+                <text x="196" y="293" text-anchor="middle" font-family="Instrument Sans,sans-serif" font-weight="600" font-size="11" fill="#f6f4ee">CD</text>
+                <text x="150" y="326" font-family="Instrument Sans,sans-serif" font-weight="600" font-size="11">Chengdu</text>
+                <text x="150" y="339" font-family="JetBrains Mono,monospace" font-size="8" fill="#6e7872">hub · 84% util</text>
+
+                <rect x="600" y="260" width="40" height="40" fill="#14231e"/>
+                <text x="620" y="285" text-anchor="middle" font-family="Instrument Sans,sans-serif" font-weight="600" font-size="11" fill="#f6f4ee">WH</text>
+                <text x="600" y="314" font-family="Instrument Sans,sans-serif" font-weight="600" font-size="11">Wuhan</text>
+                <text x="600" y="327" font-family="JetBrains Mono,monospace" font-size="8" fill="#6e7872">hub · 79% util</text>
+              </g>
+              <!-- new hub -->
+              <g class="new-hub">
+                <circle class="pulse-ring" cx="482" cy="196" r="14" fill="none" stroke="#c9512a" stroke-width="1.4"/>
+                <rect x="462" y="176" width="40" height="40" fill="#0e6a57" stroke="#c9512a" stroke-width="2"/>
+                <text x="482" y="201" text-anchor="middle" font-family="Instrument Sans,sans-serif" font-weight="600" font-size="11" fill="#f6f4ee">ZZ</text>
+                <text x="462" y="236" font-family="Instrument Sans,sans-serif" font-weight="600" font-size="11" fill="#0e6a57">Zhengzhou</text>
+                <text x="462" y="249" font-family="JetBrains Mono,monospace" font-size="8" fill="#c9512a">NEW cross-dock · 81% util</text>
+              </g>
+              <!-- north arrow -->
+              <g transform="translate(716 52)" stroke="#14231e" stroke-width="1">
+                <path d="M0 14V0M0 0l-4 6M0 0l4 6"/>
+                <text x="0" y="26" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="7.5" fill="#6e7872" stroke="none">N</text>
+              </g>
+            </svg>
+            <div class="net-cap">
+              <span><b>Fig. 1</b> · Stylized schematic, not to scale. Widths show monthly pallet flow.</span>
+              <span id="netCaption">Current: Xi'an carries the northbound corridor</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 MODEL -->
+  <section id="model">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="sec-no"><i>03</i> <span data-zh="模型">The model</span></div>
+          <h2 data-zh="一个模型，只用 MoonBit 写一次。">One model, written once in <em>MoonBit</em>.</h2>
+        </div>
+        <p>Variables, constraints and the objective live in one typed model. Detection reads the problem class, bridges rewrite it into the standard form each solver accepts, and duals map back to business units.</p>
+      </div>
+      <div class="model-grid">
+        <div class="math-sheet">
+          <div class="mh"><span>Model m-2417 · compact form</span><span>31 periods · CNY</span></div>
+          <div class="math-line">
+            <span class="eq">OBJ</span>
+            <div>min <em>Σ</em><sub>t,l</sub> (c<sup>fix</sup><sub>t</sub> + c<sup>var</sup><sub>l</sub>) x<sub>tl</sub> + <em>Σ</em><sub>t,s</sub> p<sub>s</sub> w<sub>ts</sub> + <em>Σ</em><sub>t</sub> κ z<sub>t</sub><small>Landed cost incl. spoilage, expedite and fixed lease.</small></div>
+          </div>
+          <div class="math-line">
+            <span class="eq">(1)</span>
+            <div><em>Σ</em><sub>h</sub> x<sub>t,h,d</sub> <span class="op">=</span> d<sub>t,d</sub><small>Every delivery point served within its window.</small></div>
+          </div>
+          <div class="math-line">
+            <span class="eq">(2)</span>
+            <div><em>Σ</em><sub>d</sub> x<sub>t,h,d</sub> <span class="op">≤</span> cap<sub>h</sub> + 6,400 y<sub>ZZ</sub><small>Depot throughput; Zhengzhou enabled by binary y.</small></div>
+          </div>
+          <div class="math-line">
+            <span class="eq">(3)</span>
+            <div>u<sub>t</sub><sup>temp</sup> <span class="op">≤</span> 2–8°C · <em>exp</em>(δ e<sub>t</sub>)<small>Nonlinear excursion loss in temperature-sensitive lanes.</small></div>
+          </div>
+          <div class="math-line">
+            <span class="eq">(4)</span>
+            <div><em>Σ</em><sub>t,l</sub> g<sub>l</sub> x<sub>tl</sub> <span class="op">≤</span> 1,650 tCO₂e<small>Carbon cap; shadow price at optimum ¥86 / t.</small></div>
+          </div>
+          <div class="math-line">
+            <span class="eq">(5)</span>
+            <div>service(x) <span class="op">≥</span> 0.985 · x<sub>ZZ</sub> ≤ 14<small>24-hour service floor and electric lane conversion cap.</small></div>
+          </div>
+          <div class="math-foot"><span>18,642 continuous</span><span>96 binary</span><span>27,910 rows</span><span>2 nonlinear terms</span></div>
+        </div>
+        <div class="code-sheet">
+          <div class="code-head"><span>solve_and_verify.mbt</span><em>model · solve · verify</em></div>
+<pre data-lang="mbt"><code><span class="c4">// one model, every solver behind the same contract</span>
+<span class="c3">let</span> m = <span class="c2">@spec.OptModel</span>::new(sense=<span class="c2">@spec.Sense</span>::Minimize)
+<span class="c3">let</span> x = m.add_var(<span class="c1">"x"</span>, <span class="c1">0.0</span>, <span class="c1">1.0e30</span>)
+<span class="c3">let</span> y = m.add_var(<span class="c1">"y"</span>, <span class="c1">0.0</span>, <span class="c1">1.0e30</span>)
+m.set_linear_obj([<span class="c1">-3.0</span>, <span class="c1">-2.0</span>])
+m.add_constraint(<span class="c1">"c1"</span>, [(x, <span class="c1">1.0</span>), (y, <span class="c1">1.0</span>)],
+  <span class="c2">@spec.RelOp</span>::Le, <span class="c1">4.0</span>)
+m.add_constraint(<span class="c1">"c2"</span>, [(x, <span class="c1">2.0</span>), (y, <span class="c1">1.0</span>)],
+  <span class="c2">@spec.RelOp</span>::Le, <span class="c1">5.0</span>)
+
+<span class="c3">let</span> res = <span class="c4">@moonopt</span>.solve(m)
+<span class="c4">// Optimal · x* = (1.0, 3.0) · f* = −9.0</span>
+<span class="c3">let</span> report = <span class="c4">@moonopt</span>.verify(m, res.x)
+<span class="c4">// feasible: true · original residual 3.1e−12</span></code></pre>
+          <div class="code-foot">The snippet is the package quickstart. It compiles on wasm, wasm-gc, js and native.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 SOLVERS -->
+  <section id="run">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="sec-no"><i>04</i> <span data-zh="求解">The solve</span></div>
+          <h2 data-zh="六种求解器，同一个答案。">Six solvers. One <em>answer</em>.</h2>
+        </div>
+        <p>Every run starts from the same snapshot. Select a method to see its convergence trace and what it hands back — a primal point, a dual certificate, or both — before the final plan is assembled.</p>
+      </div>
+      <div class="run-meta">
+        <span><i></i>Deterministic run</span><span>seed 42</span><span>8 threads</span><span>total wall 3.11 s</span><span>all tolerances 1e−7 / 1e−4 rel. gap</span>
+      </div>
+      <div class="run-grid">
+        <div class="run-table" role="tablist" aria-label="Solver runs">
+          <div class="rt-head"><span>Method</span><span>Wall</span><span>Work</span><span>Returns</span></div>
+          <button class="rt-row on" type="button" data-key="simplex">
+            <span class="m">Two-phase simplex<small>LP relaxation · revised tableau</small></span>
+            <span class="t">0.38 s</span><span class="w">14 pivots</span><span class="cert">primal + dual</span>
+          </button>
+          <button class="rt-row" type="button" data-key="ipm">
+            <span class="m">Interior point<small>Mehrotra · Gondzio corrector</small></span>
+            <span class="t">0.41 s</span><span class="w">9 iterations</span><span class="cert">primal + dual</span>
+          </button>
+          <button class="rt-row" type="button" data-key="pdhg">
+            <span class="m">Halpern PDHG<small>five-phase restart · first-order</small></span>
+            <span class="t">0.22 s</span><span class="w">212 iterations</span><span class="cert">primal point</span>
+          </button>
+          <button class="rt-row" type="button" data-key="mip">
+            <span class="m">Branch &amp; bound<small>cuts · feasibility pump · pool</small></span>
+            <span class="t">2.94 s</span><span class="w">37 nodes · 6 cuts</span><span class="cert">integer optimum</span>
+          </button>
+          <button class="rt-row" type="button" data-key="nlp">
+            <span class="m">Filter NLP<small>restoration · symbolic gradients</small></span>
+            <span class="t">0.62 s</span><span class="w">23 iterations</span><span class="cert">KKT point</span>
+          </button>
+          <button class="rt-row" type="button" data-key="cp">
+            <span class="m">Constraint programming<small>lazy clause generation · dock windows</small></span>
+            <span class="t">0.47 s</span><span class="w">1,284 decisions</span><span class="cert">feasible schedule</span>
+          </button>
+        </div>
+        <div class="run-chart">
+          <div class="rc-top"><b id="rcTitle">Simplex · primal–dual gap</b><span id="rcTag">log scale · 14 pivots</span></div>
+          <svg id="rcSvg" viewBox="0 0 600 270" role="img" aria-label="Convergence trace for selected solver" style="color:var(--ink)">
+            <defs>
+              <pattern id="cgrid" width="60" height="41.25" patternUnits="userSpaceOnUse">
+                <path d="M60 0H0V41.25" fill="none" stroke="currentColor" stroke-opacity=".1" stroke-width="1"/>
+              </pattern>
+            </defs>
+            <rect x="42" y="14" width="540" height="206" fill="url(#cgrid)"/>
+            <g id="rcAxes" font-family="JetBrains Mono,monospace" font-size="8.5" style="fill:var(--muted)"></g>
+            <polyline id="rcPrimal" fill="none" style="stroke:var(--teal)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" points=""/>
+            <polyline id="rcDual" fill="none" style="stroke:var(--rust)" stroke-width="1.5" stroke-dasharray="5 4" stroke-linejoin="round" points=""/>
+            <circle id="rcDot" r="4" style="fill:var(--teal)"/>
+            <g id="rcNote" font-family="JetBrains Mono,monospace" font-size="9" style="fill:var(--muted)"></g>
+          </svg>
+          <div class="rc-read">
+            <div><span>Termination</span><b id="rcOut">Optimal</b></div>
+            <div><span>Final gap</span><b id="rcGap">1.2e−11</b></div>
+            <div><span>Certificate</span><b id="rcCert">primal + dual</b></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 STRESS -->
+  <section id="stress">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="sec-no"><i>05</i> <span data-zh="压力测试">The stress test</span></div>
+          <h2 data-zh="签署前先测 downside。">Test the downside <em>before</em> signing.</h2>
+        </div>
+        <p>The same network model is re-solved under five input shocks. The board hurdle is ¥500k a month in savings. The plan clears it in every case tested, including an 8% volume drop that leaves the new lease partly idle.</p>
+      </div>
+      <div class="stress-grid">
+        <div>
+          <div class="scenario-chips" role="group" aria-label="Shock scenarios">
+            <button type="button" class="on" data-sc="base">Base case</button>
+            <button type="button" data-sc="fuel">Diesel +25%</button>
+            <button type="button" data-sc="power">Power +18%</button>
+            <button type="button" data-sc="lowvol">Demand −8%</button>
+            <button type="button" data-sc="highvol">Demand +12%</button>
+          </div>
+          <div class="bars" aria-label="Monthly saving by scenario">
+            <button class="bar-row on" type="button" data-sc="base"><span class="bl">Base case</span><span class="bar-track"><span class="bar-fill" style="width:84.8%"></span></span><span class="bv">¥840k</span></button>
+            <button class="bar-row" type="button" data-sc="fuel"><span class="bl">Diesel +25%</span><span class="bar-track"><span class="bar-fill" style="width:92.9%"></span></span><span class="bv">¥920k</span></button>
+            <button class="bar-row" type="button" data-sc="power"><span class="bl">Power +18%</span><span class="bar-track"><span class="bar-fill" style="width:76.8%"></span></span><span class="bv">¥760k</span></button>
+            <button class="bar-row" type="button" data-sc="lowvol"><span class="bl">Demand −8%</span><span class="bar-track"><span class="bar-fill" style="width:58.6%"></span></span><span class="bv">¥580k</span></button>
+            <button class="bar-row" type="button" data-sc="highvol"><span class="bl">Demand +12%</span><span class="bar-track"><span class="bar-fill" style="width:100%"></span></span><span class="bv">¥990k</span></button>
+          </div>
+          <div class="bar-axis"><span>Monthly saving vs. current</span><div class="ticks"><span>¥0</span><span>¥250k</span><span>¥500k hurdle</span><span>¥750k</span><span>¥1.0M</span></div><span></span></div>
+        </div>
+        <aside class="shock-card" aria-live="polite">
+          <div class="sh-head"><b id="shTitle">Base case</b><span id="shTag">Scenario 01 / 05</span></div>
+          <div class="shock-big"><b id="shSave">¥840k</b><span id="shPct">10.7% lower cost</span></div>
+          <p id="shBody">Plan holds the 98.5% service floor and cuts landed cost 10.7%. The Zhengzhou cross-dock runs at 81% utilisation and the carbon cap binds at 1,601 tCO₂e.</p>
+          <div class="shock-mini">
+            <div><span>Optimized cost</span><b id="shOpt">¥7.00M / mo</b></div>
+            <div><span>Service level</span><b id="shFill">98.9%</b></div>
+            <div><span>Annualised saving</span><b id="shAnnual">¥10.1M</b></div>
+            <div><span>Hurdle test</span><b id="shHurdle">PASS · ¥500k</b></div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 AUDIT -->
+  <section id="audit">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="sec-no"><i>06</i> <span data-zh="独立核验">The audit</span></div>
+          <h2 data-zh="每个数字都对照原始模型实测。">Every figure is measured against the <em>original model</em>.</h2>
+        </div>
+        <p>Before this report is issued, verification re-evaluates the returned plan against the untouched input constraints — after presolve and bridge inversion — and records the measured residuals in the outcome.</p>
+      </div>
+      <div class="audit-head">
+        <div class="ah-left">
+          <svg viewBox="0 0 16 16" fill="none"><rect x="1" y="1" width="14" height="14" stroke="currentColor" stroke-width="1.4"/><path d="M4 8.2l2.5 2.5L11.6 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <b>Verified · 4 of 4 original-model checks passed</b>
+        </div>
+        <span>Model m-2417 · residual 1.2e−11 · tolerance 1e−7</span>
+      </div>
+      <div class="audit-grid">
+        <div class="audit-tbl">
+          <div class="at-head"><span>Original-model check</span><span>Measured</span><span>Tolerance</span><span></span></div>
+          <div class="at-row"><span>Primal feasibility</span><span>3.2e−11</span><span>1e−7</span><span class="pass">PASS</span></div>
+          <div class="at-row"><span>Dual feasibility</span><span>1.4e−11</span><span>1e−7</span><span class="pass">PASS</span></div>
+          <div class="at-row"><span>Complementarity gap</span><span>2.4e−12</span><span>1e−4</span><span class="pass">PASS</span></div>
+          <div class="at-row"><span>Integrality violation</span><span>0</span><span>0</span><span class="pass">PASS</span></div>
+          <div class="at-foot">Residuals measured on the original model; no post-solve hand edits. A bridge that cannot map duals marks them unavailable rather than filling a number.</div>
+        </div>
+        <div>
+          <div class="dual-block">
+            <div class="db-head"><span>Active constraints &amp; dual prices</span><span>At optimum</span></div>
+            <div class="db-row"><span>Carbon cap · 1,650 tCO₂e</span><b>binding</b><em>¥86 / t</em></div>
+            <div class="db-row"><span>Xi'an cold storage · 97%</span><b>binding</b><em>¥0.42 / pal-day</em></div>
+            <div class="db-row"><span>Zhengzhou dock · 81%</span><b>slack</b><em>¥0.00</em></div>
+            <div class="db-row"><span>Service floor · 98.5%</span><b>slack 0.4 pp</b><em>¥0.00</em></div>
+            <div class="db-note"><b>Why it matters:</b> the dual on Xi'an storage prices one extra pallet-day at ¥0.42 — the exact amount the board should be willing to pay for temporary cold storage before service degrades.</div>
+          </div>
+          <div class="cert-strip">
+            <span><b>Certificate</b> · m-2417 / run 42</span>
+            <span><b>Verify</b> @moonopt.verify(model, x, duals)</span>
+            <span><b>Status</b> VERIFIED</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="closing">
+        <div>
+          <h3>Built with moonopt.</h3>
+          <p>One MoonBit model across LP, mixed-integer, nonlinear, constraint and black-box problems, with shared KKT linear systems and an independent verification layer. Twelve packages, four build targets, no external solver binary.</p>
+          <div class="pkg-line">
+            <span>spec</span><span>detect</span><span>verify</span><span>kkt</span><span>simplex</span><span>pdhg</span><span>mip</span><span>nlp</span><span>cp</span><span>bo</span><span>laws</span><span>moonopt</span>
+          </div>
+        </div>
+        <div class="links-row" aria-label="Documentation links">
+          <a href="#">Guide <span>01 ↗</span></a>
+          <a href="#">API reference <span>02 ↗</span></a>
+          <a href="#">Interactive workbench <span>03 ↗</span></a>
+          <a href="https://github.com/moonbitstack/moonopt">GitHub <span>04 ↗</span></a>
+          <a href="#">mooncakes <span>05 ↗</span></a>
+          <a href="#top">Back to summary <span>↑</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer id="site-footer">
+    <div class="wrap foot">
+      <span class="foot-brand"><img class="f-logo" src="assets/logo.svg" alt="moonopt"><b>moonopt</b> · Operations review 07</span>
+      <span>Halden Cold Chain · model m-2417 · illustrative case</span>
+      <span class="foot-links">
+        <a href="index.html">Home</a><a href="guide.html">Guide</a><a href="api.html">API</a><a href="workbench.html">Workbench</a><a href="https://mooncakes.io/docs/moonbitstack/moonopt">mooncakes</a><a href="https://github.com/moonbitstack/moonopt">GitHub ↗</a>
+      </span>
+    </div>
+  </footer>
+</main>
+
+<script src="assets/site.js"></script>
+<script>
+(function(){
+  const NS="http://www.w3.org/2000/svg";
+
+  // ---------- scenario data ----------
+  const scenarios = {
+    base:{label:"Base case", save:0.84, base:7.84, opt:7.00, pct:10.7, fill:98.9, carbon:1601, tag:"Scenario 01 / 05",
+      body:"Plan holds the 98.5% service floor and cuts landed cost 10.7%. The Zhengzhou cross-dock runs at 81% utilisation and the carbon cap binds at 1,601 tCO₂e."},
+    fuel:{label:"Diesel +25%", save:0.92, base:8.15, opt:7.23, pct:11.3, fill:98.9, carbon:1601, tag:"Scenario 02 / 05",
+      body:"A diesel shock hurts the current plan more than the optimized one: 14 electrified lanes widen the monthly gap to ¥920k while service is unchanged."},
+    power:{label:"Power +18%", save:0.76, base:7.92, opt:7.16, pct:9.6, fill:98.9, carbon:1601, tag:"Scenario 03 / 05",
+      body:"Higher power prices trim the advantage to ¥760k. The plan still clears the ¥500k hurdle and keeps the 98.5% service floor."},
+    lowvol:{label:"Demand −8%", save:0.58, base:7.21, opt:6.63, pct:8.0, fill:99.1, carbon:1473, tag:"Scenario 04 / 05",
+      body:"At 8% lower volume the Zhengzhou lease is partly idle. Saving falls to ¥580k — still above hurdle; break-even utilisation is 71%."},
+    highvol:{label:"Demand +12%", save:0.99, base:8.78, opt:7.79, pct:11.3, fill:98.6, carbon:1793, tag:"Scenario 05 / 05",
+      body:"At 12% higher demand service holds at 98.6% and saving rises to ¥990k. No emergency overflow trucking is needed."}
+  };
+  function fmtSaveM(v){ return "¥" + Math.round(v*1000) + "k"; }
+  function applyScenario(key){
+    const d = scenarios[key];
+    // hero + kpi
+    document.getElementById("bigSave").textContent = Math.round(d.save*1000) + "k";
+    document.getElementById("bigPct").textContent = "−" + d.pct.toFixed(1) + "%";
+    document.getElementById("bigBase").textContent = d.base.toFixed(2) + "M";
+    document.getElementById("sheetOpt").textContent = d.opt.toFixed(2);
+    document.getElementById("sheetFill").textContent = d.fill.toFixed(1);
+    document.getElementById("sheetScenario").textContent = "Scenario · " + d.label;
+    document.getElementById("kpiCost").textContent = d.opt.toFixed(2) + "M";
+    document.getElementById("kpiCostDelta").textContent = "↓ " + fmtSaveM(d.save) + " vs. current plan";
+    document.getElementById("kpiFill").textContent = d.fill.toFixed(1) + "%";
+    document.getElementById("kpiCarbon").textContent = d.carbon.toLocaleString("en-US");
+    // stress card
+    document.getElementById("shTitle").textContent = d.label;
+    document.getElementById("shTag").textContent = d.tag;
+    document.getElementById("shSave").textContent = fmtSaveM(d.save);
+    document.getElementById("shPct").textContent = d.pct.toFixed(1) + "% lower cost";
+    document.getElementById("shBody").textContent = d.body;
+    document.getElementById("shOpt").textContent = "¥" + d.opt.toFixed(2) + "M / mo";
+    document.getElementById("shFill").textContent = d.fill.toFixed(1) + "%";
+    document.getElementById("shAnnual").textContent = "¥" + (d.save*12).toFixed(1) + "M";
+    document.getElementById("shHurdle").textContent = d.save >= 0.5 ? "PASS · ¥500k" : "FAIL · ¥500k";
+    // sync buttons
+    document.querySelectorAll("[data-sc]").forEach(el=>{
+      el.classList.toggle("on", el.dataset.sc === key);
+    });
+  }
+  document.querySelectorAll("[data-sc]").forEach(el=>{
+    el.addEventListener("click", ()=>applyScenario(el.dataset.sc));
+  });
+  applyScenario("base");
+
+  // ---------- network toggle ----------
+  const netSvg = document.getElementById("netSvg");
+  const netBase = document.getElementById("netBase");
+  const netOpt = document.getElementById("netOpt");
+  const netCaption = document.getElementById("netCaption");
+  function setNetwork(opt){
+    netSvg.classList.toggle("opt", opt);
+    netBase.classList.toggle("on", !opt);
+    netOpt.classList.toggle("on", opt);
+    netCaption.textContent = opt
+      ? "Optimized: Zhengzhou handles 8,900 pallets; Xi'an load drops"
+      : "Current: Xi'an carries the northbound corridor";
+  }
+  netBase.addEventListener("click", ()=>setNetwork(false));
+  netOpt.addEventListener("click", ()=>setNetwork(true));
+
+  // ---------- solver traces ----------
+  const traces = {
+    simplex:{title:"Simplex · primal–dual gap", tag:"log scale · 14 pivots", out:"Optimal", gap:"1.2e−11", cert:"primal + dual",
+      note:"basis reached at pivot 14",
+      p:[.96,.88,.79,.69,.60,.50,.40,.30,.20,.13,.085,.04,.018,.010],
+      d:[.35,.31,.36,.27,.22,.17,.13,.095,.07,.05,.033,.02,.012,.008]},
+    ipm:{title:"Interior point · duality measure μ", tag:"log scale · 9 iterations", out:"Optimal", gap:"4.4e−12", cert:"primal + dual",
+      note:"Gondzio corrector · crossover to basis",
+      p:[.9,.71,.53,.38,.27,.18,.11,.06,.03,.014,.006],
+      d:[.92,.72,.55,.40,.29,.20,.12,.065,.032,.015,.0065]},
+    pdhg:{title:"PDHG · primal–dual residual", tag:"log scale · 212 iterations", out:"Optimal", gap:"1.1e−9", cert:"primal point",
+      note:"5 phases · 7 Halpern restarts",
+      p:[.98,.91,.84,.79,.70,.62,.55,.49,.43,.38,.34,.30,.27,.24,.22,.20,.19],
+      d:[.96,.87,.80,.74,.66,.60,.54,.48,.42,.37,.33,.29,.26,.23,.21,.20,.195]},
+    mip:{title:"Branch & bound · best-bound gap", tag:"log scale · 37 nodes · 6 cuts", out:"Optimal", gap:"0", cert:"integer optimum",
+      note:"incumbent at node 31 · pool 12",
+      p:[.98,.95,.9,.85,.81,.72,.68,.56,.48,.39,.33,.24,.17,.12,.08,.04,.012],
+      d:[.98,.96,.92,.88,.83,.75,.69,.58,.50,.41,.34,.25,.18,.12,.08,.04,.012]},
+    nlp:{title:"Filter NLP · KKT residual", tag:"log scale · 23 iterations", out:"Optimal", gap:"6.2e−9", cert:"KKT point",
+      note:"2 feasibility restoration steps",
+      p:[.86,.66,.72,.58,.46,.39,.34,.29,.25,.21,.18,.15,.13,.11,.09,.075,.06,.05],
+      d:[.9,.74,.62,.55,.47,.40,.34,.29,.24,.20,.17,.14,.12,.10,.085,.07,.055,.048]},
+    cp:{title:"CP · propagation backtrack count", tag:"log scale · 1,284 decisions", out:"Feasible", gap:"n/a · feasibility", cert:"schedule",
+      note:"all 42 dock windows assigned",
+      p:[.94,.8,.62,.66,.48,.42,.35,.31,.26,.21,.17,.14,.11,.085,.06,.04,.02,.008],
+      d:[.96,.84,.7,.56,.5,.43,.37,.31,.25,.2,.16,.13,.10,.08,.06,.043,.026,.012]}
+  };
+  const chart={
+    x0:42,x1:582,y0:14,y1:220
+  };
+  const axes = document.getElementById("rcAxes");
+  for(let i=0;i<=5;i++){
+    const y = chart.y0 + (chart.y1-chart.y0)*i/5;
+    const t = document.createElementNS(NS,"text");
+    t.setAttribute("x","8"); t.setAttribute("y", y+3);
+    t.textContent = i===5 ? "1e0" : "1e−" + ((5-i)*2);
+    axes.appendChild(t);
+    const l = document.createElementNS(NS,"line");
+    l.setAttribute("x1",chart.x0); l.setAttribute("x2",chart.x1); l.setAttribute("y1",y); l.setAttribute("y2",y);
+    l.style.stroke="var(--ink)"; l.setAttribute("stroke-opacity",".16");
+    axes.appendChild(l);
+  }
+  for(let i=0;i<=6;i++){
+    const x = chart.x0 + (chart.x1-chart.x0)*i/6;
+    const t = document.createElementNS(NS,"text");
+    t.setAttribute("x",x); t.setAttribute("y","244"); t.setAttribute("text-anchor","middle");
+    t.textContent = i*10;
+    axes.appendChild(t);
+  }
+  const lab = document.createElementNS(NS,"text");
+  lab.setAttribute("x","312"); lab.setAttribute("y","264"); lab.setAttribute("text-anchor","middle");
+  lab.textContent = "work units (% of run)";
+  axes.appendChild(lab);
+  function pts(arr){
+    const n=arr.length;
+    return arr.map((v,i)=>[chart.x0 + (chart.x1-chart.x0)*i/(n-1), chart.y0 + (chart.y1-chart.y0)*v]);
+  }
+  function ptstr(p){ return p.map(q=>q[0].toFixed(1)+","+q[1].toFixed(1)).join(" "); }
+  const rcPrimal=document.getElementById("rcPrimal"), rcDual=document.getElementById("rcDual"),
+        rcDot=document.getElementById("rcDot"), rcNote=document.getElementById("rcNote");
+  let animToken=0;
+  function drawTrace(key){
+    const d=traces[key];
+    document.getElementById("rcTitle").textContent=d.title;
+    document.getElementById("rcTag").textContent=d.tag;
+    document.getElementById("rcOut").textContent=d.out;
+    document.getElementById("rcGap").textContent=d.gap;
+    document.getElementById("rcCert").textContent=d.cert;
+    document.querySelectorAll(".rt-row").forEach(r=>r.classList.toggle("on", r.dataset.key===key));
+    const p=pts(d.p), q=pts(d.d);
+    rcPrimal.setAttribute("points", ptstr(p));
+    rcDual.setAttribute("points", ptstr(q));
+    const last=p[p.length-1];
+    rcDot.setAttribute("cx",last[0]); rcDot.setAttribute("cy",last[1]);
+    rcNote.innerHTML="";
+    const nt=document.createElementNS(NS,"text");
+    nt.setAttribute("x", Math.min(last[0]-8, 520)); nt.setAttribute("y", Math.max(last[1]-12, 20)); nt.setAttribute("text-anchor","end");
+    nt.textContent=d.note;
+    rcNote.appendChild(nt);
+    // animate stroke
+    const token=++animToken;
+    [rcPrimal,rcDual].forEach((el,i)=>{
+      const len=1400;
+      el.style.transition="none";
+      el.style.strokeDasharray=(i===1?"5 4":String(len));
+      el.style.strokeDashoffset=(i===1?"0":String(len));
+      void el.getBoundingClientRect();
+      if(i===0){
+        el.style.transition="stroke-dashoffset .8s cubic-bezier(.25,.8,.25,1)";
+        el.style.strokeDashoffset="0";
+      }
+    });
+    rcDot.style.opacity=0;
+    setTimeout(()=>{ if(token===animToken) rcDot.style.opacity=1; }, 720);
+  }
+  document.querySelectorAll(".rt-row").forEach(r=>{
+    r.addEventListener("click", ()=>drawTrace(r.dataset.key));
+  });
+  drawTrace("simplex");
+
+  // ---------- scroll spy ----------
+  const links = Array.from(document.querySelectorAll(".bar nav a"));
+  const targets = links.map(a=>document.querySelector(a.getAttribute("href"))).filter(Boolean);
+  function spy(){
+    const y = scrollY + 150;
+    let idx=0;
+    targets.forEach((el,i)=>{ if(el.offsetTop <= y) idx=i; });
+    links.forEach((a,i)=>a.classList.toggle("on", i===idx));
+  }
+  addEventListener("scroll", spy, {passive:true});
+  spy();
+
+  // ---------- selection guard ----------
+  document.addEventListener("keydown", e=>{
+    if((e.ctrlKey||e.metaKey) && e.key.toLowerCase()==="a"){
+      const tag=(e.target && e.target.tagName) || document.activeElement.tagName;
+      if(!(tag==="PRE"||tag==="CODE"||tag==="INPUT"||tag==="TEXTAREA")) e.preventDefault();
+    }
+  });
+})();
+</script>
+</body>
+</html>
