@@ -1,0 +1,15 @@
+import {
+  "moonbitstack/moonopt/spec",
+  "moonbitstack/moonopt/simplex",
+  "moonbitstack/moonopt/pdhg",
+  "moonbitstack/moonopt/mip",
+  "moonbitstack/moonopt/nlp",
+  "moonbitstack/moonopt/bo",
+  "moonbitstack/moonopt/verify",
+}
+
+options(
+  link: { "js": { "format": "esm" } },
+)
+
+pkgtype(kind: "foreign_library")

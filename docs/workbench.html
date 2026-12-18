@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>moonopt — Live workbench</title>
+<meta name="description" content="Interactive workbench that runs the moonopt MoonBit library compiled to JavaScript: convergence traces and original-model verification for LP, MILP, nonlinear and black-box demos.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%201024%201024'%3E%3Cpath%20d='M896.02%20853.21H170.79V127.98c0-23.56-19.1-42.66-42.66-42.66s-42.66%2019.1-42.66%2042.66v767.89c0%2023.56%2019.1%2042.66%2042.66%2042.66h767.89c23.56%200%2042.66-19.1%2042.66-42.66%200-23.56-19.1-42.66-42.66-42.66z'%20fill='%230F967C'/%3E%3Cpath%20d='M282.13%20679.25c5.12%202.13%2011.09%203.41%2016.64%203.41%2016.64%200%2032.42-9.81%2039.24-26.02l28.16-65.7c82.33%20119.02%20220.98%20219.7%20444.52%20219.7%2023.47%200%2042.66-19.2%2042.66-42.66s-19.2-42.66-42.66-42.66c-226.1%200-343.42-113.9-403.57-229.51l29.86-69.96%2083.61%20111.77c8.54%2011.09%2021.33%2017.49%2036.27%2017.06%2014.08-0.85%2027.3-8.53%2034.55-20.9L714.28%20329l119.88-80.2c19.62-13.22%2025.17-39.67%2011.95-59.3-13.23-19.62-39.68-24.74-58.88-11.52L659.25%20263.3c-5.54%203.41-9.81%208.11-13.22%2013.22l-95.14%20159.12-90.01-119.88c-8.96-12.37-23.89-18.77-39.25-16.64-14.93%201.71-28.16%2011.52-34.13%2025.17l-24.75%2058.02c-19.62-70.82-21.33-124.99-21.33-126.28%200-23.46-19.2-42.66-42.66-42.66s-42.66%2019.2-42.66%2042.66c0%2054.61%2014.51%20147.18%2057.59%20241.03l-54.17%20125.85c-9.38%2021.78%200.86%2046.95%2022.61%2056.34z'%20fill='%23E5613A'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+  #wbChart .grid-line{stroke:var(--ink);stroke-opacity:.12;stroke-width:1}
+  #wbChart .axis-text{fill:var(--muted);font-family:var(--mono);font-size:9px}
+  #wbChart .axis-label{fill:var(--muted);font-family:var(--mono);font-size:8.5px;letter-spacing:.04em;text-transform:uppercase}
+  #wbChart .line-gap{fill:none;stroke:var(--teal);stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}
+  #wbChart .line-metric{fill:none;stroke:var(--rust);stroke-width:1.7;stroke-dasharray:5 4;stroke-linejoin:round;stroke-linecap:round}
+  #wbChart .dot-gap{fill:var(--teal)}
+  #wbChart .dot-metric{fill:var(--rust)}
+  #wbChart .trace-note{fill:var(--muted);font-family:var(--mono);font-size:9px}
+  .wb-sub{padding:0 15px 14px;font:400 10px/1.65 var(--mono);color:var(--muted);letter-spacing:.01em}
+  .wb-sub b{color:var(--ink);font-weight:500}
+  .wb-equation{margin:0 15px 15px;border:1px solid var(--rule);background:var(--paper-2);padding:10px 12px;font:400 10.5px/1.7 var(--mono);color:var(--ink-2)}
+  .wb-equation b{color:var(--teal);font-weight:500}
+  .wb-run-row{display:flex;align-items:center;gap:10px;margin-top:14px}
+  .wb-run-row .wb-run{margin-top:0}
+  .wb-reset{border:1px solid var(--rule-strong);background:var(--paper);padding:12px 11px;font:500 9px/1 var(--mono);letter-spacing:.04em;text-transform:uppercase}
+  .wb-reset:hover{border-color:var(--ink)}
+  .wb-loading{display:inline-block;width:7px;height:7px;background:var(--rust);border-radius:50%;margin-right:6px}
+  .wb-status b.bad{color:var(--rust)}
+  .wb-verdict.ok{border-color:color-mix(in srgb,var(--teal) 40%,var(--rule-strong));background:color-mix(in srgb,var(--teal) 8%,var(--panel))}
+  .wb-footline{margin-top:18px;border-top:1px solid var(--rule);padding-top:14px;font:400 10px/1.7 var(--mono);color:var(--muted)}
+</style>
+</head>
+<body>
+<header class="doc-mast">
+  <div class="mast-in">
+    <a class="mast-brand" href="index.html"><img src="assets/logo.svg" alt="moonopt logo"><span><span class="wm">moonopt</span><small>Live workbench</small></span></a>
+    <nav class="mast-nav" aria-label="Primary">
+      <a class="home-link" href="index.html" data-zh="主页">Home</a>
+      <a href="guide.html" data-zh="指南">Guide</a>
+      <a href="api.html" data-zh="参考">Reference</a>
+      <a class="on" href="workbench.html" data-zh="工作台">Workbench</a>
+      <a class="gh" href="https://github.com/moonbitstack/moonopt"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg><span>GitHub</span></a>
+    </nav>
+    <details class="edition">
+      <summary aria-label="Edition settings"><i></i><span data-zh="版式">Edition</span><span data-edition-state>system</span></summary>
+      <div class="edition-panel">
+        <fieldset>
+          <legend data-zh="主题">Theme</legend>
+          <div class="edition-opts">
+            <label><input type="radio" name="theme" value="system" data-theme-option checked><span data-zh="自动">System</span></label>
+            <label><input type="radio" name="theme" value="light" data-theme-option><span data-zh="浅色">Light</span></label>
+            <label><input type="radio" name="theme" value="dark" data-theme-option><span data-zh="深色">Dark</span></label>
+            <label><input type="radio" name="theme" value="scheduled" data-theme-option><span data-zh="07–19 日间">Scheduled</span></label>
+          </div>
+          <div class="edition-zone">
+            <label for="edition-tz" data-zh="时区">Zone</label>
+            <input id="edition-tz" data-zone-input list="tz-list" placeholder="Asia/Shanghai" autocomplete="off" spellcheck="false">
+            <datalist id="tz-list"><option value="UTC"></option><option value="Asia/Shanghai"></option><option value="Asia/Tokyo"></option><option value="Asia/Singapore"></option><option value="Europe/London"></option><option value="America/New_York"></option><option value="America/Los_Angeles"></option></datalist>
+          </div>
+          <p class="edition-note" data-zh="手动切换仅存于本次会话。定时模式按 07:00–19:00 视为日间。">Manual choices live in this session only. Scheduled treats 07:00–19:00 as day.</p>
+        </fieldset>
+        <fieldset>
+          <legend data-zh="语言">Language</legend>
+          <div class="edition-opts">
+            <label><input type="radio" name="lang" value="en" data-lang-option checked><span>English</span></label>
+            <label><input type="radio" name="lang" value="zh" data-lang-option><span>中文</span></label>
+          </div>
+        </fieldset>
+      </div>
+    </details>
+  </div>
+</header>
+
+<main class="doc-wrap">
+  <section class="doc-hero">
+    <div>
+      <div class="doc-kicker" data-zh="实编演示 · 浏览器内计算">Live bench · computed in your browser</div>
+      <h1 data-zh="换一个模型，看求解器真实工作。">Change the model. Watch the <em>solver</em> work.</h1>
+      <p class="lead" data-zh="模型构造、迭代轨迹与 verify 残差全部由同一份 MoonBit 库编译出的 JavaScript 在浏览器内计算；本页只负责呈现，不在 JavaScript 里重写任何求解逻辑。工作台由 docs 工作流在部署前现编引擎，构建产物不入库。">Model construction, iteration traces and `verify` residuals are computed in your browser by the same MoonBit library compiled to JavaScript. This page only presents the result; no solver logic is reimplemented in JavaScript. The docs workflow builds the engine before deployment and the build artifact is not committed.</p>
+      <div class="doc-meta">
+        <div><span data-zh="引擎">Engine</span><b>docs/engine/moonopt.js</b></div>
+        <div><span data-zh="胶水包">Glue package</span><b>src/examples/browser</b></div>
+        <div><span data-zh="入口">Exports</span><b>moonopt_run(model, solver)</b></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wb-layout">
+    <section class="wb-panel" aria-label="Bench controls">
+      <div class="wb-panel-head"><span><b>01</b> Model &amp; solver</span><em data-zh="真实编译">compiled MoonBit</em></div>
+      <div class="wb-controls">
+        <div class="wb-field">
+          <span class="wb-label" data-zh="测试模型">Test model</span>
+          <div class="wb-models" role="group" aria-label="Test models">
+            <button class="wb-model on" type="button" data-model="lp" data-solvers="simplex,pdhg">
+              <span class="wm-no">L1</span><b>Linear program</b><small>min −3x − 2y · 2 constraints</small>
+            </button>
+            <button class="wb-model" type="button" data-model="mip" data-solvers="mip">
+              <span class="wm-no">M2</span><b>Mixed integer</b><small>min −x − 2y · 2 integer vars</small>
+            </button>
+            <button class="wb-model" type="button" data-model="nlp" data-solvers="nlp">
+              <span class="wm-no">N3</span><b>Nonlinear valley</b><small>Rosenbrock · analytic gradient</small>
+            </button>
+            <button class="wb-model" type="button" data-model="bo" data-solvers="pso">
+              <span class="wm-no">B4</span><b>Black box</b><small>Sphere oracle · box [−5, 5]</small>
+            </button>
+          </div>
+        </div>
+        <div class="wb-field">
+          <span class="wb-label" data-zh="求解器">Solver</span>
+          <div class="wb-solvers" role="group" aria-label="Solvers">
+            <button class="wb-solver on" type="button" data-solver="simplex">Simplex</button>
+            <button class="wb-solver" type="button" data-solver="pdhg">PDHG</button>
+            <button class="wb-solver" type="button" data-solver="mip" disabled>Branch &amp; bound</button>
+            <button class="wb-solver" type="button" data-solver="nlp" disabled>BFGS</button>
+            <button class="wb-solver" type="button" data-solver="pso" disabled>PSO</button>
+          </div>
+        </div>
+        <div class="wb-run-row">
+          <button class="wb-run" id="wbRun" type="button" disabled>
+            <span data-zh="运行求解">Run solve</span>
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 8h11M9 4l4 4-4 4"/></svg>
+          </button>
+          <button class="wb-reset" id="wbReset" type="button" data-zh="重置">Reset</button>
+        </div>
+        <div class="wb-status" id="wbStatus" aria-live="polite"><span class="wb-loading"></span>Loading compiled engine…</div>
+      </div>
+      <div class="wb-equation" id="wbEquation"><b>LP</b> · min −3x − 2y<br>s.t. x + y ≤ 4, 2x + y ≤ 5, 0 ≤ x,y ≤ 10⁶</div>
+      <div class="wb-sub"><b>About the trace.</b> Each point comes from a separate real run of the same solver with a smaller budget — pivot budget for Simplex, iteration budget for PDHG/BFGS/PSO and node budget for branch-and-bound.</div>
+    </section>
+
+    <div class="wb-stage">
+      <section class="wb-panel wb-chart-panel" aria-label="Convergence trace">
+        <div class="wb-panel-head"><span><b>02</b> Convergence trace</span><em id="wbTraceTag">waiting for engine</em></div>
+        <div class="wb-chart-wrap">
+          <svg id="wbChart" viewBox="0 0 760 300" role="img" aria-label="Convergence trace plot">
+            <g id="wbGrid"></g>
+            <polyline id="wbGap" class="line-gap" points=""/>
+            <polyline id="wbMetric" class="line-metric" points=""/>
+            <g id="wbDots"></g>
+            <g id="wbLabels"></g>
+          </svg>
+        </div>
+        <div class="wb-legend">
+          <span><i style="background:var(--teal)"></i><span id="wbLegendGap">objective gap</span></span>
+          <span><i style="background:var(--rust)"></i><span id="wbLegendMetric">primal residual</span></span>
+        </div>
+        <div class="wb-readouts">
+          <div class="wb-readout"><span data-zh="终止状态">Status</span><b id="wbStatusOut">—</b></div>
+          <div class="wb-readout"><span data-zh="目标值">Objective</span><b id="wbObjective">—</b></div>
+          <div class="wb-readout"><span data-zh="解向量">Solution x</span><b id="wbX">—</b></div>
+          <div class="wb-readout"><span data-zh="工作量">Work</span><b id="wbWork">—</b></div>
+        </div>
+      </section>
+
+      <section class="wb-panel" aria-label="Verification">
+        <div class="wb-panel-head"><span><b>03</b> Original-model verification</span><em id="wbVerifyKind">verify_solution</em></div>
+        <div class="wb-checks">
+          <div class="wb-check" id="wbCheckValid"><span data-zh="总体结论">Verdict</span><b>—</b></div>
+          <div class="wb-check" id="wbCheckBound"><span data-zh="最大界违约">Max bound viol.</span><b>—</b></div>
+          <div class="wb-check" id="wbCheckRow"><span data-zh="最大行违约">Max row viol.</span><b>—</b></div>
+          <div class="wb-check" id="wbCheckInt"><span data-zh="整数违约">Integrality viol.</span><b>—</b></div>
+        </div>
+        <div class="wb-verdict" id="wbVerdict">
+          <div class="vv">
+            <svg viewBox="0 0 18 18" fill="none"><rect x="1" y="1" width="16" height="16" stroke="currentColor" stroke-width="1.4"/><path d="M4.5 9.4l3 3 6.2-6.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span id="wbVerdictText">Waiting for the first run</span>
+          </div>
+          <span><code id="wbVerdictCode">—</code></span>
+          <p id="wbVerdictBody">The verification layer re-evaluates the returned point against the untouched model. Bounds, row residuals and integrality are measured, never assumed.</p>
+        </div>
+        <div class="wb-method-note" id="wbNote">The note from the solver run will appear here.</div>
+      </section>
+
+      <p class="wb-footline">Want the same calls from MoonBit? Read the <a href="guide.html" style="color:var(--teal);border-bottom:1px solid currentColor">guide</a>, inspect <a href="api.html" style="color:var(--teal);border-bottom:1px solid currentColor">every signature</a>, or open the <a href="https://github.com/moonbitstack/moonopt" style="color:var(--teal);border-bottom:1px solid currentColor">GitHub repository</a>.</p>
+    </div>
+  </div>
+</main>
+<footer class="doc-footer">
+  <div class="doc-wrap df-in">
+    <span class="df-brand"><img src="assets/logo.svg" alt="moonopt"> <b>moonopt</b> · Live workbench</span>
+    <span>Compiled from src/examples/browser · <a href="https://github.com/moonbitstack/moonopt">GitHub ↗</a></span>
+    <span><a href="index.html">Home</a> · <a href="guide.html">Guide</a> · <a href="api.html">Reference</a> · <a href="https://mooncakes.io/docs/moonbitstack/moonopt">mooncakes</a></span>
+  </div>
+</footer>
+
+<script src="assets/site.js"></script>
+<script type="module">
+(async function () {
+  const NS = "http://www.w3.org/2000/svg";
+  const MODELS = {
+    lp:  { name: "Linear program", eq: "<b>LP</b> · min −3x − 2y<br>s.t. x + y ≤ 4, 2x + y ≤ 5, 0 ≤ x,y ≤ 10⁶", solvers: ["simplex", "pdhg"] },
+    mip: { name: "Mixed integer", eq: "<b>MILP</b> · min −x − 2y<br>s.t. 2x + 2y ≤ 5, 0 ≤ x,y ≤ 2, x,y ∈ ℤ", solvers: ["mip"] },
+    nlp: { name: "Rosenbrock valley", eq: "<b>NLP</b> · min (1 − x)² + 100(y − x²)²<br>start (−1.2, 1.0) · gradients supplied", solvers: ["nlp"] },
+    bo:  { name: "Sphere black box", eq: "<b>BO</b> · min (x − 1.5)² + (y + 0.5)²<br>box [−5, 5]² · derivative-free · seed 42", solvers: ["pso"] }
+  };
+  const SOLVER_NAMES = { simplex: "Simplex", pdhg: "PDHG", mip: "Branch & bound", nlp: "BFGS", pso: "PSO" };
+  const state = { model: "lp", solver: "simplex", engine: null };
+  const $ = (id) => document.getElementById(id);
+  const statusEl = $("wbStatus");
+
+  function fmt(v) {
+    if (v === null || v === undefined || Number.isNaN(v)) return "—";
+    const a = Math.abs(v);
+    if (a === 0) return "0";
+    if (a < 1e-4 || a >= 1e4) return v.toExponential(2).replace("e+", "e");
+    return String(Number(v.toFixed(6)));
+  }
+  function fmtVec(xs) {
+    if (!Array.isArray(xs)) return "—";
+    return "(" + xs.map(fmt).join(", ") + ")";
+  }
+  function todayState(tag, good) {
+    statusEl.innerHTML = (good ? "" : '<span class="wb-loading"></span>') +
+      '<b class="' + (good ? "" : "bad") + '">' + tag + "</b>";
+  }
+
+  function selectModel(id, solverHint) {
+    state.model = id;
+    document.querySelectorAll(".wb-model").forEach(b => b.classList.toggle("on", b.dataset.model === id));
+    const allowed = MODELS[id].solvers;
+    document.querySelectorAll(".wb-solver").forEach(b => {
+      const ok = allowed.includes(b.dataset.solver);
+      b.disabled = !ok;
+      b.classList.toggle("on", ok && b.dataset.solver === state.solver);
+    });
+    if (!allowed.includes(state.solver)) {
+      state.solver = solverHint || allowed[0];
+    }
+    document.querySelectorAll(".wb-solver").forEach(b => b.classList.toggle("on", b.dataset.solver === state.solver));
+    $("wbEquation").innerHTML = MODELS[id].eq;
+  }
+
+  function chart(data) {
+    const svgGrid = $("wbGrid"), labels = $("wbLabels"), dots = $("wbDots");
+    svgGrid.innerHTML = ""; labels.innerHTML = ""; dots.innerHTML = "";
+    const trace = Array.isArray(data.trace) ? data.trace : [];
+    if (!trace.length) return;
+    const W = 760, H = 300, L = 52, R = 22, T = 20, B = 40;
+    const xs = trace.map(p => p[0]);
+    const xmin = Math.min(...xs), xmax = Math.max(...xs);
+    const floor = 1e-12;
+    const rawMin = Math.min(...trace.flatMap(p => [p[1], p[2]]).map(v => Math.max(v, floor)));
+    const rawMax = Math.max(...trace.flatMap(p => [p[1], p[2]]).map(v => Math.max(v, floor)));
+    let lo = Math.floor(Math.log10(rawMin));
+    let hi = Math.ceil(Math.log10(rawMax));
+    if (hi - lo < 3) hi = lo + 3;
+    if (lo < -12) lo = -12;
+    const xToPx = x => L + (W - L - R) * (xmax === xmin ? 0 : (x - xmin) / (xmax - xmin));
+    const yToPx = v => T + (H - T - B) * (1 - (Math.log10(Math.max(v, floor)) - lo) / (hi - lo));
+    const el = (tag, attrs, text) => {
+      const e = document.createElementNS(NS, tag);
+      Object.entries(attrs || {}).forEach(([k, v]) => e.setAttribute(k, v));
+      if (text !== undefined) e.textContent = text;
+      return e;
+    };
+    const yTicks = 5;
+    for (let i = 0; i <= yTicks; i++) {
+      const exp = lo + (hi - lo) * i / yTicks;
+      const y = T + (H - T - B) * (1 - i / yTicks);
+      svgGrid.appendChild(el("line", { x1: L, x2: W - R, y1: y, y2: y, class: "grid-line" }));
+      labels.appendChild(el("text", { x: L - 8, y: y + 3, "text-anchor": "end", class: "axis-text" }, "1e" + (Math.round(exp * 10) / 10)));
+    }
+    for (let i = 0; i <= 4; i++) {
+      const xv = xmin + (xmax - xmin) * i / 4;
+      const x = L + (W - L - R) * i / 4;
+      svgGrid.appendChild(el("line", { x1: x, x2: x, y1: T, y2: H - B, class: "grid-line" }));
+      labels.appendChild(el("text", { x: x, y: H - B + 16, "text-anchor": i === 0 ? "start" : (i === 4 ? "end" : "middle"), class: "axis-text" }, String(Math.round(xv * 100) / 100)));
+    }
+    labels.appendChild(el("text", { x: L, y: 12, class: "axis-label" }, data.trace_x_label || "budget"));
+    labels.appendChild(el("text", { x: W - R, y: 12, "text-anchor": "end", class: "axis-label" }, data.trace_y_label + " / " + data.trace_y2_label));
+    const pts1 = trace.map(p => [xToPx(p[0]), yToPx(p[1])]);
+    const pts2 = trace.map(p => [xToPx(p[0]), yToPx(p[2])]);
+    $("wbGap").setAttribute("points", pts1.map(p => p[0].toFixed(1) + "," + p[1].toFixed(1)).join(" "));
+    $("wbMetric").setAttribute("points", pts2.map(p => p[0].toFixed(1) + "," + p[1].toFixed(1)).join(" "));
+    pts1.forEach((p, i) => dots.appendChild(el("circle", { cx: p[0], cy: p[1], r: i === pts1.length - 1 ? 4 : 2.4, class: "dot-gap" })));
+    pts2.forEach((p, i) => dots.appendChild(el("circle", { cx: p[0], cy: p[1], r: i === pts2.length - 1 ? 4 : 2.2, class: "dot-metric" })));
+    const last = pts1[pts1.length - 1];
+    labels.appendChild(el("text", { x: Math.min(last[0] + 8, W - R), y: Math.min(last[1] - 9, H - B - 6), "text-anchor": last[0] > W - 150 ? "end" : "start", class: "trace-note" }, "final " + fmt(data.final_gap)));
+  }
+
+  function render(data) {
+    $("wbStatusOut").textContent = data.status;
+    $("wbObjective").textContent = fmt(data.objective);
+    $("wbX").textContent = fmtVec(data.x);
+    $("wbWork").textContent = (data.nodes > 0 ? data.nodes + " nodes · " : "") + data.iterations + " iters";
+    $("wbTraceTag").textContent = SOLVER_NAMES[data.solver] + " · " + data.trace.length + " points";
+    $("wbLegendGap").textContent = data.trace_y_label;
+    $("wbLegendMetric").textContent = data.trace_y2_label;
+    $("wbVerifyKind").textContent = data.verify.kind;
+    const v = data.verify;
+    $("wbCheckValid").className = "wb-check " + (v.valid ? "ok" : "no");
+    $("wbCheckValid").querySelector("b").textContent = v.valid ? "VALID" : "REJECTED";
+    $("wbCheckBound").className = "wb-check " + (v.max_bound_viol <= 1e-7 ? "ok" : "no");
+    $("wbCheckBound").querySelector("b").textContent = fmt(v.max_bound_viol);
+    $("wbCheckRow").className = "wb-check " + (v.max_row_viol <= 1e-5 ? "ok" : "no");
+    $("wbCheckRow").querySelector("b").textContent = fmt(v.max_row_viol);
+    $("wbCheckInt").className = "wb-check " + (v.integrality_viol <= 1e-7 ? "ok" : "no");
+    $("wbCheckInt").querySelector("b").textContent = fmt(v.integrality_viol);
+    const verdict = $("wbVerdict");
+    verdict.classList.toggle("ok", !!v.valid);
+    verdict.classList.toggle("bad", !v.valid);
+    $("wbVerdictText").textContent = v.valid
+      ? "Returned point accepted by the original-model check"
+      : "Original-model check rejected the returned point";
+    $("wbVerdictCode").textContent = v.kind + " · valid=" + v.valid;
+    $("wbVerdictBody").textContent = v.kind === "verify_solution"
+      ? "verify_solution substitutes the point into the untouched model and measures bound, row and integrality violations against the stored tolerances."
+      : "This demo class is unconstrained or black-box; verify_solution checks the declared variable bounds and the solver trace reports its own stationarity or distance metric.";
+    $("wbNote").textContent = data.note;
+    chart(data);
+  }
+
+  async function run() {
+    if (!state.engine) return;
+    const btn = $("wbRun");
+    btn.disabled = true;
+    statusEl.innerHTML = '<span class="wb-loading"></span>Running ' + SOLVER_NAMES[state.solver] + " on " + MODELS[state.model].name + "…";
+    await new Promise(r => setTimeout(r, 30));
+    try {
+      const raw = state.engine.moonopt_run(state.model, state.solver);
+      const data = JSON.parse(raw);
+      if (!data.ok) throw new Error(data.error || "run failed");
+      render(data);
+      todayState("engine ready · " + SOLVER_NAMES[state.solver] + " finished in-browser", true);
+      $("wbStatus").innerHTML += ' · <span style="color:var(--muted)">' + data.trace.length + " real runs in trace</span>";
+    } catch (e) {
+      todayState("run failed: " + e.message, false);
+    } finally {
+      btn.disabled = false;
+    }
+  }
+
+  document.querySelectorAll(".wb-model").forEach(b => {
+    b.addEventListener("click", () => {
+      selectModel(b.dataset.model, MODELS[b.dataset.model].solvers[0]);
+      if (state.engine) run();
+    });
+  });
+  document.querySelectorAll(".wb-solver").forEach(b => {
+    b.addEventListener("click", () => {
+      if (b.disabled) return;
+      state.solver = b.dataset.solver;
+      document.querySelectorAll(".wb-solver").forEach(x => x.classList.toggle("on", x === b));
+      if (state.engine) run();
+    });
+  });
+  $("wbRun").addEventListener("click", run);
+  $("wbReset").addEventListener("click", () => {
+    state.solver = "simplex";
+    selectModel("lp", "simplex");
+    if (state.engine) run();
+  });
+
+  try {
+    const mod = await import("./engine/moonopt.js");
+    if (typeof mod.moonopt_run !== "function") throw new Error("moonopt_run export missing");
+    state.engine = mod;
+    $("wbRun").disabled = false;
+    todayState("engine ready · compiled MoonBit loaded", true);
+    run();
+  } catch (err) {
+    todayState("engine not built yet", false);
+    $("wbTraceTag").textContent = "engine missing";
+    $("wbVerdictText").textContent = "Build the engine first";
+    $("wbVerdictBody").textContent = "Run 'moon build --target js --release src/examples/browser' and copy browser.js to docs/engine/moonopt.js — the Docs workflow does this before deployment.";
+    document.querySelector(".wb-chart-wrap").innerHTML = '<div class="wb-engine-missing"><b>docs/engine/moonopt.js is not present in this checkout.</b><br>The documentation workflow compiles src/examples/browser to JavaScript and copies the artifact into docs/engine/ before deploying. Local previews need that build step once; no numbers on this page are prefilled.</div>';
+  }
+})();
+</script>
+</body>
+</html>
