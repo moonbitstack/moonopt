@@ -1,4 +1,5 @@
 ///|
+/// Storage class of a model variable.
 #derive(Eq, Debug)
 pub(all) enum VarKind {
   Continuous
@@ -7,6 +8,7 @@ pub(all) enum VarKind {
 }
 
 ///|
+/// Optimisation direction: minimise or maximise the objective.
 #derive(Eq, Debug)
 pub(all) enum Sense {
   Minimize
@@ -14,6 +16,7 @@ pub(all) enum Sense {
 }
 
 ///|
+/// Relation between a linear expression and its right-hand side.
 #derive(Eq, Debug)
 pub(all) enum RelOp {
   Le
@@ -22,6 +25,7 @@ pub(all) enum RelOp {
 }
 
 ///|
+/// Termination status reported by a solver.
 #derive(Eq, Debug)
 pub(all) enum OptStatus {
   Optimal
@@ -33,6 +37,7 @@ pub(all) enum OptStatus {
 }
 
 ///|
+/// A named decision variable with bounds `[lb, ub]` and kind.
 #derive(Eq, Debug)
 pub(all) struct Var {
   id : Int32
@@ -43,6 +48,7 @@ pub(all) struct Var {
 }
 
 ///|
+/// One `coeff * x[var_id]` term in a linear constraint.
 #derive(Eq, Debug)
 pub(all) struct LinearTerm {
   var_id : Int32
@@ -50,6 +56,7 @@ pub(all) struct LinearTerm {
 }
 
 ///|
+/// One quadratic objective term `coeff * x[var_i] * x[var_j]`.
 #derive(Eq, Debug)
 pub(all) struct QuadTerm {
   var_i : Int32
@@ -58,6 +65,7 @@ pub(all) struct QuadTerm {
 }
 
 ///|
+/// A named linear constraint `terms op rhs`.
 #derive(Eq, Debug)
 pub(all) struct LinearConstraint {
   name : String
@@ -67,6 +75,7 @@ pub(all) struct LinearConstraint {
 }
 
 ///|
+/// Mutable optimisation model: variables, objective and linear constraints.
 #derive(Debug)
 pub(all) struct OptModel {
   sense : Sense
@@ -78,6 +87,7 @@ pub(all) struct OptModel {
 }
 
 ///|
+/// Solver budget and tolerance overrides.
 #derive(Debug)
 pub(all) struct SolveOptions {
   max_iter : Int32
@@ -86,6 +96,7 @@ pub(all) struct SolveOptions {
 }
 
 ///|
+/// Point, objective value and work counters returned by a solver.
 #derive(Debug)
 pub(all) struct SolveResult {
   status : OptStatus
@@ -96,11 +107,13 @@ pub(all) struct SolveResult {
 }
 
 ///|
+/// Default options: 2000 iterations, 2000 nodes and `1e-8` tolerance.
 pub fn SolveOptions::default() -> SolveOptions {
   { max_iter: 2000, max_nodes: 2000, tol: 1.0e-7, }
 }
 
 ///|
+/// Create an empty model with the requested optimisation sense (minimise by default).
 pub fn OptModel::new(sense~ : Sense = Minimize) -> OptModel {
   {
     sense,
@@ -113,6 +126,7 @@ pub fn OptModel::new(sense~ : Sense = Minimize) -> OptModel {
 }
 
 ///|
+/// Append a variable named `name` with bounds `[lb, ub]` and optional kind (continuous by default); returns its index.
 pub fn OptModel::add_var(
   self : OptModel,
   name : String,
@@ -135,6 +149,7 @@ pub fn OptModel::add_var(
 }
 
 ///|
+/// Set a single linear objective coefficient `coeff` at variable `j`.
 pub fn OptModel::set_obj_coeff(
   self : OptModel,
   var_id : Int32,
@@ -146,6 +161,7 @@ pub fn OptModel::set_obj_coeff(
 }
 
 ///|
+/// Replace the linear objective vector with `coeffs`.
 pub fn OptModel::set_linear_obj(
   self : OptModel,
   coeffs : Array[Double],
@@ -161,6 +177,7 @@ pub fn OptModel::set_linear_obj(
 }
 
 ///|
+/// Add `coeff * x_i * x_j` to the quadratic objective.
 pub fn OptModel::add_quad_obj(
   self : OptModel,
   var_i : Int32,
@@ -171,6 +188,7 @@ pub fn OptModel::add_quad_obj(
 }
 
 ///|
+/// Add a named linear constraint `sum(coeff * x[var_id]) op rhs`.
 pub fn OptModel::add_constraint(
   self : OptModel,
   name : String,
@@ -187,6 +205,7 @@ pub fn OptModel::add_constraint(
 }
 
 ///|
+/// Evaluate the objective at `x`: linear terms, offset and each quadratic term with its 0.5 factor.
 pub fn OptModel::eval_obj(self : OptModel, x : Array[Double]) -> Double {
   let mut val = self.obj_offset
   for i = 0; i < self.lin_obj.length() && i < x.length(); i = i + 1 {

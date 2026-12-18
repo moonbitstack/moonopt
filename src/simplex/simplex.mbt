@@ -85,6 +85,7 @@ fn run_simplex_loop(
 }
 
 ///|
+/// Solve a linear program with the revised two-phase simplex method.
 pub fn solve_lp(
   model : @spec.OptModel,
   max_iter~ : Int32 = 2000,

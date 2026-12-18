@@ -1,4 +1,5 @@
 ///|
+/// Residuals from the LP KKT check: primal, dual and complementarity slackness.
 #derive(Eq, Debug)
 pub(all) struct KktReport {
   primal_res : Double

@@ -1,4 +1,5 @@
 ///|
+/// Original-model feasibility report measured on a candidate point.
 #derive(Eq, Debug)
 pub(all) struct VerifyReport {
   primal_feasible : Bool
@@ -18,6 +19,7 @@ fn abs_d(x : Double) -> Double {
 }
 
 ///|
+/// Substitute `x` into `model` and measure bound, row and integrality violations.
 pub fn verify_solution(
   model : @spec.OptModel,
   x : Array[Double],

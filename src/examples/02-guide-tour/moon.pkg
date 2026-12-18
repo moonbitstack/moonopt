@@ -1,0 +1,15 @@
+import {
+  "moonbitstack/moonopt",
+  "moonbitstack/moonopt/spec",
+  "moonbitstack/moonopt/detect",
+  "moonbitstack/moonopt/kkt",
+  "moonbitstack/moonopt/mip",
+  "moonbitstack/moonopt/pdhg",
+  "moonbitstack/moonopt/nlp",
+  "moonbitstack/moonopt/cp",
+  "moonbitstack/moonopt/bo",
+  "moonbitstack/moonsym/expr",
+  "moonbitstack/moonopt/laws",
+}
+
+pkgtype(kind: "executable")

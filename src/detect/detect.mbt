@@ -1,4 +1,5 @@
 ///|
+/// Coarse model class detected from variable kinds and quadratic terms.
 #derive(Eq, Debug)
 pub(all) enum ProblemClass {
   LP
@@ -8,6 +9,7 @@ pub(all) enum ProblemClass {
 }
 
 ///|
+/// Structural fingerprint: dimensions, non-zeros, quadratic flag and class.
 #derive(Eq, Debug)
 pub(all) struct ModelProfile {
   num_vars : Int32
@@ -20,6 +22,7 @@ pub(all) struct ModelProfile {
 }
 
 ///|
+/// Inspect a model and classify it as LP, MILP, QP or MIQP.
 pub fn detect_problem(model : @spec.OptModel) -> ModelProfile {
   let mut num_int = 0
   let mut num_bin = 0

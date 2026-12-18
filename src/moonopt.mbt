@@ -17,6 +17,7 @@ pub fn solve(
 }
 
 ///|
+/// Verify a returned point against the untouched original model with `tol` (default `1e-6`).
 pub fn verify(
   model : @spec.OptModel,
   x : Array[Double],

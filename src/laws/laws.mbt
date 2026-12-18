@@ -1,4 +1,5 @@
 ///|
+/// Proof obligation: lower and upper bounds preserve order after clamping.
 pub fn law_box_bounds_order(
   lb : Int32,
   ub : Int32,
@@ -10,6 +11,7 @@ pub fn law_box_bounds_order(
 }
 
 ///|
+/// Proof obligation: weak duality gap is non-negative for feasible primal and dual values.
 pub fn law_duality_gap_nonneg(
   primal : Int32,
   dual : Int32,
@@ -21,6 +23,7 @@ pub fn law_duality_gap_nonneg(
 }
 
 ///|
+/// Proof obligation: integer branch split covers every value in the interval.
 pub fn law_branch_partition_covers(
   lb : Int32,
   ub : Int32,
@@ -33,6 +36,7 @@ pub fn law_branch_partition_covers(
 }
 
 ///|
+/// Proof obligation: slack and multiplier complementarity identity.
 pub fn law_slack_complementarity(
   slack : Int32,
   row_sum : Int32,
@@ -45,6 +49,7 @@ pub fn law_slack_complementarity(
 }
 
 ///|
+/// Proof obligation: step length clamping keeps progress non-negative.
 pub fn law_step_clamped(
   step : Int32,
   max_step : Int32,

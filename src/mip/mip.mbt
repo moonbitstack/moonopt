@@ -161,6 +161,7 @@ fn bnb_dfs(
 }
 
 ///|
+/// Solve a mixed-integer linear program with depth-first branch-and-bound.
 pub fn solve_mip(
   model : @spec.OptModel,
   max_nodes~ : Int32 = 2000,
