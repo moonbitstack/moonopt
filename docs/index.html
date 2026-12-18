@@ -438,13 +438,7 @@
   .code-head{border-bottom-color:rgba(233,230,220,.16);color:#93a19a}
   .code-head em{color:#8fd3bd}
   .code-foot{border-top-color:rgba(233,230,220,.16);color:#93a19a}
-  .net-board{background:#fbfaf6}
-  .net-board .net-cap{background:#f6f4ee;color:#6e7872;border-top-color:rgba(20,35,30,.16)}
-  .net-board .net-cap b{color:#14231e}
-  .net-board .seg-ctrl{background:#fbfaf6;border-color:rgba(20,35,30,.42)}
-  .net-board .seg-ctrl button{color:#14231e}
-  .net-board .seg-ctrl button:hover{background:#efece3}
-  .net-board .seg-ctrl button.on{background:#14231e;color:#f6f4ee}
+  #netSvg{color:var(--ink)}
   #rcSvg text{fill:var(--muted)}
   .seal-note{color:var(--on-ink-muted)}
   .foot .f-logo{width:24px;height:24px;display:block}
@@ -652,39 +646,39 @@
             <svg id="netSvg" viewBox="0 0 760 440" role="img" aria-label="Stylized depot and lane network diagram comparing current and optimized plan">
               <defs>
                 <pattern id="gridp" width="24" height="24" patternUnits="userSpaceOnUse">
-                  <path d="M24 0H0V24" fill="none" stroke="#14231e" stroke-opacity=".055" stroke-width="1"/>
+                  <path d="M24 0H0V24" fill="none" stroke="currentColor" stroke-opacity=".075" stroke-width="1"/>
                 </pattern>
-                <marker id="arrOpt" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#0e6a57"/></marker>
+                <marker id="arrOpt" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" style="fill:var(--teal)"/></marker>
               </defs>
               <rect width="760" height="440" fill="url(#gridp)"/>
               <!-- region grid labels -->
-              <g font-family="JetBrains Mono,monospace" font-size="8.5" fill="#6e7872" letter-spacing="1">
+              <g font-family="JetBrains Mono,monospace" font-size="8.5" style="fill:var(--muted)" letter-spacing="1">
                 <text x="18" y="22">WEST / SOUTH-WEST</text>
                 <text x="652" y="22" text-anchor="end">CENTRAL / EAST</text>
                 <text x="18" y="428">FIG. 1 — PRIMARY LANE FLOWS · PAL / MONTH</text>
               </g>
               <!-- baseline lanes (Xi'an long haul) -->
-              <g class="base-only" fill="none" stroke="#2b5b86" stroke-opacity=".55" stroke-width="2.4">
+              <g class="base-only" fill="none" style="stroke:var(--blue)" stroke-opacity=".6" stroke-width="2.4">
                 <path d="M258 128 C 350 60, 470 78, 584 96" />
                 <path d="M258 128 C 360 120, 470 128, 584 150" />
                 <path d="M258 128 C 330 180, 470 190, 584 206" />
               </g>
-              <g class="base-only" fill="none" stroke="#c9512a" stroke-width="3.2" stroke-dasharray="7 5">
+              <g class="base-only" fill="none" style="stroke:var(--rust)" stroke-width="3.2" stroke-dasharray="7 5">
                 <path d="M258 128 C 380 92, 500 110, 620 280" />
               </g>
               <!-- optimized lanes from Zhengzhou -->
-              <g class="opt-only" fill="none" stroke="#0e6a57" stroke-width="3.4" marker-end="url(#arrOpt)">
+              <g class="opt-only" fill="none" style="stroke:var(--teal)" stroke-width="3.4" marker-end="url(#arrOpt)">
                 <path d="M482 196 C 520 148, 548 120, 584 96" />
                 <path d="M482 196 C 520 176, 548 160, 584 150" />
                 <path d="M482 196 C 520 202, 548 204, 584 206" />
                 <path d="M482 196 C 520 224, 556 238, 584 262" />
               </g>
-              <g class="opt-only" fill="none" stroke="#0e6a57" stroke-width="2.2" stroke-opacity=".8">
+              <g class="opt-only" fill="none" style="stroke:var(--teal)" stroke-width="2.2" stroke-opacity=".8">
                 <path d="M258 128 C 320 150, 400 172, 482 196" stroke-dasharray="2 5"/>
                 <path d="M196 288 C 300 300, 380 240, 482 196" stroke-dasharray="2 5"/>
               </g>
               <!-- existing lanes -->
-              <g fill="none" stroke="#2b5b86" stroke-opacity=".5" stroke-width="2.2">
+              <g fill="none" style="stroke:var(--blue)" stroke-opacity=".55" stroke-width="2.2">
                 <path d="M196 288 C 150 210, 200 170, 258 128"/>
                 <path d="M196 288 C 120 360, 80 370, 62 352"/>
                 <path d="M196 288 C 260 350, 300 372, 344 372"/>
@@ -695,16 +689,16 @@
                 <path d="M258 128 C 310 100, 380 110, 452 118" stroke-opacity=".35"/>
               </g>
               <!-- baseline flow labels -->
-              <g class="base-only" font-family="JetBrains Mono,monospace" font-size="8.5" fill="#6e7872">
+              <g class="base-only" font-family="JetBrains Mono,monospace" font-size="8.5" style="fill:var(--muted)">
                 <text x="383" y="66">11,240 pallets / mo via Xi'an</text>
-                <text x="438" y="300" fill="#c9512a">overflow corridor · 2,140 km/wk</text>
+                <text x="438" y="300" style="fill:var(--rust)">overflow corridor · 2,140 km/wk</text>
               </g>
-              <g class="opt-only" font-family="JetBrains Mono,monospace" font-size="8.5" fill="#0e6a57">
+              <g class="opt-only" font-family="JetBrains Mono,monospace" font-size="8.5" style="fill:var(--teal)">
                 <text x="500" y="122">8,900 pallets / mo</text>
                 <text x="304" y="164">balance 2,340 elec.</text>
               </g>
               <!-- destination nodes -->
-              <g fill="#f6f4ee" stroke="#14231e" stroke-width="1.3">
+              <g style="fill:var(--panel);stroke:var(--ink)" stroke-width="1.3">
                 <circle cx="584" cy="96" r="5"/>
                 <circle cx="584" cy="150" r="5"/>
                 <circle cx="584" cy="206" r="5"/>
@@ -716,7 +710,7 @@
                 <circle cx="640" cy="126" r="5"/>
                 <circle cx="706" cy="356" r="5"/>
               </g>
-              <g font-family="JetBrains Mono,monospace" font-size="8.2" fill="#6e7872">
+              <g font-family="JetBrains Mono,monospace" font-size="8.2" style="fill:var(--muted)">
                 <text x="596" y="99">Shijiazhuang</text>
                 <text x="596" y="153">Jinan</text>
                 <text x="596" y="209">Hefei</text>
@@ -730,33 +724,33 @@
               </g>
               <!-- existing hubs -->
               <g>
-                <rect x="238" y="108" width="40" height="40" fill="#14231e"/>
-                <text x="258" y="133" text-anchor="middle" font-family="Instrument Sans,sans-serif" font-weight="600" font-size="11" fill="#f6f4ee">XA</text>
-                <text x="210" y="166" font-family="Instrument Sans,sans-serif" font-weight="600" font-size="11">Xi'an</text>
-                <text x="210" y="179" font-family="JetBrains Mono,monospace" font-size="8" fill="#6e7872">cold store 97%</text>
+                <rect x="238" y="108" width="40" height="40" style="fill:var(--ink)"/>
+                <text x="258" y="133" text-anchor="middle" font-family="Instrument Sans,sans-serif" font-weight="600" font-size="11" style="fill:var(--paper)">XA</text>
+                <text x="210" y="166" font-family="Instrument Sans,sans-serif" font-weight="600" font-size="11" style="fill:var(--ink)">Xi'an</text>
+                <text x="210" y="179" font-family="JetBrains Mono,monospace" font-size="8" style="fill:var(--muted)">cold store 97%</text>
 
-                <rect x="176" y="268" width="40" height="40" fill="#14231e"/>
-                <text x="196" y="293" text-anchor="middle" font-family="Instrument Sans,sans-serif" font-weight="600" font-size="11" fill="#f6f4ee">CD</text>
-                <text x="150" y="326" font-family="Instrument Sans,sans-serif" font-weight="600" font-size="11">Chengdu</text>
-                <text x="150" y="339" font-family="JetBrains Mono,monospace" font-size="8" fill="#6e7872">hub · 84% util</text>
+                <rect x="176" y="268" width="40" height="40" style="fill:var(--ink)"/>
+                <text x="196" y="293" text-anchor="middle" font-family="Instrument Sans,sans-serif" font-weight="600" font-size="11" style="fill:var(--paper)">CD</text>
+                <text x="150" y="326" font-family="Instrument Sans,sans-serif" font-weight="600" font-size="11" style="fill:var(--ink)">Chengdu</text>
+                <text x="150" y="339" font-family="JetBrains Mono,monospace" font-size="8" style="fill:var(--muted)">hub · 84% util</text>
 
-                <rect x="600" y="260" width="40" height="40" fill="#14231e"/>
-                <text x="620" y="285" text-anchor="middle" font-family="Instrument Sans,sans-serif" font-weight="600" font-size="11" fill="#f6f4ee">WH</text>
-                <text x="600" y="314" font-family="Instrument Sans,sans-serif" font-weight="600" font-size="11">Wuhan</text>
-                <text x="600" y="327" font-family="JetBrains Mono,monospace" font-size="8" fill="#6e7872">hub · 79% util</text>
+                <rect x="600" y="260" width="40" height="40" style="fill:var(--ink)"/>
+                <text x="620" y="285" text-anchor="middle" font-family="Instrument Sans,sans-serif" font-weight="600" font-size="11" style="fill:var(--paper)">WH</text>
+                <text x="600" y="314" font-family="Instrument Sans,sans-serif" font-weight="600" font-size="11" style="fill:var(--ink)">Wuhan</text>
+                <text x="600" y="327" font-family="JetBrains Mono,monospace" font-size="8" style="fill:var(--muted)">hub · 79% util</text>
               </g>
               <!-- new hub -->
               <g class="new-hub">
-                <circle class="pulse-ring" cx="482" cy="196" r="14" fill="none" stroke="#c9512a" stroke-width="1.4"/>
-                <rect x="462" y="176" width="40" height="40" fill="#0e6a57" stroke="#c9512a" stroke-width="2"/>
-                <text x="482" y="201" text-anchor="middle" font-family="Instrument Sans,sans-serif" font-weight="600" font-size="11" fill="#f6f4ee">ZZ</text>
-                <text x="462" y="236" font-family="Instrument Sans,sans-serif" font-weight="600" font-size="11" fill="#0e6a57">Zhengzhou</text>
-                <text x="462" y="249" font-family="JetBrains Mono,monospace" font-size="8" fill="#c9512a">NEW cross-dock · 81% util</text>
+                <circle class="pulse-ring" cx="482" cy="196" r="14" fill="none" style="stroke:var(--rust)" stroke-width="1.4"/>
+                <rect x="462" y="176" width="40" height="40" style="fill:var(--teal);stroke:var(--rust)" stroke-width="2"/>
+                <text x="482" y="201" text-anchor="middle" font-family="Instrument Sans,sans-serif" font-weight="600" font-size="11" style="fill:var(--paper)">ZZ</text>
+                <text x="462" y="236" font-family="Instrument Sans,sans-serif" font-weight="600" font-size="11" style="fill:var(--teal)">Zhengzhou</text>
+                <text x="462" y="249" font-family="JetBrains Mono,monospace" font-size="8" style="fill:var(--rust)">NEW cross-dock · 81% util</text>
               </g>
               <!-- north arrow -->
-              <g transform="translate(716 52)" stroke="#14231e" stroke-width="1">
+              <g transform="translate(716 52)" style="stroke:var(--ink)" stroke-width="1">
                 <path d="M0 14V0M0 0l-4 6M0 0l4 6"/>
-                <text x="0" y="26" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="7.5" fill="#6e7872" stroke="none">N</text>
+                <text x="0" y="26" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="7.5" style="fill:var(--muted);stroke:none">N</text>
               </g>
             </svg>
             <div class="net-cap">
