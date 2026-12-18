@@ -1,4 +1,9 @@
-<p align="center"><img src="docs/assets/logo.svg" width="88" height="88" alt="moonopt logo"></p>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/logo-dark.svg">
+    <img src="docs/assets/logo.svg" width="88" height="88" alt="moonopt logo">
+  </picture>
+</p>
 
 <h1 align="center">moonopt</h1>
 
