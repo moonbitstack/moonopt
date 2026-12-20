@@ -144,3 +144,7 @@ For feasibility problems, `@cp.check_int_lin_sat` encodes integer-linear constra
 - `verify` measures violations against the stored tolerances (`tol`, default `1e-6`). It never edits the model or fills missing values.
 - `solve_pdhg` works directly on `c`, `A`, `b`, lower and upper bounds; `solve_bfgs` on objective/gradient closures; `solve_pso` on a bounded objective closure with optional seed and swarm size.
 - The library is pure MoonBit and builds for `wasm`, `wasm-gc`, `js` and `native` targets from the same source.
+
+## Conformance
+
+CI verifies all targets on `ubuntu-26.04`, `macos-26`, and `windows-2025`, and runs a parallel `conformance` job covering `moon prove src/laws` formal invariants, `scripts/verify_opt_ref.py`, `moon test` conformance suite.
