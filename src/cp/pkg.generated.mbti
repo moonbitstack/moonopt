@@ -2,17 +2,32 @@
 package "moonbitstack/moonopt/cp"
 
 import {
+  "moonbitlang/core/debug",
   "moonbitstack/moonopt/spec",
 }
 
 // Values
 pub fn check_int_lin_sat(Array[(String, Int32, Int32)], Array[(Array[(String, Int32)], @spec.RelOp, Int32)]) -> Result[Bool, String]
 
+pub fn solve_all_different(Array[Array[Int32]]) -> Array[Int32]?
+
 pub fn solve_cp_smt(StringView) -> Result[Array[String], String]
+
+pub fn solve_cumulative(Array[IntervalTask], Int32) -> Array[Int32]?
+
+pub fn solve_no_overlap(Array[IntervalTask]) -> Array[Int32]?
 
 // Errors
 
 // Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct IntervalTask {
+  id : Int32
+  duration : Int32
+  earliest : Int32
+  latest : Int32
+  demand : Int32
+}
 
 // Type aliases
 

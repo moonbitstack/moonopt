@@ -1,0 +1,31 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonopt/diff"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitstack/moonopt/spec",
+}
+
+// Values
+pub fn qp_kkt_jvp(Array[Array[Double]], Array[Array[Double]], ArrayView[Double], ArrayView[Double], reg? : Double) -> KktDiffResult raise @spec.Refused
+
+pub fn qp_kkt_vjp(Array[Array[Double]], Array[Array[Double]], ArrayView[Double], reg? : Double) -> KktVjpResult raise @spec.Refused
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct KktDiffResult {
+  dx : Array[Double]
+  dlambda : Array[Double]
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct KktVjpResult {
+  dc : Array[Double]
+  db : Array[Double]
+}
+
+// Type aliases
+
+// Traits

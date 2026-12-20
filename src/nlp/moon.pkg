@@ -1,5 +1,6 @@
 import {
+  "moonbitstack/moonopt/kkt",
   "moonbitstack/moonopt/spec",
-  "moonbitstack/moonsym/expr",
   "moonbitstack/moonsym/cas",
+  "moonbitstack/moonsym/expr",
 }

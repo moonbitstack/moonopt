@@ -7,11 +7,32 @@ import {
 }
 
 // Values
+pub fn compute_conflict(@spec.OptModel, tol? : Double) -> IisReport
+
+pub fn feas_relax(@spec.OptModel, tol? : Double) -> FeasRelaxReport
+
 pub fn verify_solution(@spec.OptModel, Array[Double], tol? : Double) -> VerifyReport
+
+pub fn verify_solution_dd128(@spec.OptModel, Array[Double], tol? : Double) -> VerifyReport
 
 // Errors
 
 // Types and methods
+#derive(@debug.Debug)
+pub(all) struct FeasRelaxReport {
+  min_violation : Double
+  slacks : Array[Double]
+  x : Array[Double]
+  status : @spec.OptStatus
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct IisReport {
+  is_infeasible : Bool
+  conflict_constraints : Array[Int32]
+  conflict_names : Array[String]
+}
+
 #derive(Eq, @debug.Debug)
 pub(all) struct VerifyReport {
   primal_feasible : Bool

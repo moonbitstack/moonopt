@@ -32,18 +32,30 @@
 
 | Package | Responsibility |
 |:--|:--|
-| `moonopt` | Root facade: `solve` routes by detected class; `verify` forwards to original-model verification. |
-| `spec` | `OptModel`, `Var`, `LinearConstraint`, terms, senses, relations, options, result and status types. |
+| `moonopt` | Root facade: `solve` routes by detected class (LP → Simplex, QP → IPM, MILP → Branch-and-Bound); `verify` forwards to original-model verification. |
+| `spec` | `OptModel`, `Var`, `LinearConstraint`, `SolutionPool`, `NumericFocus`, `SearchSpace`, `Trial`, and open `AskTellOptimizer` / `MultiFidelityScheduler` traits. |
+| `form` | `DcpExpr` symbolic convexity checks (`check_minimize`/`check_maximize`), Rockafellar-Uryasev `add_cvar_constraints`, `@moonnum/iv` bound propagation, and shared ReLU/tree MILP encoders. |
+| `presolve` | `presolve_lp` / `postsolve_lp` fixed-variable elimination and `ruiz_equilibrate` infinity-norm scaling. |
 | `detect` | `detect_problem` returning a `ModelProfile` and `ProblemClass`. |
-| `kkt` | `check_lp_kkt` returning primal, dual and complementarity residuals. |
-| `verify` | `verify_solution` measuring bound, row and integrality violations on an untouched model. |
+| `cone` | Open `Cone` trait (`ZeroCone`, `NonNegCone`, `SecondOrderCone`, `RotatedSocCone`, `ExpCone`, `PowerCone`, `PsdCone`) and symmetric `jacobi_eigh`. |
+| `kkt` | `check_lp_kkt` plus dense SPD (`solve_spd`), SQD (`solve_sqd`), saddle-point SID (`solve_sid`), BBD Schur-complement (`solve_bbd`), and `DD128` iterative refinement (`solve_ir`). |
+| `verify` | `verify_solution`, `verify_solution_dd128`, deletion-filter IIS (`compute_conflict`), and minimum-L1 `feas_relax`. |
 | `simplex` | `solve_lp` revised two-phase simplex with explicit inequalities, equalities and free variables. |
+| `ipm` | Primal-dual interior-point solver (`solve_lp_ipm`, `solve_qp_ipm` with `Mehrotra`/`Gondzio`/`Newton`). |
 | `pdhg` | `solve_pdhg` first-order Chambolle-Pock primal-dual hybrid gradient on box-constrained LPs. |
-| `mip` | `solve_mip` depth-first branch-and-bound for mixed-integer linear programs. |
-| `nlp` | `solve_bfgs` and `solve_symbolic_nlp` for smooth nonlinear objectives with supplied or `moonsym`-generated gradients. |
-| `cp` | `check_int_lin_sat` and `solve_cp_smt` for integer-linear feasibility through `moonsmt`. |
-| `bo` | `solve_pso` derivative-free particle swarm optimisation on a bounded box. |
-| `laws` | Formal invariant obligations for `moon prove`: bound order, duality gap, branch coverage, complementarity and step clamping. |
+| `admm` | `solve_qp_admm` OSQP-style operator splitting convex QP solver with warm start. |
+| `qp` | `solve_qp_prox` and `solve_qp_ineq` proximal augmented-Lagrangian dense QP solvers for MPC. |
+| `sdp` | `solve_sdp_als` (ADMM PSD projection) and `solve_sdp_lrs` (Burer-Monteiro low-rank factorization). |
+| `mip` | `solve_mip`, `solve_mip_pool` (no-good exclusion pool), and `solve_minlp_oa` outer-approximation MINLP driver. |
+| `nlp` | `solve_bfgs`, `solve_lbfgs_b`, `solve_constrained_al` (equality/inequality AL), `solve_lm` (Levenberg-Marquardt), and `solve_symbolic_nlp`. |
+| `cp` | `check_int_lin_sat`, `solve_cp_smt`, and global `solve_all_different`, `solve_no_overlap`, and `solve_cumulative` scheduling constraints. |
+| `diff` | Implicit KKT sensitivity differentiation (`qp_kkt_jvp` and `qp_kkt_vjp`) for differentiable QP layers. |
+| `bo` | `GpKernel` algebra, `Surrogate`, `ExactGp`, `GpEiOptimizer` (`ConstrainedEI`), `TpeOptimizer`, `ParegoOptimizer`, `RgpeOptimizer`, `CfoOptimizer`, `AshaScheduler`, `fanova_importance`, and `solve_pso`. |
+| `evo` | `SepCmaEs` (Ask-Tell), `solve_de`, `dominates`, `pareto_front_indices`, and multi-objective `solve_nsga2`. |
+| `dfo` | `solve_nelder_mead` simplex and `solve_simulated_annealing` black-box minimizers. |
+| `io` | `read_lp` / `write_lp` LP format round-trip and `read_prm` parameter parser. |
+| `auto` | `solve_auto` combining detection, LP presolve/postsolve, routing, and `DD128` verification. |
+| `laws` | Formal invariant obligations for `moon prove`: bounds, duality gap, branch coverage, complementarity, step clamping, ASHA rungs, Ruiz bounds, Big-M ReLU, and WorkBudget. |
 
 ## Quick start
 

@@ -1,0 +1,60 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonopt/form"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitstack/moonnum/iv",
+  "moonbitstack/moonopt/spec",
+}
+
+// Values
+pub fn add_cvar_constraints(@spec.OptModel, Array[Array[Double]], Double, Array[Int32]) -> (Int32, Array[Int32]) raise @spec.Refused
+
+pub fn add_relu_piecewise(@spec.OptModel, Int32, Int32, Int32, Double, Double) -> Unit
+
+pub fn add_tree_split_indicator(@spec.OptModel, Int32, Int32, Double, Double, Double, eps? : Double) -> Unit
+
+pub fn propagate_linear_interval(ArrayView[Double], Double, Array[@iv.Iv]) -> @iv.Iv
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) enum Curvature {
+  Constant
+  Affine
+  Convex
+  Concave
+  Unknown
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum DcpExpr {
+  Const(Double)
+  Var(String)
+  Add(DcpExpr, DcpExpr)
+  Scale(Double, DcpExpr)
+  Abs(DcpExpr)
+  Square(DcpExpr)
+  Exp(DcpExpr)
+  Log(DcpExpr)
+  Max(DcpExpr, DcpExpr)
+  Min(DcpExpr, DcpExpr)
+}
+pub fn DcpExpr::check_maximize(Self) -> Unit raise @spec.Refused
+pub fn DcpExpr::check_minimize(Self) -> Unit raise @spec.Refused
+pub fn DcpExpr::curvature(Self) -> Curvature
+pub fn DcpExpr::is_dcp(Self) -> Bool
+pub fn DcpExpr::sign(Self) -> Sign
+
+#derive(Eq, @debug.Debug)
+pub(all) enum Sign {
+  Zero
+  NonNeg
+  NonPos
+  Unknown
+}
+
+// Type aliases
+
+// Traits

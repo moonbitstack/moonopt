@@ -1,0 +1,26 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonopt/ipm"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitstack/moonopt/spec",
+}
+
+// Values
+pub fn solve_lp_ipm(@spec.OptModel, direction? : DirectionKind, max_iter? : Int32, tol? : Double) -> @spec.SolveResult
+
+pub fn solve_qp_ipm(@spec.OptModel, direction? : DirectionKind, max_iter? : Int32, tol? : Double) -> @spec.SolveResult
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) enum DirectionKind {
+  Mehrotra
+  Gondzio
+  Newton
+}
+
+// Type aliases
+
+// Traits

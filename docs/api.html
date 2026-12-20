@@ -59,8 +59,8 @@
       <h1 data-zh="每一个公开条目，逐项列出。">Every public entry, <em>listed once</em>.</h1>
       <p class="lead" data-zh="本页由 scripts/gen_api.py 从各包的 pkg.generated.mbti 与源码中的文档注释确定性生成；CI 重跑后要求零差异。">This page is generated deterministically by <code>scripts/gen_api.py</code> from every package's <code>pkg.generated.mbti</code> and the <code>///</code> doc comments in source; CI reruns it and requires an empty diff.</p>
       <div class="doc-meta">
-        <div><span data-zh="包">Packages</span><b>12</b></div>
-        <div><span data-zh="公开条目">Public entries</span><b>41</b></div>
+        <div><span data-zh="包">Packages</span><b>24</b></div>
+        <div><span data-zh="公开条目">Public entries</span><b>193</b></div>
         <div><span data-zh="数据来源">Source</span><b>pkg.generated.mbti</b></div>
       </div>
     </div>
@@ -71,13 +71,13 @@
       <label for="api-filter" data-zh="检索">Filter</label>
       <input id="api-filter" type="search" placeholder="type a name, package or keyword…" aria-label="Filter API entries">
     </div>
-    <span class="api-count" id="api-count">41 / 41 entries</span>
+    <span class="api-count" id="api-count">193 / 193 entries</span>
   </div>
 
   <div class="api-layout">
     <aside class="api-toc" aria-label="Contents">
       <div class="toc-title">Packages</div>
-      <a class="pkg" href="#moonopt-top">moonopt</a><a class="sub" href="#moonopt-solve">solve</a><a class="sub" href="#moonopt-verify">verify</a><a class="pkg" href="#spec-top">spec</a><a class="sub" href="#spec-linearconstraint">LinearConstraint</a><a class="sub" href="#spec-linearterm">LinearTerm</a><a class="sub" href="#spec-optmodel">OptModel</a><a class="sub" href="#spec-optstatus">OptStatus</a><a class="sub" href="#spec-quadterm">QuadTerm</a><a class="sub" href="#spec-relop">RelOp</a><a class="sub" href="#spec-sense">Sense</a><a class="sub" href="#spec-solveoptions">SolveOptions</a><a class="sub" href="#spec-solveresult">SolveResult</a><a class="sub" href="#spec-var">Var</a><a class="sub" href="#spec-varkind">VarKind</a><a class="pkg" href="#detect-top">detect</a><a class="sub" href="#detect-detect_problem">detect_problem</a><a class="sub" href="#detect-modelprofile">ModelProfile</a><a class="sub" href="#detect-problemclass">ProblemClass</a><a class="pkg" href="#kkt-top">kkt</a><a class="sub" href="#kkt-check_lp_kkt">check_lp_kkt</a><a class="sub" href="#kkt-kktreport">KktReport</a><a class="pkg" href="#verify-top">verify</a><a class="sub" href="#verify-verify_solution">verify_solution</a><a class="sub" href="#verify-verifyreport">VerifyReport</a><a class="pkg" href="#simplex-top">simplex</a><a class="sub" href="#simplex-solve_lp">solve_lp</a><a class="pkg" href="#pdhg-top">pdhg</a><a class="sub" href="#pdhg-solve_pdhg">solve_pdhg</a><a class="pkg" href="#mip-top">mip</a><a class="sub" href="#mip-solve_mip">solve_mip</a><a class="pkg" href="#nlp-top">nlp</a><a class="sub" href="#nlp-solve_bfgs">solve_bfgs</a><a class="sub" href="#nlp-solve_symbolic_nlp">solve_symbolic_nlp</a><a class="pkg" href="#cp-top">cp</a><a class="sub" href="#cp-check_int_lin_sat">check_int_lin_sat</a><a class="sub" href="#cp-solve_cp_smt">solve_cp_smt</a><a class="pkg" href="#bo-top">bo</a><a class="sub" href="#bo-solve_pso">solve_pso</a><a class="pkg" href="#laws-top">laws</a><a class="sub" href="#laws-law_box_bounds_order">law_box_bounds_order</a><a class="sub" href="#laws-law_branch_partition_covers">law_branch_partition_covers</a><a class="sub" href="#laws-law_duality_gap_nonneg">law_duality_gap_nonneg</a><a class="sub" href="#laws-law_slack_complementarity">law_slack_complementarity</a><a class="sub" href="#laws-law_step_clamped">law_step_clamped</a>
+      <a class="pkg" href="#moonopt-top">moonopt</a><a class="sub" href="#moonopt-solve">solve</a><a class="sub" href="#moonopt-verify">verify</a><a class="pkg" href="#spec-top">spec</a><a class="sub" href="#spec-asktelloptimizer">AskTellOptimizer</a><a class="sub" href="#spec-linearconstraint">LinearConstraint</a><a class="sub" href="#spec-linearterm">LinearTerm</a><a class="sub" href="#spec-multifidelityscheduler">MultiFidelityScheduler</a><a class="sub" href="#spec-numericfocus">NumericFocus</a><a class="sub" href="#spec-optmodel">OptModel</a><a class="sub" href="#spec-optstatus">OptStatus</a><a class="sub" href="#spec-paramdomain">ParamDomain</a><a class="sub" href="#spec-paramspec">ParamSpec</a><a class="sub" href="#spec-quadterm">QuadTerm</a><a class="sub" href="#spec-refused">Refused</a><a class="sub" href="#spec-relop">RelOp</a><a class="sub" href="#spec-searchspace">SearchSpace</a><a class="sub" href="#spec-sense">Sense</a><a class="sub" href="#spec-solutionpool">SolutionPool</a><a class="sub" href="#spec-solveoptions">SolveOptions</a><a class="sub" href="#spec-solveresult">SolveResult</a><a class="sub" href="#spec-trial">Trial</a><a class="sub" href="#spec-trialstate">TrialState</a><a class="sub" href="#spec-var">Var</a><a class="sub" href="#spec-varkind">VarKind</a><a class="pkg" href="#form-top">form</a><a class="sub" href="#form-add_cvar_constraints">add_cvar_constraints</a><a class="sub" href="#form-add_relu_piecewise">add_relu_piecewise</a><a class="sub" href="#form-add_tree_split_indicator">add_tree_split_indicator</a><a class="sub" href="#form-propagate_linear_interval">propagate_linear_interval</a><a class="sub" href="#form-curvature">Curvature</a><a class="sub" href="#form-dcpexpr">DcpExpr</a><a class="sub" href="#form-sign">Sign</a><a class="pkg" href="#presolve-top">presolve</a><a class="sub" href="#presolve-postsolve_lp">postsolve_lp</a><a class="sub" href="#presolve-presolve_lp">presolve_lp</a><a class="sub" href="#presolve-ruiz_equilibrate">ruiz_equilibrate</a><a class="sub" href="#presolve-presolveresult">PresolveResult</a><a class="sub" href="#presolve-ruizscaling">RuizScaling</a><a class="pkg" href="#detect-top">detect</a><a class="sub" href="#detect-detect_problem">detect_problem</a><a class="sub" href="#detect-modelprofile">ModelProfile</a><a class="sub" href="#detect-problemclass">ProblemClass</a><a class="pkg" href="#cone-top">cone</a><a class="sub" href="#cone-jacobi_eigh">jacobi_eigh</a><a class="sub" href="#cone-cone">Cone</a><a class="sub" href="#cone-expcone">ExpCone</a><a class="sub" href="#cone-nonnegcone">NonNegCone</a><a class="sub" href="#cone-powercone">PowerCone</a><a class="sub" href="#cone-psdcone">PsdCone</a><a class="sub" href="#cone-rotatedsoccone">RotatedSocCone</a><a class="sub" href="#cone-secondordercone">SecondOrderCone</a><a class="sub" href="#cone-zerocone">ZeroCone</a><a class="pkg" href="#kkt-top">kkt</a><a class="sub" href="#kkt-check_lp_kkt">check_lp_kkt</a><a class="sub" href="#kkt-cholesky">cholesky</a><a class="sub" href="#kkt-cholesky_solve">cholesky_solve</a><a class="sub" href="#kkt-solve_bbd">solve_bbd</a><a class="sub" href="#kkt-solve_dense">solve_dense</a><a class="sub" href="#kkt-solve_ir">solve_ir</a><a class="sub" href="#kkt-solve_sid">solve_sid</a><a class="sub" href="#kkt-solve_spd">solve_spd</a><a class="sub" href="#kkt-solve_sqd">solve_sqd</a><a class="sub" href="#kkt-kktkind">KktKind</a><a class="sub" href="#kkt-kktreport">KktReport</a><a class="pkg" href="#verify-top">verify</a><a class="sub" href="#verify-compute_conflict">compute_conflict</a><a class="sub" href="#verify-feas_relax">feas_relax</a><a class="sub" href="#verify-verify_solution">verify_solution</a><a class="sub" href="#verify-verify_solution_dd128">verify_solution_dd128</a><a class="sub" href="#verify-feasrelaxreport">FeasRelaxReport</a><a class="sub" href="#verify-iisreport">IisReport</a><a class="sub" href="#verify-verifyreport">VerifyReport</a><a class="pkg" href="#simplex-top">simplex</a><a class="sub" href="#simplex-solve_lp">solve_lp</a><a class="pkg" href="#ipm-top">ipm</a><a class="sub" href="#ipm-solve_lp_ipm">solve_lp_ipm</a><a class="sub" href="#ipm-solve_qp_ipm">solve_qp_ipm</a><a class="sub" href="#ipm-directionkind">DirectionKind</a><a class="pkg" href="#pdhg-top">pdhg</a><a class="sub" href="#pdhg-solve_pdhg">solve_pdhg</a><a class="pkg" href="#admm-top">admm</a><a class="sub" href="#admm-solve_qp_admm">solve_qp_admm</a><a class="sub" href="#admm-admmresult">AdmmResult</a><a class="pkg" href="#qp-top">qp</a><a class="sub" href="#qp-solve_qp_ineq">solve_qp_ineq</a><a class="sub" href="#qp-solve_qp_prox">solve_qp_prox</a><a class="pkg" href="#sdp-top">sdp</a><a class="sub" href="#sdp-solve_sdp_als">solve_sdp_als</a><a class="sub" href="#sdp-solve_sdp_lrs">solve_sdp_lrs</a><a class="sub" href="#sdp-sdpproblem">SdpProblem</a><a class="sub" href="#sdp-sdpresult">SdpResult</a><a class="pkg" href="#mip-top">mip</a><a class="sub" href="#mip-solve_minlp_oa">solve_minlp_oa</a><a class="sub" href="#mip-solve_mip">solve_mip</a><a class="sub" href="#mip-solve_mip_pool">solve_mip_pool</a><a class="pkg" href="#nlp-top">nlp</a><a class="sub" href="#nlp-solve_bfgs">solve_bfgs</a><a class="sub" href="#nlp-solve_constrained_al">solve_constrained_al</a><a class="sub" href="#nlp-solve_lbfgs_b">solve_lbfgs_b</a><a class="sub" href="#nlp-solve_lm">solve_lm</a><a class="sub" href="#nlp-solve_symbolic_nlp">solve_symbolic_nlp</a><a class="pkg" href="#cp-top">cp</a><a class="sub" href="#cp-check_int_lin_sat">check_int_lin_sat</a><a class="sub" href="#cp-solve_all_different">solve_all_different</a><a class="sub" href="#cp-solve_cp_smt">solve_cp_smt</a><a class="sub" href="#cp-solve_cumulative">solve_cumulative</a><a class="sub" href="#cp-solve_no_overlap">solve_no_overlap</a><a class="sub" href="#cp-intervaltask">IntervalTask</a><a class="pkg" href="#diff-top">diff</a><a class="sub" href="#diff-qp_kkt_jvp">qp_kkt_jvp</a><a class="sub" href="#diff-qp_kkt_vjp">qp_kkt_vjp</a><a class="sub" href="#diff-kktdiffresult">KktDiffResult</a><a class="sub" href="#diff-kktvjpresult">KktVjpResult</a><a class="pkg" href="#bo-top">bo</a><a class="sub" href="#bo-fanova_importance">fanova_importance</a><a class="sub" href="#bo-solve_pso">solve_pso</a><a class="sub" href="#bo-ashascheduler">AshaScheduler</a><a class="sub" href="#bo-cfooptimizer">CfoOptimizer</a><a class="sub" href="#bo-customkernel">CustomKernel</a><a class="sub" href="#bo-exactgp">ExactGp</a><a class="sub" href="#bo-gpeioptimizer">GpEiOptimizer</a><a class="sub" href="#bo-gpkernel">GpKernel</a><a class="sub" href="#bo-matern32kernel">Matern32Kernel</a><a class="sub" href="#bo-matern52kernel">Matern52Kernel</a><a class="sub" href="#bo-paregooptimizer">ParegoOptimizer</a><a class="sub" href="#bo-periodickernel">PeriodicKernel</a><a class="sub" href="#bo-prodkernel">ProdKernel</a><a class="sub" href="#bo-rationalquadratickernel">RationalQuadraticKernel</a><a class="sub" href="#bo-rbfkernel">RbfKernel</a><a class="sub" href="#bo-rgpeoptimizer">RgpeOptimizer</a><a class="sub" href="#bo-sumkernel">SumKernel</a><a class="sub" href="#bo-surrogate">Surrogate</a><a class="sub" href="#bo-tpeoptimizer">TpeOptimizer</a><a class="pkg" href="#evo-top">evo</a><a class="sub" href="#evo-dominates">dominates</a><a class="sub" href="#evo-pareto_front_indices">pareto_front_indices</a><a class="sub" href="#evo-solve_de">solve_de</a><a class="sub" href="#evo-solve_nsga2">solve_nsga2</a><a class="sub" href="#evo-nsga2result">Nsga2Result</a><a class="sub" href="#evo-sepcmaes">SepCmaEs</a><a class="pkg" href="#dfo-top">dfo</a><a class="sub" href="#dfo-solve_nelder_mead">solve_nelder_mead</a><a class="sub" href="#dfo-solve_simulated_annealing">solve_simulated_annealing</a><a class="pkg" href="#io-top">io</a><a class="sub" href="#io-read_lp">read_lp</a><a class="sub" href="#io-read_prm">read_prm</a><a class="sub" href="#io-write_lp">write_lp</a><a class="pkg" href="#auto-top">auto</a><a class="sub" href="#auto-solve_auto">solve_auto</a><a class="pkg" href="#laws-top">laws</a><a class="sub" href="#laws-law_asha_rung_monotone">law_asha_rung_monotone</a><a class="sub" href="#laws-law_box_bounds_order">law_box_bounds_order</a><a class="sub" href="#laws-law_branch_partition_covers">law_branch_partition_covers</a><a class="sub" href="#laws-law_duality_gap_nonneg">law_duality_gap_nonneg</a><a class="sub" href="#laws-law_relu_bigm_bounds">law_relu_bigm_bounds</a><a class="sub" href="#laws-law_ruiz_scale_iters_bounded">law_ruiz_scale_iters_bounded</a><a class="sub" href="#laws-law_slack_complementarity">law_slack_complementarity</a><a class="sub" href="#laws-law_step_clamped">law_step_clamped</a><a class="sub" href="#laws-law_work_budget_nonneg">law_work_budget_nonneg</a>
     </aside>
     <div>
       <section class="api-pkg" id="moonopt-top">
@@ -87,7 +87,7 @@
 <h3><span class="kind">fn</span>solve</h3>
 <pre class="sig">pub fn solve(@spec.OptModel, options? : @spec.SolveOptions) -&gt; @spec.SolveResult</pre>
 <div class="doc"><p>Unified solver entry point: inspects <code>model</code> via <code>detect_problem</code>
-and routes to LP Simplex or MILP Branch-and-Bound.</p></div>
+and routes to LP Simplex, QP IPM, or MILP Branch-and-Bound.</p></div>
 </div>
 <div class="api-entry" data-name="moonopt verify" id="moonopt-verify">
 <h3><span class="kind">fn</span>verify</h3>
@@ -97,7 +97,12 @@ and routes to LP Simplex or MILP Branch-and-Bound.</p></div>
 </section>
 <section class="api-pkg" id="spec-top">
 <div class="api-band"><h2>spec</h2><span class="route">moonbitstack/moonopt/spec</span></div>
-<p class="api-intro">The contract: variables, linear and quadratic terms, constraints, model container, options, result record and termination status.</p>
+<p class="api-intro">The contract: variables, linear and quadratic terms, constraints, model container, options, result record, termination status, and Ask-Tell search spaces.</p>
+<div class="api-entry" data-name="spec AskTellOptimizer" id="spec-asktelloptimizer">
+<h3><span class="kind trait">trait</span>AskTellOptimizer</h3>
+<div class="doc"><p>Open contract for decoupled Ask-Tell black-box and hyperparameter optimizers.</p></div>
+<pre class="sig">pub(open) trait AskTellOptimizer {</pre>
+<ul class="variants"><li>fn ask(Self) -&gt; Map[String, Double]</li><li>fn tell(Self, Trial) -&gt; Unit</li><li>fn best_trial(Self) -&gt; Trial?</li></ul>
 <div class="api-entry" data-name="spec LinearConstraint" id="spec-linearconstraint">
 <h3><span class="kind struct">struct</span>LinearConstraint</h3>
 <div class="doc"><p>A named linear constraint <code>terms op rhs</code>.</p></div>
@@ -109,6 +114,17 @@ and routes to LP Simplex or MILP Branch-and-Bound.</p></div>
 <div class="doc"><p>One <code>coeff * x[var_id]</code> term in a linear constraint.</p></div>
 <pre class="sig">pub(all) struct LinearTerm {</pre>
 <ul class="variants"><li>var_id : Int32</li><li>coeff : Double</li></ul>
+<div class="doc"><p>This type derives <code>Eq</code>, <code>Debug</code>.</p></div>
+<div class="api-entry" data-name="spec MultiFidelityScheduler" id="spec-multifidelityscheduler">
+<h3><span class="kind trait">trait</span>MultiFidelityScheduler</h3>
+<div class="doc"><p>Open contract for multi-fidelity rung schedulers such as Hyperband and ASHA.</p></div>
+<pre class="sig">pub(open) trait MultiFidelityScheduler {</pre>
+<ul class="variants"><li>fn should_prune(Self, Int32, Double, Double) -&gt; Bool</li><li>fn next_rung(Self, Double) -&gt; Double?</li></ul>
+<div class="api-entry" data-name="spec NumericFocus" id="spec-numericfocus">
+<h3><span class="kind enum">enum</span>NumericFocus</h3>
+<div class="doc"><p>Numerical accuracy focus level controlling refinement and precision escalation.</p></div>
+<pre class="sig">pub(all) enum NumericFocus {</pre>
+<ul class="variants"><li>Default</li><li>Moderate</li><li>High</li><li>Exact</li></ul>
 <div class="doc"><p>This type derives <code>Eq</code>, <code>Debug</code>.</p></div>
 <div class="api-entry" data-name="spec OptModel" id="spec-optmodel">
 <h3><span class="kind struct">struct</span>OptModel</h3>
@@ -131,6 +147,11 @@ and routes to LP Simplex or MILP Branch-and-Bound.</p></div>
 <pre class="sig">pub fn OptModel::add_var(Self, String, Double, Double, kind? : VarKind) -&gt; Int32</pre>
 <div class="doc"><p>Append a variable named <code>name</code> with bounds <code>[lb, ub]</code> and optional kind (continuous by default); returns its index.</p></div>
 </div>
+<div class="api-entry" data-name="spec OptModel::copy" id="spec-optmodel-copy">
+<h3><span class="kind">method</span>OptModel::copy</h3>
+<pre class="sig">pub fn OptModel::copy(Self) -&gt; Self</pre>
+<div class="doc"><p>Return a deep copy of this optimization model.</p></div>
+</div>
 <div class="api-entry" data-name="spec OptModel::eval_obj" id="spec-optmodel-eval_obj">
 <h3><span class="kind">method</span>OptModel::eval_obj</h3>
 <pre class="sig">pub fn OptModel::eval_obj(Self, Array[Double]) -&gt; Double</pre>
@@ -140,6 +161,16 @@ and routes to LP Simplex or MILP Branch-and-Bound.</p></div>
 <h3><span class="kind">method</span>OptModel::new</h3>
 <pre class="sig">pub fn OptModel::new(sense? : Sense) -&gt; Self</pre>
 <div class="doc"><p>Create an empty model with the requested optimisation sense (minimise by default).</p></div>
+</div>
+<div class="api-entry" data-name="spec OptModel::relax" id="spec-optmodel-relax">
+<h3><span class="kind">method</span>OptModel::relax</h3>
+<pre class="sig">pub fn OptModel::relax(Self) -&gt; Self</pre>
+<div class="doc"><p>Return a continuous LP/QP relaxation of this model with all integer and binary kinds relaxed.</p></div>
+</div>
+<div class="api-entry" data-name="spec OptModel::reset_obj" id="spec-optmodel-reset_obj">
+<h3><span class="kind">method</span>OptModel::reset_obj</h3>
+<pre class="sig">pub fn OptModel::reset_obj(Self) -&gt; Self</pre>
+<div class="doc"><p>Zero out all linear and quadratic objective coefficients while keeping variables and constraints.</p></div>
 </div>
 <div class="api-entry" data-name="spec OptModel::set_linear_obj" id="spec-optmodel-set_linear_obj">
 <h3><span class="kind">method</span>OptModel::set_linear_obj</h3>
@@ -157,24 +188,119 @@ and routes to LP Simplex or MILP Branch-and-Bound.</p></div>
 <pre class="sig">pub(all) enum OptStatus {</pre>
 <ul class="variants"><li>Optimal</li><li>Infeasible</li><li>Unbounded</li><li>MaxIter</li><li>TimeLimit</li><li>Numerical</li></ul>
 <div class="doc"><p>This type derives <code>Eq</code>, <code>Debug</code>.</p></div>
+<div class="api-entry" data-name="spec ParamDomain" id="spec-paramdomain">
+<h3><span class="kind enum">enum</span>ParamDomain</h3>
+<div class="doc"><p>Domain specification for a single black-box or hyperparameter search dimension.</p></div>
+<pre class="sig">pub(all) enum ParamDomain {</pre>
+<ul class="variants"><li>Float(lo~ : Double, hi~ : Double, log_scale~ : Bool)</li><li>Int(lo~ : Int32, hi~ : Int32, log_scale~ : Bool)</li><li>Categorical(choices~ : Array[String])</li></ul>
+<div class="doc"><p>This type derives <code>Eq</code>, <code>Debug</code>.</p></div>
+<div class="api-entry" data-name="spec ParamSpec" id="spec-paramspec">
+<h3><span class="kind struct">struct</span>ParamSpec</h3>
+<div class="doc"><p>One named search parameter with optional conditional activation predicate.</p></div>
+<pre class="sig">pub(all) struct ParamSpec {</pre>
+<ul class="variants"><li>name : String</li><li>domain : ParamDomain</li><li>cond_parent : String?</li><li>cond_value : Double?</li></ul>
+<div class="doc"><p>This type derives <code>Eq</code>, <code>Debug</code>.</p></div>
+<div class="api-entry" data-name="spec ParamSpec::from_unit" id="spec-paramspec-from_unit">
+<h3><span class="kind">method</span>ParamSpec::from_unit</h3>
+<pre class="sig">pub fn ParamSpec::from_unit(Self, Double) -&gt; Double</pre>
+<div class="doc"><p>Map a unit coordinate <code>u</code> in <code>[0, 1]</code> into the parameter's natural domain.</p></div>
+</div>
+<div class="api-entry" data-name="spec ParamSpec::to_unit" id="spec-paramspec-to_unit">
+<h3><span class="kind">method</span>ParamSpec::to_unit</h3>
+<pre class="sig">pub fn ParamSpec::to_unit(Self, Double) -&gt; Double</pre>
+<div class="doc"><p>Map a natural domain value <code>v</code> back into <code>[0, 1]</code>.</p></div>
+</div>
 <div class="api-entry" data-name="spec QuadTerm" id="spec-quadterm">
 <h3><span class="kind struct">struct</span>QuadTerm</h3>
 <div class="doc"><p>One quadratic objective term <code>coeff * x[var_i] * x[var_j]</code>.</p></div>
 <pre class="sig">pub(all) struct QuadTerm {</pre>
 <ul class="variants"><li>var_i : Int32</li><li>var_j : Int32</li><li>coeff : Double</li></ul>
 <div class="doc"><p>This type derives <code>Eq</code>, <code>Debug</code>.</p></div>
+<div class="api-entry" data-name="spec Refused" id="spec-refused">
+<h3><span class="kind suberror">suberror</span>Refused</h3>
+<div class="doc"><p>Unified domain and validation error for modeling, DCP checks, and numerical routines.</p></div>
+<pre class="sig">pub(all) suberror Refused {</pre>
+<ul class="variants"><li>InvalidParam(String)</li><li>ShapeMismatch(String)</li><li>NonConvex(String)</li><li>NumericalFailure(String)</li></ul>
+<div class="doc"><p>This type derives <code>Eq</code>, <code>Debug</code>.</p></div>
+<div class="api-entry" data-name="spec Refused::message" id="spec-refused-message">
+<h3><span class="kind">method</span>Refused::message</h3>
+<pre class="sig">pub fn Refused::message(Self) -&gt; String</pre>
+<div class="doc"><p>Return a human-readable explanation of this refusal error.</p></div>
+</div>
 <div class="api-entry" data-name="spec RelOp" id="spec-relop">
 <h3><span class="kind enum">enum</span>RelOp</h3>
 <div class="doc"><p>Relation between a linear expression and its right-hand side.</p></div>
 <pre class="sig">pub(all) enum RelOp {</pre>
 <ul class="variants"><li>Le</li><li>Eq</li><li>Ge</li></ul>
 <div class="doc"><p>This type derives <code>Eq</code>, <code>Debug</code>.</p></div>
+<div class="api-entry" data-name="spec SearchSpace" id="spec-searchspace">
+<h3><span class="kind struct">struct</span>SearchSpace</h3>
+<div class="doc"><p>Search space definition shared across all <code>AskTellOptimizer</code> implementations and <code>*/auto</code>.</p></div>
+<pre class="sig">pub struct SearchSpace {</pre>
+<ul class="variants"><li>params : Array[ParamSpec]</li></ul>
+<div class="doc"><p>This type derives <code>Eq</code>, <code>Debug</code>.</p></div>
+<div class="api-entry" data-name="spec SearchSpace::add_categorical" id="spec-searchspace-add_categorical">
+<h3><span class="kind">method</span>SearchSpace::add_categorical</h3>
+<pre class="sig">pub fn SearchSpace::add_categorical(Self, String, Array[String], cond_parent? : String, cond_value? : Double) -&gt; Self raise Refused</pre>
+<div class="doc"><p>Register a categorical hyperparameter indexed by <code>0 .. choices.length() - 1</code>.</p></div>
+</div>
+<div class="api-entry" data-name="spec SearchSpace::add_float" id="spec-searchspace-add_float">
+<h3><span class="kind">method</span>SearchSpace::add_float</h3>
+<pre class="sig">pub fn SearchSpace::add_float(Self, String, Double, Double, log_scale? : Bool, cond_parent? : String, cond_value? : Double) -&gt; Self raise Refused</pre>
+<div class="doc"><p>Register a continuous floating-point hyperparameter.</p></div>
+</div>
+<div class="api-entry" data-name="spec SearchSpace::add_int" id="spec-searchspace-add_int">
+<h3><span class="kind">method</span>SearchSpace::add_int</h3>
+<pre class="sig">pub fn SearchSpace::add_int(Self, String, Int32, Int32, log_scale? : Bool, cond_parent? : String, cond_value? : Double) -&gt; Self raise Refused</pre>
+<div class="doc"><p>Register an integer hyperparameter.</p></div>
+</div>
+<div class="api-entry" data-name="spec SearchSpace::clip" id="spec-searchspace-clip">
+<h3><span class="kind">method</span>SearchSpace::clip</h3>
+<pre class="sig">pub fn SearchSpace::clip(Self, ParamSpec, Double) -&gt; Double</pre>
+<div class="doc"><p>Clamp a raw parameter value into the valid bounds of <code>spec.domain</code>.</p></div>
+</div>
+<div class="api-entry" data-name="spec SearchSpace::dim" id="spec-searchspace-dim">
+<h3><span class="kind">method</span>SearchSpace::dim</h3>
+<pre class="sig">pub fn SearchSpace::dim(Self) -&gt; Int32</pre>
+<div class="doc"><p>Return the number of declared parameters in this search space.</p></div>
+</div>
+<div class="api-entry" data-name="spec SearchSpace::is_active" id="spec-searchspace-is_active">
+<h3><span class="kind">method</span>SearchSpace::is_active</h3>
+<pre class="sig">pub fn SearchSpace::is_active(Self, ParamSpec, Map[String, Double]) -&gt; Bool</pre>
+<div class="doc"><p>Check whether parameter <code>spec</code> is active under the sampled values in <code>params</code>.</p></div>
+</div>
+<div class="api-entry" data-name="spec SearchSpace::new" id="spec-searchspace-new">
+<h3><span class="kind">method</span>SearchSpace::new</h3>
+<pre class="sig">pub fn SearchSpace::new() -&gt; Self</pre>
+<div class="doc"><p>Create an empty search space.</p></div>
+</div>
 <div class="api-entry" data-name="spec Sense" id="spec-sense">
 <h3><span class="kind enum">enum</span>Sense</h3>
 <div class="doc"><p>Optimisation direction: minimise or maximise the objective.</p></div>
 <pre class="sig">pub(all) enum Sense {</pre>
 <ul class="variants"><li>Minimize</li><li>Maximize</li></ul>
 <div class="doc"><p>This type derives <code>Eq</code>, <code>Debug</code>.</p></div>
+<div class="api-entry" data-name="spec SolutionPool" id="spec-solutionpool">
+<h3><span class="kind struct">struct</span>SolutionPool</h3>
+<div class="doc"><p>Bounded pool storing distinct feasible solutions ranked by objective value.</p></div>
+<pre class="sig">pub struct SolutionPool {</pre>
+<ul class="variants"><li>solutions : Array[SolveResult]</li><li>max_size : Int32</li><li>sense : Sense</li></ul>
+<div class="doc"><p>This type derives <code>Debug</code>.</p></div>
+<div class="api-entry" data-name="spec SolutionPool::best" id="spec-solutionpool-best">
+<h3><span class="kind">method</span>SolutionPool::best</h3>
+<pre class="sig">pub fn SolutionPool::best(Self) -&gt; SolveResult?</pre>
+<div class="doc"><p>Return the best solution currently recorded in the pool, if any.</p></div>
+</div>
+<div class="api-entry" data-name="spec SolutionPool::new" id="spec-solutionpool-new">
+<h3><span class="kind">method</span>SolutionPool::new</h3>
+<pre class="sig">pub fn SolutionPool::new(max_size? : Int32, sense? : Sense) -&gt; Self</pre>
+<div class="doc"><p>Create an empty <code>SolutionPool</code> retaining at most <code>max_size</code> solutions.</p></div>
+</div>
+<div class="api-entry" data-name="spec SolutionPool::push" id="spec-solutionpool-push">
+<h3><span class="kind">method</span>SolutionPool::push</h3>
+<pre class="sig">pub fn SolutionPool::push(Self, SolveResult) -&gt; Unit</pre>
+<div class="doc"><p>Insert a feasible candidate into the pool, keeping entries sorted best-first.</p></div>
+</div>
 <div class="api-entry" data-name="spec SolveOptions" id="spec-solveoptions">
 <h3><span class="kind struct">struct</span>SolveOptions</h3>
 <div class="doc"><p>Solver budget and tolerance overrides.</p></div>
@@ -192,6 +318,33 @@ and routes to LP Simplex or MILP Branch-and-Bound.</p></div>
 <pre class="sig">pub(all) struct SolveResult {</pre>
 <ul class="variants"><li>status : OptStatus</li><li>objective : Double</li><li>x : Array[Double]</li><li>iterations : Int32</li><li>nodes : Int32</li></ul>
 <div class="doc"><p>This type derives <code>Debug</code>.</p></div>
+<div class="api-entry" data-name="spec Trial" id="spec-trial">
+<h3><span class="kind struct">struct</span>Trial</h3>
+<div class="doc"><p>Evaluation record passed to <code>AskTellOptimizer::tell</code> (minimization convention; constraints <code>&lt;= 0</code> are feasible).</p></div>
+<pre class="sig">pub(all) struct Trial {</pre>
+<ul class="variants"><li>id : Int32</li><li>params : Map[String, Double]</li><li>values : Array[Double]</li><li>constraints : Array[Double]</li><li>fidelity : Double</li><li>state : TrialState</li></ul>
+<div class="doc"><p>This type derives <code>Debug</code>.</p></div>
+<div class="api-entry" data-name="spec Trial::complete" id="spec-trial-complete">
+<h3><span class="kind">method</span>Trial::complete</h3>
+<pre class="sig">pub fn Trial::complete(Int32, Map[String, Double], Array[Double], constraints? : Array[Double], fidelity? : Double) -&gt; Self</pre>
+<div class="doc"><p>Construct a completed minimization trial record.</p></div>
+</div>
+<div class="api-entry" data-name="spec Trial::is_feasible" id="spec-trial-is_feasible">
+<h3><span class="kind">method</span>Trial::is_feasible</h3>
+<pre class="sig">pub fn Trial::is_feasible(Self) -&gt; Bool</pre>
+<div class="doc"><p>Return <code>true</code> when every recorded constraint value satisfies <code>c &lt;= 0.0</code>.</p></div>
+</div>
+<div class="api-entry" data-name="spec Trial::primary_value" id="spec-trial-primary_value">
+<h3><span class="kind">method</span>Trial::primary_value</h3>
+<pre class="sig">pub fn Trial::primary_value(Self) -&gt; Double</pre>
+<div class="doc"><p>Return the primary (first) objective value, or <code>+1e300</code> when missing.</p></div>
+</div>
+<div class="api-entry" data-name="spec TrialState" id="spec-trialstate">
+<h3><span class="kind enum">enum</span>TrialState</h3>
+<div class="doc"><p>Lifecycle status of a single hyperparameter evaluation trial.</p></div>
+<pre class="sig">pub(all) enum TrialState {</pre>
+<ul class="variants"><li>Running</li><li>Complete</li><li>Pruned</li><li>Failed</li></ul>
+<div class="doc"><p>This type derives <code>Eq</code>, <code>Debug</code>.</p></div>
 <div class="api-entry" data-name="spec Var" id="spec-var">
 <h3><span class="kind struct">struct</span>Var</h3>
 <div class="doc"><p>A named decision variable with bounds <code>[lb, ub]</code> and kind.</p></div>
@@ -203,6 +356,106 @@ and routes to LP Simplex or MILP Branch-and-Bound.</p></div>
 <div class="doc"><p>Storage class of a model variable.</p></div>
 <pre class="sig">pub(all) enum VarKind {</pre>
 <ul class="variants"><li>Continuous</li><li>Integer</li><li>Binary</li></ul>
+<div class="doc"><p>This type derives <code>Eq</code>, <code>Debug</code>.</p></div>
+</section>
+<section class="api-pkg" id="form-top">
+<div class="api-band"><h2>form</h2><span class="route">moonbitstack/moonopt/form</span></div>
+<p class="api-intro">DCP symbolic convexity checks, Rockafellar-Uryasev CVaR, interval bound propagation, and shared ReLU/tree MILP encoders.</p>
+<div class="api-entry" data-name="form add_cvar_constraints" id="form-add_cvar_constraints">
+<h3><span class="kind">fn</span>add_cvar_constraints</h3>
+<pre class="sig">pub fn add_cvar_constraints(@spec.OptModel, Array[Array[Double]], Double, Array[Int32]) -&gt; (Int32, Array[Int32]) raise @spec.Refused</pre>
+<div class="doc"><p>Add Rockafellar-Uryasev linear CVaR constraints at tail level <code>alpha</code> in <code>(0, 1)</code>.
+Returns the <code>(var_t, u_vars)</code> variable IDs encoding <code>CVaR_alpha(-r^T w) = t + 1/((1-alpha)*S) * sum u_s</code>.</p></div>
+</div>
+<div class="api-entry" data-name="form add_relu_piecewise" id="form-add_relu_piecewise">
+<h3><span class="kind">fn</span>add_relu_piecewise</h3>
+<pre class="sig">pub fn add_relu_piecewise(@spec.OptModel, Int32, Int32, Int32, Double, Double) -&gt; Unit</pre>
+<div class="doc"><p>Add tight Big-M MILP constraints encoding <code>y = max(0, x)</code> for <code>lb &lt;= x &lt;= ub</code>.</p></div>
+</div>
+<div class="api-entry" data-name="form add_tree_split_indicator" id="form-add_tree_split_indicator">
+<h3><span class="kind">fn</span>add_tree_split_indicator</h3>
+<pre class="sig">pub fn add_tree_split_indicator(@spec.OptModel, Int32, Int32, Double, Double, Double, eps? : Double) -&gt; Unit</pre>
+<div class="doc"><p>Add exact Big-M indicator constraints linking binary <code>left_bin</code> to <code>x &lt;= threshold</code>.
+Shared encoder for counterfactual search and tree-ensemble robustness proofs.</p></div>
+</div>
+<div class="api-entry" data-name="form propagate_linear_interval" id="form-propagate_linear_interval">
+<h3><span class="kind">fn</span>propagate_linear_interval</h3>
+<pre class="sig">pub fn propagate_linear_interval(ArrayView[Double], Double, Array[@iv.Iv]) -&gt; @iv.Iv</pre>
+<div class="doc"><p>Propagate linear bounds <code>sum(w_i * x_i) + bias</code> using <code>@moonnum/iv</code> interval arithmetic.</p></div>
+</div>
+<div class="api-entry" data-name="form Curvature" id="form-curvature">
+<h3><span class="kind enum">enum</span>Curvature</h3>
+<div class="doc"><p>Symbolic curvature classification for Disciplined Convex Programming (DCP).</p></div>
+<pre class="sig">pub(all) enum Curvature {</pre>
+<ul class="variants"><li>Constant</li><li>Affine</li><li>Convex</li><li>Concave</li><li>Unknown</li></ul>
+<div class="doc"><p>This type derives <code>Eq</code>, <code>Debug</code>.</p></div>
+<div class="api-entry" data-name="form DcpExpr" id="form-dcpexpr">
+<h3><span class="kind enum">enum</span>DcpExpr</h3>
+<div class="doc"><p>Symbolic expression AST checked statically for DCP convexity before lowering to a solver.</p></div>
+<pre class="sig">pub(all) enum DcpExpr {</pre>
+<ul class="variants"><li>Const(Double)</li><li>Var(String)</li><li>Add(DcpExpr, DcpExpr)</li><li>Scale(Double, DcpExpr)</li><li>Abs(DcpExpr)</li><li>Square(DcpExpr)</li><li>Exp(DcpExpr)</li><li>Log(DcpExpr)</li><li>Max(DcpExpr, DcpExpr)</li><li>Min(DcpExpr, DcpExpr)</li></ul>
+<div class="doc"><p>This type derives <code>Eq</code>, <code>Debug</code>.</p></div>
+<div class="api-entry" data-name="form DcpExpr::check_maximize" id="form-dcpexpr-check_maximize">
+<h3><span class="kind">method</span>DcpExpr::check_maximize</h3>
+<pre class="sig">pub fn DcpExpr::check_maximize(Self) -&gt; Unit raise @spec.Refused</pre>
+<div class="doc"><p>Verify statically that maximizing <code>self</code> is a valid concave program; raises <code>NonConvex</code> otherwise.</p></div>
+</div>
+<div class="api-entry" data-name="form DcpExpr::check_minimize" id="form-dcpexpr-check_minimize">
+<h3><span class="kind">method</span>DcpExpr::check_minimize</h3>
+<pre class="sig">pub fn DcpExpr::check_minimize(Self) -&gt; Unit raise @spec.Refused</pre>
+<div class="doc"><p>Verify statically that minimizing <code>self</code> is a valid convex program; raises <code>NonConvex</code> otherwise.</p></div>
+</div>
+<div class="api-entry" data-name="form DcpExpr::curvature" id="form-dcpexpr-curvature">
+<h3><span class="kind">method</span>DcpExpr::curvature</h3>
+<pre class="sig">pub fn DcpExpr::curvature(Self) -&gt; Curvature</pre>
+<div class="doc"><p>Infer the symbolic curvature of a <code>DcpExpr</code> using standard DCP composition rules.</p></div>
+</div>
+<div class="api-entry" data-name="form DcpExpr::is_dcp" id="form-dcpexpr-is_dcp">
+<h3><span class="kind">method</span>DcpExpr::is_dcp</h3>
+<pre class="sig">pub fn DcpExpr::is_dcp(Self) -&gt; Bool</pre>
+<div class="doc"><p>Return <code>true</code> when <code>self</code> satisfies DCP rules (curvature is not <code>Unknown</code>).</p></div>
+</div>
+<div class="api-entry" data-name="form DcpExpr::sign" id="form-dcpexpr-sign">
+<h3><span class="kind">method</span>DcpExpr::sign</h3>
+<pre class="sig">pub fn DcpExpr::sign(Self) -&gt; Sign</pre>
+<div class="doc"><p>Infer the symbolic sign of a <code>DcpExpr</code>.</p></div>
+</div>
+<div class="api-entry" data-name="form Sign" id="form-sign">
+<h3><span class="kind enum">enum</span>Sign</h3>
+<div class="doc"><p>Symbolic sign classification for DCP composition rules.</p></div>
+<pre class="sig">pub(all) enum Sign {</pre>
+<ul class="variants"><li>Zero</li><li>NonNeg</li><li>NonPos</li><li>Unknown</li></ul>
+<div class="doc"><p>This type derives <code>Eq</code>, <code>Debug</code>.</p></div>
+</section>
+<section class="api-pkg" id="presolve-top">
+<div class="api-band"><h2>presolve</h2><span class="route">moonbitstack/moonopt/presolve</span></div>
+<p class="api-intro">LP presolve/postsolve variable elimination and Ruiz infinity-norm equilibration scaling.</p>
+<div class="api-entry" data-name="presolve postsolve_lp" id="presolve-postsolve_lp">
+<h3><span class="kind">fn</span>postsolve_lp</h3>
+<pre class="sig">pub fn postsolve_lp(PresolveResult, ArrayView[Double]) -&gt; Array[Double]</pre>
+<div class="doc"><p>Reconstruct a full primal solution vector in the original variable space after presolve.</p></div>
+</div>
+<div class="api-entry" data-name="presolve presolve_lp" id="presolve-presolve_lp">
+<h3><span class="kind">fn</span>presolve_lp</h3>
+<pre class="sig">pub fn presolve_lp(@spec.OptModel, tol? : Double) -&gt; PresolveResult</pre>
+<div class="doc"><p>Eliminate fixed variables (<code>lb == ub</code>) and trivial empty rows from an LP model.</p></div>
+</div>
+<div class="api-entry" data-name="presolve ruiz_equilibrate" id="presolve-ruiz_equilibrate">
+<h3><span class="kind">fn</span>ruiz_equilibrate</h3>
+<pre class="sig">pub fn ruiz_equilibrate(Array[Array[Double]], max_iter? : Int32, tol? : Double) -&gt; RuizScaling</pre>
+<div class="doc"><p>Compute iterative Ruiz infinity-norm row/column equilibration scaling factors for matrix <code>A</code>.</p></div>
+</div>
+<div class="api-entry" data-name="presolve PresolveResult" id="presolve-presolveresult">
+<h3><span class="kind struct">struct</span>PresolveResult</h3>
+<div class="doc"><p>Result of LP presolve eliminating fixed variables and empty/redundant rows.</p></div>
+<pre class="sig">pub(all) struct PresolveResult {</pre>
+<ul class="variants"><li>reduced_model : @spec.OptModel</li><li>fixed_vars : Map[Int32, Double]</li><li>var_map : Array[Int32]</li><li>n_eliminated_vars : Int32</li><li>n_eliminated_rows : Int32</li></ul>
+<div class="doc"><p>This type derives <code>Debug</code>.</p></div>
+<div class="api-entry" data-name="presolve RuizScaling" id="presolve-ruizscaling">
+<h3><span class="kind struct">struct</span>RuizScaling</h3>
+<div class="doc"><p>Row and column diagonal scaling factors computed by Ruiz equilibration.</p></div>
+<pre class="sig">pub(all) struct RuizScaling {</pre>
+<ul class="variants"><li>row_scale : Array[Double]</li><li>col_scale : Array[Double]</li><li>iters : Int32</li></ul>
 <div class="doc"><p>This type derives <code>Eq</code>, <code>Debug</code>.</p></div>
 </section>
 <section class="api-pkg" id="detect-top">
@@ -226,15 +479,153 @@ and routes to LP Simplex or MILP Branch-and-Bound.</p></div>
 <ul class="variants"><li>LP</li><li>MILP</li><li>QP</li><li>MIQP</li></ul>
 <div class="doc"><p>This type derives <code>Eq</code>, <code>Debug</code>.</p></div>
 </section>
+<section class="api-pkg" id="cone-top">
+<div class="api-band"><h2>cone</h2><span class="route">moonbitstack/moonopt/cone</span></div>
+<p class="api-intro">Open Cone trait with Zero, NonNeg, SOC, RotatedSOC, Exp, Power, and PSD cones plus Jacobi eigendecomposition.</p>
+<div class="api-entry" data-name="cone jacobi_eigh" id="cone-jacobi_eigh">
+<h3><span class="kind">fn</span>jacobi_eigh</h3>
+<pre class="sig">pub fn jacobi_eigh(Array[Array[Double]], max_sweeps? : Int32, tol? : Double) -&gt; (Array[Double], Array[Array[Double]])</pre>
+<div class="doc"><p>Jacobi eigendecomposition of a real symmetric <code>n x n</code> matrix.
+Returns <code>(eigenvalues, eigenvectors_columns)</code>.</p></div>
+</div>
+<div class="api-entry" data-name="cone Cone" id="cone-cone">
+<h3><span class="kind trait">trait</span>Cone</h3>
+<div class="doc"><p>Open cone contract unifying zero, nonnegative, SOC, rotated SOC, exponential, power, and PSD cones.</p></div>
+<pre class="sig">pub(open) trait Cone {</pre>
+<ul class="variants"><li>fn dim(Self) -&gt; Int32</li><li>fn degree(Self) -&gt; Int32</li><li>fn project(Self, ArrayView[Double]) -&gt; Array[Double]</li><li>fn in_cone(Self, ArrayView[Double], tol~ : Double) -&gt; Bool</li><li>fn step_to_boundary(Self, ArrayView[Double], ArrayView[Double]) -&gt; Double</li></ul>
+<div class="api-entry" data-name="cone ExpCone" id="cone-expcone">
+<h3><span class="kind struct">struct</span>ExpCone</h3>
+<div class="doc"><p>Primal exponential cone <code>cl{(x, y, z) : y &gt; 0, y * exp(x / y) &lt;= z}</code>.</p></div>
+<pre class="sig">pub(all) struct ExpCone</pre>
+<div class="doc"><p>This type implements <code>Cone</code>, and derives <code>Eq</code>, <code>Debug</code>.</p></div>
+<div class="api-entry" data-name="cone ExpCone::new" id="cone-expcone-new">
+<h3><span class="kind">method</span>ExpCone::new</h3>
+<pre class="sig">pub fn ExpCone::new() -&gt; Self</pre>
+<div class="doc"><p>Construct the 3D primal exponential cone.</p></div>
+</div>
+<div class="api-entry" data-name="cone NonNegCone" id="cone-nonnegcone">
+<h3><span class="kind struct">struct</span>NonNegCone</h3>
+<div class="doc"><p>Non-negative orthant <code>{x : x &gt;= 0}</code>.</p></div>
+<pre class="sig">pub(all) struct NonNegCone {</pre>
+<ul class="variants"><li>n : Int32</li></ul>
+<div class="doc"><p>This type implements <code>Cone</code>, and derives <code>Eq</code>, <code>Debug</code>.</p></div>
+<div class="api-entry" data-name="cone NonNegCone::new" id="cone-nonnegcone-new">
+<h3><span class="kind">method</span>NonNegCone::new</h3>
+<pre class="sig">pub fn NonNegCone::new(Int32) -&gt; Self</pre>
+<div class="doc"><p>Construct a non-negative orthant of dimension <code>n</code>.</p></div>
+</div>
+<div class="api-entry" data-name="cone PowerCone" id="cone-powercone">
+<h3><span class="kind struct">struct</span>PowerCone</h3>
+<div class="doc"><p>Three-dimensional primal power cone <code>{(x, y, z) : x &gt;= 0, y &gt;= 0, x^a * y^(1-a) &gt;= |z|}</code>.</p></div>
+<pre class="sig">pub(all) struct PowerCone {</pre>
+<ul class="variants"><li>alpha : Double</li></ul>
+<div class="doc"><p>This type implements <code>Cone</code>, and derives <code>Eq</code>, <code>Debug</code>.</p></div>
+<div class="api-entry" data-name="cone PowerCone::new" id="cone-powercone-new">
+<h3><span class="kind">method</span>PowerCone::new</h3>
+<pre class="sig">pub fn PowerCone::new(Double) -&gt; Self</pre>
+<div class="doc"><p>Construct a power cone with exponent <code>alpha</code> in <code>(0, 1)</code>.</p></div>
+</div>
+<div class="api-entry" data-name="cone PsdCone" id="cone-psdcone">
+<h3><span class="kind struct">struct</span>PsdCone</h3>
+<div class="doc"><p>Symmetric positive semidefinite matrix cone (<code>n x n</code> row-major flattened representation).</p></div>
+<pre class="sig">pub(all) struct PsdCone {</pre>
+<ul class="variants"><li>n : Int32</li></ul>
+<div class="doc"><p>This type implements <code>Cone</code>, and derives <code>Eq</code>, <code>Debug</code>.</p></div>
+<div class="api-entry" data-name="cone PsdCone::new" id="cone-psdcone-new">
+<h3><span class="kind">method</span>PsdCone::new</h3>
+<pre class="sig">pub fn PsdCone::new(Int32) -&gt; Self</pre>
+<div class="doc"><p>Construct a positive semidefinite cone for <code>n x n</code> matrices.</p></div>
+</div>
+<div class="api-entry" data-name="cone RotatedSocCone" id="cone-rotatedsoccone">
+<h3><span class="kind struct">struct</span>RotatedSocCone</h3>
+<div class="doc"><p>Rotated second-order cone <code>{(u, v, w) : u &gt;= 0, v &gt;= 0, 2*u*v &gt;= ||w||_2^2}</code>.</p></div>
+<pre class="sig">pub(all) struct RotatedSocCone {</pre>
+<ul class="variants"><li>n : Int32</li></ul>
+<div class="doc"><p>This type implements <code>Cone</code>, and derives <code>Eq</code>, <code>Debug</code>.</p></div>
+<div class="api-entry" data-name="cone RotatedSocCone::new" id="cone-rotatedsoccone-new">
+<h3><span class="kind">method</span>RotatedSocCone::new</h3>
+<pre class="sig">pub fn RotatedSocCone::new(Int32) -&gt; Self</pre>
+<div class="doc"><p>Construct a rotated second-order cone of dimension <code>n &gt;= 3</code>.</p></div>
+</div>
+<div class="api-entry" data-name="cone SecondOrderCone" id="cone-secondordercone">
+<h3><span class="kind struct">struct</span>SecondOrderCone</h3>
+<div class="doc"><p>Second-order (Lorentz) cone <code>{(t, u) : ||u||_2 &lt;= t}</code>.</p></div>
+<pre class="sig">pub(all) struct SecondOrderCone {</pre>
+<ul class="variants"><li>n : Int32</li></ul>
+<div class="doc"><p>This type implements <code>Cone</code>, and derives <code>Eq</code>, <code>Debug</code>.</p></div>
+<div class="api-entry" data-name="cone SecondOrderCone::new" id="cone-secondordercone-new">
+<h3><span class="kind">method</span>SecondOrderCone::new</h3>
+<pre class="sig">pub fn SecondOrderCone::new(Int32) -&gt; Self</pre>
+<div class="doc"><p>Construct a second-order cone of total dimension <code>n</code> (<code>t</code> plus <code>n - 1</code> tail entries).</p></div>
+</div>
+<div class="api-entry" data-name="cone ZeroCone" id="cone-zerocone">
+<h3><span class="kind struct">struct</span>ZeroCone</h3>
+<div class="doc"><p>Zero cone <code>{x : x = 0}</code> representing linear equality constraints.</p></div>
+<pre class="sig">pub(all) struct ZeroCone {</pre>
+<ul class="variants"><li>n : Int32</li></ul>
+<div class="doc"><p>This type implements <code>Cone</code>, and derives <code>Eq</code>, <code>Debug</code>.</p></div>
+<div class="api-entry" data-name="cone ZeroCone::new" id="cone-zerocone-new">
+<h3><span class="kind">method</span>ZeroCone::new</h3>
+<pre class="sig">pub fn ZeroCone::new(Int32) -&gt; Self</pre>
+<div class="doc"><p>Construct a zero cone of dimension <code>n</code>.</p></div>
+</div>
+</section>
 <section class="api-pkg" id="kkt-top">
 <div class="api-band"><h2>kkt</h2><span class="route">moonbitstack/moonopt/kkt</span></div>
-<p class="api-intro">KKT residual checks for linear programs: primal feasibility, dual feasibility and complementary slackness.</p>
+<p class="api-intro">KKT residual checks and SPD, SQD, SID, BBD, and DD128 iterative-refinement linear solvers.</p>
 <div class="api-entry" data-name="kkt check_lp_kkt" id="kkt-check_lp_kkt">
 <h3><span class="kind">fn</span>check_lp_kkt</h3>
 <pre class="sig">pub fn check_lp_kkt(Array[Double], Array[Array[Double]], Array[Double], Array[Double], Array[Double], tol? : Double) -&gt; KktReport</pre>
 <div class="doc"><p>Check KKT optimality for standard-form LP: min c^T x s.t. A x &lt;= b, x &gt;= 0.
 Dual multipliers y &gt;= 0, dual slack s = c + A^T y &gt;= 0.</p></div>
 </div>
+<div class="api-entry" data-name="kkt cholesky" id="kkt-cholesky">
+<h3><span class="kind">fn</span>cholesky</h3>
+<pre class="sig">pub fn cholesky(Array[Array[Double]]) -&gt; Array[Array[Double]] raise @spec.Refused</pre>
+<div class="doc"><p>Dense Cholesky factorization returning lower-triangular <code>L</code> with <code>A = L * L^T</code>.</p></div>
+</div>
+<div class="api-entry" data-name="kkt cholesky_solve" id="kkt-cholesky_solve">
+<h3><span class="kind">fn</span>cholesky_solve</h3>
+<pre class="sig">pub fn cholesky_solve(Array[Array[Double]], ArrayView[Double]) -&gt; Array[Double]</pre>
+<div class="doc"><p>Forward/backward substitution solving <code>(L * L^T) * x = b</code>.</p></div>
+</div>
+<div class="api-entry" data-name="kkt solve_bbd" id="kkt-solve_bbd">
+<h3><span class="kind">fn</span>solve_bbd</h3>
+<pre class="sig">pub fn solve_bbd(Array[Array[Array[Double]]], Array[Array[Array[Double]]], Array[Array[Double]], Array[Array[Double]], ArrayView[Double]) -&gt; (Array[Array[Double]], Array[Double]) raise @spec.Refused</pre>
+<div class="doc"><p>Solve a block-bordered diagonal (BBD) system via Schur complement elimination.
+System: <code>B_k x_k + E_k y = r_k</code>, <code>sum_k E_k^T x_k + C y = r_y</code>.</p></div>
+</div>
+<div class="api-entry" data-name="kkt solve_dense" id="kkt-solve_dense">
+<h3><span class="kind">fn</span>solve_dense</h3>
+<pre class="sig">pub fn solve_dense(Array[Array[Double]], ArrayView[Double]) -&gt; Array[Double] raise @spec.Refused</pre>
+<div class="doc"><p>Dense Gaussian elimination with partial pivoting solving <code>A * x = b</code>.</p></div>
+</div>
+<div class="api-entry" data-name="kkt solve_ir" id="kkt-solve_ir">
+<h3><span class="kind">fn</span>solve_ir</h3>
+<pre class="sig">pub fn solve_ir(Array[Array[Double]], ArrayView[Double], max_iter? : Int32, tol? : Double) -&gt; Array[Double] raise @spec.Refused</pre>
+<div class="doc"><p>Solve <code>A * x = b</code> with iterative refinement accumulating residuals in <code>@fp.DD128</code> double-double precision.</p></div>
+</div>
+<div class="api-entry" data-name="kkt solve_sid" id="kkt-solve_sid">
+<h3><span class="kind">fn</span>solve_sid</h3>
+<pre class="sig">pub fn solve_sid(Array[Array[Double]], Array[Array[Double]], ArrayView[Double], ArrayView[Double], reg? : Double) -&gt; (Array[Double], Array[Double]) raise @spec.Refused</pre>
+<div class="doc"><p>Solve the symmetric indefinite saddle-point system <code>[H, A^T; A, -reg * I] * [dx; dy] = [g; r]</code>.</p></div>
+</div>
+<div class="api-entry" data-name="kkt solve_spd" id="kkt-solve_spd">
+<h3><span class="kind">fn</span>solve_spd</h3>
+<pre class="sig">pub fn solve_spd(Array[Array[Double]], ArrayView[Double]) -&gt; Array[Double] raise @spec.Refused</pre>
+<div class="doc"><p>Solve a dense symmetric positive definite system <code>A * x = b</code> via Cholesky factorization.</p></div>
+</div>
+<div class="api-entry" data-name="kkt solve_sqd" id="kkt-solve_sqd">
+<h3><span class="kind">fn</span>solve_sqd</h3>
+<pre class="sig">pub fn solve_sqd(Array[Array[Double]], ArrayView[Double], reg? : Double) -&gt; Array[Double] raise @spec.Refused</pre>
+<div class="doc"><p>Solve a regularized symmetric quasi-definite system <code>(A + reg * D) * x = b</code>.</p></div>
+</div>
+<div class="api-entry" data-name="kkt KktKind" id="kkt-kktkind">
+<h3><span class="kind enum">enum</span>KktKind</h3>
+<div class="doc"><p>Classification of KKT linear systems handled by <code>moonopt/kkt</code>.</p></div>
+<pre class="sig">pub(all) enum KktKind {</pre>
+<ul class="variants"><li>Spd</li><li>Sqd</li><li>SqdReduced</li><li>Sid</li><li>Bbd</li></ul>
+<div class="doc"><p>This type derives <code>Eq</code>, <code>Debug</code>.</p></div>
 <div class="api-entry" data-name="kkt KktReport" id="kkt-kktreport">
 <h3><span class="kind struct">struct</span>KktReport</h3>
 <div class="doc"><p>Residuals from the LP KKT check: primal, dual and complementarity slackness.</p></div>
@@ -244,12 +635,39 @@ Dual multipliers y &gt;= 0, dual slack s = c + A^T y &gt;= 0.</p></div>
 </section>
 <section class="api-pkg" id="verify-top">
 <div class="api-band"><h2>verify</h2><span class="route">moonbitstack/moonopt/verify</span></div>
-<p class="api-intro">Independent substitution of a candidate point back into the untouched original model.</p>
+<p class="api-intro">Independent substitution (F64 and DD128), deletion-filter IIS conflict detection, and minimum-L1 feasibility relaxation.</p>
+<div class="api-entry" data-name="verify compute_conflict" id="verify-compute_conflict">
+<h3><span class="kind">fn</span>compute_conflict</h3>
+<pre class="sig">pub fn compute_conflict(@spec.OptModel, tol? : Double) -&gt; IisReport</pre>
+<div class="doc"><p>Extract an Irreducible Infeasible Subset (IIS) from an infeasible LP via deletion filtering.</p></div>
+</div>
+<div class="api-entry" data-name="verify feas_relax" id="verify-feas_relax">
+<h3><span class="kind">fn</span>feas_relax</h3>
+<pre class="sig">pub fn feas_relax(@spec.OptModel, tol? : Double) -&gt; FeasRelaxReport</pre>
+<div class="doc"><p>Compute the minimum L1 constraint relaxation restoring feasibility without mutating <code>model</code>.</p></div>
+</div>
 <div class="api-entry" data-name="verify verify_solution" id="verify-verify_solution">
 <h3><span class="kind">fn</span>verify_solution</h3>
 <pre class="sig">pub fn verify_solution(@spec.OptModel, Array[Double], tol? : Double) -&gt; VerifyReport</pre>
 <div class="doc"><p>Substitute <code>x</code> into <code>model</code> and measure bound, row and integrality violations.</p></div>
 </div>
+<div class="api-entry" data-name="verify verify_solution_dd128" id="verify-verify_solution_dd128">
+<h3><span class="kind">fn</span>verify_solution_dd128</h3>
+<pre class="sig">pub fn verify_solution_dd128(@spec.OptModel, Array[Double], tol? : Double) -&gt; VerifyReport</pre>
+<div class="doc"><p>Substitute <code>x</code> into <code>model</code> using <code>@fp.DD128</code> double-double accumulation for ill-conditioned instances.</p></div>
+</div>
+<div class="api-entry" data-name="verify FeasRelaxReport" id="verify-feasrelaxreport">
+<h3><span class="kind struct">struct</span>FeasRelaxReport</h3>
+<div class="doc"><p>Result of minimum-L1 feasibility relaxation on an infeasible LP.</p></div>
+<pre class="sig">pub(all) struct FeasRelaxReport {</pre>
+<ul class="variants"><li>min_violation : Double</li><li>slacks : Array[Double]</li><li>x : Array[Double]</li><li>status : @spec.OptStatus</li></ul>
+<div class="doc"><p>This type derives <code>Debug</code>.</p></div>
+<div class="api-entry" data-name="verify IisReport" id="verify-iisreport">
+<h3><span class="kind struct">struct</span>IisReport</h3>
+<div class="doc"><p>Irreducible Infeasible Subset (IIS) report identifying a minimal conflicting constraint set.</p></div>
+<pre class="sig">pub(all) struct IisReport {</pre>
+<ul class="variants"><li>is_infeasible : Bool</li><li>conflict_constraints : Array[Int32]</li><li>conflict_names : Array[String]</li></ul>
+<div class="doc"><p>This type derives <code>Eq</code>, <code>Debug</code>.</p></div>
 <div class="api-entry" data-name="verify VerifyReport" id="verify-verifyreport">
 <h3><span class="kind struct">struct</span>VerifyReport</h3>
 <div class="doc"><p>Original-model feasibility report measured on a candidate point.</p></div>
@@ -266,6 +684,27 @@ Dual multipliers y &gt;= 0, dual slack s = c + A^T y &gt;= 0.</p></div>
 <div class="doc"><p>Solve a linear program with the revised two-phase simplex method.</p></div>
 </div>
 </section>
+<section class="api-pkg" id="ipm-top">
+<div class="api-band"><h2>ipm</h2><span class="route">moonbitstack/moonopt/ipm</span></div>
+<p class="api-intro">Primal-dual interior-point solver (Mehrotra/Gondzio/Newton) for LP and convex QP.</p>
+<div class="api-entry" data-name="ipm solve_lp_ipm" id="ipm-solve_lp_ipm">
+<h3><span class="kind">fn</span>solve_lp_ipm</h3>
+<pre class="sig">pub fn solve_lp_ipm(@spec.OptModel, direction? : DirectionKind, max_iter? : Int32, tol? : Double) -&gt; @spec.SolveResult</pre>
+<div class="doc"><p>Solve a linear program using the primal-dual interior-point method.</p></div>
+</div>
+<div class="api-entry" data-name="ipm solve_qp_ipm" id="ipm-solve_qp_ipm">
+<h3><span class="kind">fn</span>solve_qp_ipm</h3>
+<pre class="sig">pub fn solve_qp_ipm(@spec.OptModel, direction? : DirectionKind, max_iter? : Int32, tol? : Double) -&gt; @spec.SolveResult</pre>
+<div class="doc"><p>Primal-dual interior-point solver for convex QP and LP:
+<code>min 0.5 x^T Q x + c^T x  s.t.  G x &lt;= h</code>.</p></div>
+</div>
+<div class="api-entry" data-name="ipm DirectionKind" id="ipm-directionkind">
+<h3><span class="kind enum">enum</span>DirectionKind</h3>
+<div class="doc"><p>Search direction strategy for primal-dual interior-point methods.</p></div>
+<pre class="sig">pub(all) enum DirectionKind {</pre>
+<ul class="variants"><li>Mehrotra</li><li>Gondzio</li><li>Newton</li></ul>
+<div class="doc"><p>This type derives <code>Eq</code>, <code>Debug</code>.</p></div>
+</section>
 <section class="api-pkg" id="pdhg-top">
 <div class="api-band"><h2>pdhg</h2><span class="route">moonbitstack/moonopt/pdhg</span></div>
 <p class="api-intro">First-order Chambolle-Pock primal-dual hybrid gradient method for box-constrained linear programs.</p>
@@ -276,22 +715,103 @@ Dual multipliers y &gt;= 0, dual slack s = c + A^T y &gt;= 0.</p></div>
 for min c^T x s.t. A x &lt;= b, lb &lt;= x &lt;= ub.</p></div>
 </div>
 </section>
+<section class="api-pkg" id="admm-top">
+<div class="api-band"><h2>admm</h2><span class="route">moonbitstack/moonopt/admm</span></div>
+<p class="api-intro">OSQP-style ADMM operator-splitting convex QP solver with warm start.</p>
+<div class="api-entry" data-name="admm solve_qp_admm" id="admm-solve_qp_admm">
+<h3><span class="kind">fn</span>solve_qp_admm</h3>
+<pre class="sig">pub fn solve_qp_admm(Array[Array[Double]], Array[Double], Array[Array[Double]], Array[Double], Array[Double], rho? : Double, sigma? : Double, max_iter? : Int32, tol? : Double, warm_x? : Array[Double], warm_y? : Array[Double]) -&gt; AdmmResult</pre>
+<div class="doc"><p>Solve <code>min 0.5 x^T Q x + c^T x  s.t.  l &lt;= A x &lt;= u</code> via ADMM operator splitting with warm start.</p></div>
+</div>
+<div class="api-entry" data-name="admm AdmmResult" id="admm-admmresult">
+<h3><span class="kind struct">struct</span>AdmmResult</h3>
+<div class="doc"><p>Warm-start state returned by ADMM operator-splitting QP solver.</p></div>
+<pre class="sig">pub(all) struct AdmmResult {</pre>
+<ul class="variants"><li>status : @spec.OptStatus</li><li>objective : Double</li><li>x : Array[Double]</li><li>y : Array[Double]</li><li>z : Array[Double]</li><li>iterations : Int32</li><li>primal_res : Double</li><li>dual_res : Double</li></ul>
+<div class="doc"><p>This type derives <code>Debug</code>.</p></div>
+</section>
+<section class="api-pkg" id="qp-top">
+<div class="api-band"><h2>qp</h2><span class="route">moonbitstack/moonopt/qp</span></div>
+<p class="api-intro">Proximal augmented-Lagrangian dense QP solver suited for repeated MPC solves.</p>
+<div class="api-entry" data-name="qp solve_qp_ineq" id="qp-solve_qp_ineq">
+<h3><span class="kind">fn</span>solve_qp_ineq</h3>
+<pre class="sig">pub fn solve_qp_ineq(Array[Array[Double]], Array[Double], Array[Array[Double]], Array[Double], max_iter? : Int32, tol? : Double) -&gt; @spec.SolveResult</pre>
+<div class="doc"><p>Solve an inequality-constrained convex QP <code>min 0.5 x^T Q x + c^T x s.t. A x &lt;= b</code>.</p></div>
+</div>
+<div class="api-entry" data-name="qp solve_qp_prox" id="qp-solve_qp_prox">
+<h3><span class="kind">fn</span>solve_qp_prox</h3>
+<pre class="sig">pub fn solve_qp_prox(Array[Array[Double]], Array[Double], Array[Array[Double]], Array[Double], Array[Double], rho? : Double, max_iter? : Int32, tol? : Double, warm_x? : Array[Double]) -&gt; @spec.SolveResult</pre>
+<div class="doc"><p>Proximal augmented-Lagrangian dense QP solver suited for repeated warm-started MPC solves.</p></div>
+</div>
+</section>
+<section class="api-pkg" id="sdp-top">
+<div class="api-band"><h2>sdp</h2><span class="route">moonbitstack/moonopt/sdp</span></div>
+<p class="api-intro">Semidefinite programming solvers using ADMM PSD projection and Burer-Monteiro low-rank factorization.</p>
+<div class="api-entry" data-name="sdp solve_sdp_als" id="sdp-solve_sdp_als">
+<h3><span class="kind">fn</span>solve_sdp_als</h3>
+<pre class="sig">pub fn solve_sdp_als(SdpProblem, rho? : Double, max_iter? : Int32, tol? : Double) -&gt; SdpResult</pre>
+<div class="doc"><p>Solve a primal SDP via alternating direction projection onto affine constraints and the PSD cone.</p></div>
+</div>
+<div class="api-entry" data-name="sdp solve_sdp_lrs" id="sdp-solve_sdp_lrs">
+<h3><span class="kind">fn</span>solve_sdp_lrs</h3>
+<pre class="sig">pub fn solve_sdp_lrs(SdpProblem, rank? : Int32, max_iter? : Int32, tol? : Double) -&gt; SdpResult</pre>
+<div class="doc"><p>Low-rank Burer-Monteiro SDP solver factorizing <code>X = R * R^T</code> with <code>rank</code> columns.</p></div>
+</div>
+<div class="api-entry" data-name="sdp SdpProblem" id="sdp-sdpproblem">
+<h3><span class="kind struct">struct</span>SdpProblem</h3>
+<div class="doc"><p>Standard primal semidefinite program: <code>min &lt;C, X&gt;  s.t.  &lt;A_i, X&gt; = b_i, X &gt;= 0</code>.</p></div>
+<pre class="sig">pub(all) struct SdpProblem {</pre>
+<ul class="variants"><li>n : Int32</li><li>c_mat : Array[Array[Double]]</li><li>a_mats : Array[Array[Array[Double]]]</li><li>b_vec : Array[Double]</li></ul>
+<div class="doc"><p>This type derives <code>Debug</code>.</p></div>
+<div class="api-entry" data-name="sdp SdpResult" id="sdp-sdpresult">
+<h3><span class="kind struct">struct</span>SdpResult</h3>
+<div class="doc"><p>Solution returned by SDP solvers.</p></div>
+<pre class="sig">pub(all) struct SdpResult {</pre>
+<ul class="variants"><li>status : @spec.OptStatus</li><li>objective : Double</li><li>x_mat : Array[Array[Double]]</li><li>iterations : Int32</li><li>primal_res : Double</li></ul>
+<div class="doc"><p>This type derives <code>Debug</code>.</p></div>
+</section>
 <section class="api-pkg" id="mip-top">
 <div class="api-band"><h2>mip</h2><span class="route">moonbitstack/moonopt/mip</span></div>
-<p class="api-intro">Depth-first branch-and-bound solver for mixed-integer linear programs.</p>
+<p class="api-intro">Depth-first branch-and-bound MILP solver, solution pool, and outer-approximation MINLP driver.</p>
+<div class="api-entry" data-name="mip solve_minlp_oa" id="mip-solve_minlp_oa">
+<h3><span class="kind">fn</span>solve_minlp_oa</h3>
+<pre class="sig">pub fn solve_minlp_oa(@spec.OptModel, (Array[Double]) -&gt; (Double, Array[Double], Array[Double]), max_iters? : Int32, max_nodes? : Int32, tol? : Double) -&gt; @spec.SolveResult</pre>
+<div class="doc"><p>Outer Approximation (OA) cutting-plane driver for separable convex MINLP:
+alternates evaluating linearized cuts at candidate integer points and solving the MILP master.</p></div>
+</div>
 <div class="api-entry" data-name="mip solve_mip" id="mip-solve_mip">
 <h3><span class="kind">fn</span>solve_mip</h3>
 <pre class="sig">pub fn solve_mip(@spec.OptModel, max_nodes? : Int32, tol? : Double) -&gt; @spec.SolveResult</pre>
 <div class="doc"><p>Solve a mixed-integer linear program with depth-first branch-and-bound.</p></div>
 </div>
+<div class="api-entry" data-name="mip solve_mip_pool" id="mip-solve_mip_pool">
+<h3><span class="kind">fn</span>solve_mip_pool</h3>
+<pre class="sig">pub fn solve_mip_pool(@spec.OptModel, max_solutions? : Int32, max_nodes? : Int32, tol? : Double) -&gt; @spec.SolutionPool</pre>
+<div class="doc"><p>Collect up to <code>max_solutions</code> distinct feasible integer solutions via iterative no-good exclusion.</p></div>
+</div>
 </section>
 <section class="api-pkg" id="nlp-top">
 <div class="api-band"><h2>nlp</h2><span class="route">moonbitstack/moonopt/nlp</span></div>
-<p class="api-intro">Derivative-supplied BFGS and symbolic-autodiff nonlinear solvers built on `moonsym`.</p>
+<p class="api-intro">BFGS, L-BFGS-B, Augmented Lagrangian constrained NLP, Levenberg-Marquardt least squares, and symbolic autodiff solvers.</p>
 <div class="api-entry" data-name="nlp solve_bfgs" id="nlp-solve_bfgs">
 <h3><span class="kind">fn</span>solve_bfgs</h3>
 <pre class="sig">pub fn solve_bfgs((Array[Double]) -&gt; Double, (Array[Double]) -&gt; Array[Double], Array[Double], max_iter? : Int32, tol? : Double) -&gt; @spec.SolveResult</pre>
 <div class="doc"><p>BFGS quasi-Newton solver with Armijo backtracking line search.</p></div>
+</div>
+<div class="api-entry" data-name="nlp solve_constrained_al" id="nlp-solve_constrained_al">
+<h3><span class="kind">fn</span>solve_constrained_al</h3>
+<pre class="sig">pub fn solve_constrained_al((Array[Double]) -&gt; Double, (Array[Double]) -&gt; Array[Double], Array[(Array[Double]) -&gt; Double], Array[(Array[Double]) -&gt; Array[Double]], Array[(Array[Double]) -&gt; Double], Array[(Array[Double]) -&gt; Array[Double]], Array[Double], Array[Double], Array[Double], max_outer? : Int32, tol? : Double) -&gt; @spec.SolveResult</pre>
+<div class="doc"><p>Augmented Lagrangian nonlinear solver for equality (<code>h(x) = 0</code>) and inequality (<code>c(x) &lt;= 0</code>) constraints.</p></div>
+</div>
+<div class="api-entry" data-name="nlp solve_lbfgs_b" id="nlp-solve_lbfgs_b">
+<h3><span class="kind">fn</span>solve_lbfgs_b</h3>
+<pre class="sig">pub fn solve_lbfgs_b((Array[Double]) -&gt; Double, (Array[Double]) -&gt; Array[Double], Array[Double], Array[Double], Array[Double], m? : Int32, max_iter? : Int32, tol? : Double) -&gt; @spec.SolveResult</pre>
+<div class="doc"><p>Limited-memory BFGS solver with projected box bounds <code>[lb, ub]</code> and Armijo line search.</p></div>
+</div>
+<div class="api-entry" data-name="nlp solve_lm" id="nlp-solve_lm">
+<h3><span class="kind">fn</span>solve_lm</h3>
+<pre class="sig">pub fn solve_lm((Array[Double]) -&gt; Array[Double], (Array[Double]) -&gt; Array[Array[Double]], Array[Double], max_iter? : Int32, tol? : Double) -&gt; @spec.SolveResult</pre>
+<div class="doc"><p>Levenberg-Marquardt damped nonlinear least squares minimizing <code>0.5 * ||r(x)||^2</code>.</p></div>
 </div>
 <div class="api-entry" data-name="nlp solve_symbolic_nlp" id="nlp-solve_symbolic_nlp">
 <h3><span class="kind">fn</span>solve_symbolic_nlp</h3>
@@ -301,30 +821,350 @@ for min c^T x s.t. A x &lt;= b, lb &lt;= x &lt;= ub.</p></div>
 </section>
 <section class="api-pkg" id="cp-top">
 <div class="api-band"><h2>cp</h2><span class="route">moonbitstack/moonopt/cp</span></div>
-<p class="api-intro">SMT-backed integer-linear feasibility and raw SMT-LIB2 queries through `moonsmt`.</p>
+<p class="api-intro">SMT-backed integer-linear feasibility and global AllDifferent, NoOverlap, and Cumulative scheduling constraints.</p>
 <div class="api-entry" data-name="cp check_int_lin_sat" id="cp-check_int_lin_sat">
 <h3><span class="kind">fn</span>check_int_lin_sat</h3>
 <pre class="sig">pub fn check_int_lin_sat(Array[(String, Int32, Int32)], Array[(Array[(String, Int32)], @spec.RelOp, Int32)]) -&gt; Result[Bool, String]</pre>
 <div class="doc"><p>Encode integer-linear feasibility problem in SMT-LIB2 (<code>QF_LIA</code>) and check satisfiability.</p></div>
+</div>
+<div class="api-entry" data-name="cp solve_all_different" id="cp-solve_all_different">
+<h3><span class="kind">fn</span>solve_all_different</h3>
+<pre class="sig">pub fn solve_all_different(Array[Array[Int32]]) -&gt; Array[Int32]?</pre>
+<div class="doc"><p>Solve an <code>AllDifferent</code> CSP over finite integer domains using MRV backtracking with forward checking.</p></div>
 </div>
 <div class="api-entry" data-name="cp solve_cp_smt" id="cp-solve_cp_smt">
 <h3><span class="kind">fn</span>solve_cp_smt</h3>
 <pre class="sig">pub fn solve_cp_smt(StringView) -&gt; Result[Array[String], String]</pre>
 <div class="doc"><p>Run a raw SMT-LIB2 constraint problem via <code>moonsmt</code>.</p></div>
 </div>
+<div class="api-entry" data-name="cp solve_cumulative" id="cp-solve_cumulative">
+<h3><span class="kind">fn</span>solve_cumulative</h3>
+<pre class="sig">pub fn solve_cumulative(Array[IntervalTask], Int32) -&gt; Array[Int32]?</pre>
+<div class="doc"><p>Resource-constrained cumulative scheduling: total concurrent demand never exceeds <code>capacity</code>.</p></div>
+</div>
+<div class="api-entry" data-name="cp solve_no_overlap" id="cp-solve_no_overlap">
+<h3><span class="kind">fn</span>solve_no_overlap</h3>
+<pre class="sig">pub fn solve_no_overlap(Array[IntervalTask]) -&gt; Array[Int32]?</pre>
+<div class="doc"><p>Disjunctive single-machine scheduling: find start times so no two tasks overlap.</p></div>
+</div>
+<div class="api-entry" data-name="cp IntervalTask" id="cp-intervaltask">
+<h3><span class="kind struct">struct</span>IntervalTask</h3>
+<div class="doc"><p>Scheduling task interval descriptor for <code>NoOverlap</code> and <code>Cumulative</code> global constraints.</p></div>
+<pre class="sig">pub(all) struct IntervalTask {</pre>
+<ul class="variants"><li>id : Int32</li><li>duration : Int32</li><li>earliest : Int32</li><li>latest : Int32</li><li>demand : Int32</li></ul>
+<div class="doc"><p>This type derives <code>Eq</code>, <code>Debug</code>.</p></div>
+</section>
+<section class="api-pkg" id="diff-top">
+<div class="api-band"><h2>diff</h2><span class="route">moonbitstack/moonopt/diff</span></div>
+<p class="api-intro">Implicit KKT forward (JVP) and adjoint (VJP) sensitivity differentiation for convex QP layers.</p>
+<div class="api-entry" data-name="diff qp_kkt_jvp" id="diff-qp_kkt_jvp">
+<h3><span class="kind">fn</span>qp_kkt_jvp</h3>
+<pre class="sig">pub fn qp_kkt_jvp(Array[Array[Double]], Array[Array[Double]], ArrayView[Double], ArrayView[Double], reg? : Double) -&gt; KktDiffResult raise @spec.Refused</pre>
+<div class="doc"><p>Implicit forward sensitivity (JVP) of <code>min 0.5 x^T Q x + c^T x s.t. A_act x = b_act</code>
+with respect to objective perturbation <code>dc</code> and active RHS perturbation <code>db</code>.</p></div>
+</div>
+<div class="api-entry" data-name="diff qp_kkt_vjp" id="diff-qp_kkt_vjp">
+<h3><span class="kind">fn</span>qp_kkt_vjp</h3>
+<pre class="sig">pub fn qp_kkt_vjp(Array[Array[Double]], Array[Array[Double]], ArrayView[Double], reg? : Double) -&gt; KktVjpResult raise @spec.Refused</pre>
+<div class="doc"><p>Implicit adjoint sensitivity (VJP) mapping upstream loss gradient <code>grad_x = dL/dx*</code>
+back to <code>(dL/dc, dL/db_active)</code> for <code>moondl/sci.DiffOptLayer</code>.</p></div>
+</div>
+<div class="api-entry" data-name="diff KktDiffResult" id="diff-kktdiffresult">
+<h3><span class="kind struct">struct</span>KktDiffResult</h3>
+<div class="doc"><p>Forward implicit sensitivity <code>(dx, dlambda)</code> of an optimal QP solution.</p></div>
+<pre class="sig">pub(all) struct KktDiffResult {</pre>
+<ul class="variants"><li>dx : Array[Double]</li><li>dlambda : Array[Double]</li></ul>
+<div class="doc"><p>This type derives <code>Eq</code>, <code>Debug</code>.</p></div>
+<div class="api-entry" data-name="diff KktVjpResult" id="diff-kktvjpresult">
+<h3><span class="kind struct">struct</span>KktVjpResult</h3>
+<div class="doc"><p>Adjoint implicit sensitivity <code>(dL/dc, dL/db_active)</code> for downstream differentiable layers.</p></div>
+<pre class="sig">pub(all) struct KktVjpResult {</pre>
+<ul class="variants"><li>dc : Array[Double]</li><li>db : Array[Double]</li></ul>
+<div class="doc"><p>This type derives <code>Eq</code>, <code>Debug</code>.</p></div>
 </section>
 <section class="api-pkg" id="bo-top">
 <div class="api-band"><h2>bo</h2><span class="route">moonbitstack/moonopt/bo</span></div>
-<p class="api-intro">Derivative-free particle swarm optimisation for box-constrained black-box functions.</p>
+<p class="api-intro">GP kernel algebra, ExactGp Cholesky surrogate, GP-EI/ConstrainedEI, TPE, ParEGO, RGPE, CFO, ASHA, fANOVA, and PSO.</p>
+<div class="api-entry" data-name="bo fanova_importance" id="bo-fanova_importance">
+<h3><span class="kind">fn</span>fanova_importance</h3>
+<pre class="sig">pub fn fanova_importance(Array[@spec.Trial], Array[String], n_bins? : Int32) -&gt; Map[String, Double]</pre>
+<div class="doc"><p>Variance-decomposition hyperparameter importance (<code>fANOVA</code>-style main effects summing to <code>1.0</code>).</p></div>
+</div>
 <div class="api-entry" data-name="bo solve_pso" id="bo-solve_pso">
 <h3><span class="kind">fn</span>solve_pso</h3>
 <pre class="sig">pub fn solve_pso((Array[Double]) -&gt; Double, Array[Double], Array[Double], n_particles? : Int32, max_iter? : Int32, seed? : UInt64) -&gt; @spec.SolveResult</pre>
 <div class="doc"><p>Particle Swarm Optimisation (PSO) for black-box box-constrained minimisation.</p></div>
 </div>
+<div class="api-entry" data-name="bo AshaScheduler" id="bo-ashascheduler">
+<h3><span class="kind struct">struct</span>AshaScheduler</h3>
+<div class="doc"><p>Asynchronous Successive Halving (ASHA) multi-fidelity rung scheduler.</p></div>
+<pre class="sig">pub struct AshaScheduler {</pre>
+<ul class="variants"><li>min_resource : Double</li><li>max_resource : Double</li><li>reduction_factor : Double</li><li>rungs : Array[Double]</li><li>rung_scores : Map[Int32, Array[Double]]</li></ul>
+<div class="api-entry" data-name="bo AshaScheduler::new" id="bo-ashascheduler-new">
+<h3><span class="kind">method</span>AshaScheduler::new</h3>
+<pre class="sig">pub fn AshaScheduler::new(min_resource~ : Double, max_resource~ : Double, reduction_factor? : Double) -&gt; Self</pre>
+<div class="doc"><p>Construct an <code>AshaScheduler</code> covering <code>[min_resource, max_resource]</code>.</p></div>
+</div>
+<div class="api-entry" data-name="bo CfoOptimizer" id="bo-cfooptimizer">
+<h3><span class="kind struct">struct</span>CfoOptimizer</h3>
+<div class="doc"><p>Cost-Frugal adaptive direct-search optimizer (CFO) starting from a low-cost point.</p></div>
+<pre class="sig">pub struct CfoOptimizer {</pre>
+<ul class="variants"><li>space : @spec.SearchSpace</li><li>seed : UInt64</li><li>mut step_size : Double</li><li>mut best_u : Array[Double]</li><li>mut best : @spec.Trial?</li><li>mut ask_count : Int32</li></ul>
+<div class="api-entry" data-name="bo CfoOptimizer::new" id="bo-cfooptimizer-new">
+<h3><span class="kind">method</span>CfoOptimizer::new</h3>
+<pre class="sig">pub fn CfoOptimizer::new(@spec.SearchSpace, initial_step? : Double, seed? : UInt64) -&gt; Self</pre>
+<div class="doc"><p>Create a <code>CfoOptimizer</code> starting at the center of <code>space</code>.</p></div>
+</div>
+<div class="api-entry" data-name="bo CustomKernel" id="bo-customkernel">
+<h3><span class="kind struct">struct</span>CustomKernel</h3>
+<div class="doc"><p>Closure-backed custom GP kernel extension point.</p></div>
+<pre class="sig">pub struct CustomKernel {</pre>
+<ul class="variants"><li>eval_fn : (ArrayView[Double], ArrayView[Double]) -&gt; Double</li></ul>
+<div class="doc"><p>This type implements <code>GpKernel</code>.</p></div>
+<div class="api-entry" data-name="bo CustomKernel::new" id="bo-customkernel-new">
+<h3><span class="kind">method</span>CustomKernel::new</h3>
+<pre class="sig">pub fn CustomKernel::new((ArrayView[Double], ArrayView[Double]) -&gt; Double) -&gt; Self</pre>
+<div class="doc"><p>Wrap a custom covariance closure as a <code>GpKernel</code>.</p></div>
+</div>
+<div class="api-entry" data-name="bo ExactGp" id="bo-exactgp">
+<h3><span class="kind struct">struct</span>ExactGp</h3>
+<div class="doc"><p>Exact Cholesky Gaussian Process regression engine with posterior mean, std, and log marginal likelihood.</p></div>
+<pre class="sig">pub struct ExactGp {</pre>
+<ul class="variants"><li>kernel : &amp;GpKernel</li><li>noise : Double</li><li>mut x_train : Array[Array[Double]]</li><li>mut y_mean : Double</li><li>mut l_mat : Array[Array[Double]]</li><li>mut alpha : Array[Double]</li><li>mut fitted : Bool</li></ul>
+<div class="doc"><p>This type implements <code>Surrogate</code>.</p></div>
+<div class="api-entry" data-name="bo ExactGp::log_marginal_likelihood" id="bo-exactgp-log_marginal_likelihood">
+<h3><span class="kind">method</span>ExactGp::log_marginal_likelihood</h3>
+<pre class="sig">pub fn ExactGp::log_marginal_likelihood(Self) -&gt; Double raise @spec.Refused</pre>
+<div class="doc"><p>Compute the exact log marginal likelihood of the fitted GP.</p></div>
+</div>
+<div class="api-entry" data-name="bo ExactGp::new" id="bo-exactgp-new">
+<h3><span class="kind">method</span>ExactGp::new</h3>
+<pre class="sig">pub fn ExactGp::new(&amp;GpKernel, noise? : Double) -&gt; Self</pre>
+<div class="doc"><p>Create an unfitted <code>ExactGp</code> with observation noise variance <code>noise</code>.</p></div>
+</div>
+<div class="api-entry" data-name="bo GpEiOptimizer" id="bo-gpeioptimizer">
+<h3><span class="kind struct">struct</span>GpEiOptimizer</h3>
+<div class="doc"><p>Gaussian Process Expected Improvement / UCB / ConstrainedEI Ask-Tell optimizer.</p></div>
+<pre class="sig">pub struct GpEiOptimizer {</pre>
+<ul class="variants"><li>space : @spec.SearchSpace</li><li>n_startup : Int32</li><li>n_candidates : Int32</li><li>xi : Double</li><li>seed : UInt64</li><li>trials : Array[@spec.Trial]</li><li>mut ask_count : Int32</li></ul>
+<div class="api-entry" data-name="bo GpEiOptimizer::new" id="bo-gpeioptimizer-new">
+<h3><span class="kind">method</span>GpEiOptimizer::new</h3>
+<pre class="sig">pub fn GpEiOptimizer::new(@spec.SearchSpace, n_startup? : Int32, n_candidates? : Int32, xi? : Double, seed? : UInt64) -&gt; Self</pre>
+<div class="doc"><p>Create a <code>GpEiOptimizer</code> over <code>space</code>.</p></div>
+</div>
+<div class="api-entry" data-name="bo GpKernel" id="bo-gpkernel">
+<h3><span class="kind trait">trait</span>GpKernel</h3>
+<div class="doc"><p>Open covariance kernel contract shared across <code>moonopt/bo</code> and <code>moonml/linear</code>.</p></div>
+<pre class="sig">pub(open) trait GpKernel {</pre>
+<ul class="variants"><li>fn eval(Self, ArrayView[Double], ArrayView[Double]) -&gt; Double</li></ul>
+<div class="api-entry" data-name="bo Matern32Kernel" id="bo-matern32kernel">
+<h3><span class="kind struct">struct</span>Matern32Kernel</h3>
+<div class="doc"><p>Matern 3/2 kernel for once-differentiable sample paths.</p></div>
+<pre class="sig">pub(all) struct Matern32Kernel {</pre>
+<ul class="variants"><li>length_scale : Double</li><li>variance : Double</li></ul>
+<div class="doc"><p>This type implements <code>GpKernel</code>, and derives <code>Eq</code>, <code>Debug</code>.</p></div>
+<div class="api-entry" data-name="bo Matern32Kernel::new" id="bo-matern32kernel-new">
+<h3><span class="kind">method</span>Matern32Kernel::new</h3>
+<pre class="sig">pub fn Matern32Kernel::new(length_scale? : Double, variance? : Double) -&gt; Self</pre>
+<div class="doc"><p>Construct a Matern 3/2 kernel.</p></div>
+</div>
+<div class="api-entry" data-name="bo Matern52Kernel" id="bo-matern52kernel">
+<h3><span class="kind struct">struct</span>Matern52Kernel</h3>
+<div class="doc"><p>Matern 5/2 kernel (default Bayesian optimization kernel).</p></div>
+<pre class="sig">pub(all) struct Matern52Kernel {</pre>
+<ul class="variants"><li>length_scale : Double</li><li>variance : Double</li></ul>
+<div class="doc"><p>This type implements <code>GpKernel</code>, and derives <code>Eq</code>, <code>Debug</code>.</p></div>
+<div class="api-entry" data-name="bo Matern52Kernel::new" id="bo-matern52kernel-new">
+<h3><span class="kind">method</span>Matern52Kernel::new</h3>
+<pre class="sig">pub fn Matern52Kernel::new(length_scale? : Double, variance? : Double) -&gt; Self</pre>
+<div class="doc"><p>Construct a Matern 5/2 kernel.</p></div>
+</div>
+<div class="api-entry" data-name="bo ParegoOptimizer" id="bo-paregooptimizer">
+<h3><span class="kind struct">struct</span>ParegoOptimizer</h3>
+<div class="doc"><p>Chebyshev-scalarized multi-objective Bayesian optimizer (ParEGO).</p></div>
+<pre class="sig">pub struct ParegoOptimizer {</pre>
+<ul class="variants"><li>inner : GpEiOptimizer</li><li>n_objectives : Int32</li><li>seed : UInt64</li><li>mut weight_step : Int32</li></ul>
+<div class="api-entry" data-name="bo ParegoOptimizer::new" id="bo-paregooptimizer-new">
+<h3><span class="kind">method</span>ParegoOptimizer::new</h3>
+<pre class="sig">pub fn ParegoOptimizer::new(@spec.SearchSpace, n_objectives~ : Int32, seed? : UInt64) -&gt; Self</pre>
+<div class="doc"><p>Create a <code>ParegoOptimizer</code> scalarizing <code>n_objectives</code> minimization objectives.</p></div>
+</div>
+<div class="api-entry" data-name="bo PeriodicKernel" id="bo-periodickernel">
+<h3><span class="kind struct">struct</span>PeriodicKernel</h3>
+<div class="doc"><p>Periodic kernel modeling repeating structure with period <code>period</code>.</p></div>
+<pre class="sig">pub(all) struct PeriodicKernel {</pre>
+<ul class="variants"><li>length_scale : Double</li><li>period : Double</li><li>variance : Double</li></ul>
+<div class="doc"><p>This type implements <code>GpKernel</code>, and derives <code>Eq</code>, <code>Debug</code>.</p></div>
+<div class="api-entry" data-name="bo PeriodicKernel::new" id="bo-periodickernel-new">
+<h3><span class="kind">method</span>PeriodicKernel::new</h3>
+<pre class="sig">pub fn PeriodicKernel::new(length_scale? : Double, period? : Double, variance? : Double) -&gt; Self</pre>
+<div class="doc"><p>Construct a Periodic kernel.</p></div>
+</div>
+<div class="api-entry" data-name="bo ProdKernel" id="bo-prodkernel">
+<h3><span class="kind struct">struct</span>ProdKernel</h3>
+<div class="doc"><p>Multiplicative combination <code>k1(x, y) * k2(x, y)</code> of two kernels.</p></div>
+<pre class="sig">pub struct ProdKernel {</pre>
+<ul class="variants"><li>k1 : &amp;GpKernel</li><li>k2 : &amp;GpKernel</li></ul>
+<div class="doc"><p>This type implements <code>GpKernel</code>.</p></div>
+<div class="api-entry" data-name="bo ProdKernel::new" id="bo-prodkernel-new">
+<h3><span class="kind">method</span>ProdKernel::new</h3>
+<pre class="sig">pub fn ProdKernel::new(&amp;GpKernel, &amp;GpKernel) -&gt; Self</pre>
+<div class="doc"><p>Combine two kernels multiplicatively.</p></div>
+</div>
+<div class="api-entry" data-name="bo RationalQuadraticKernel" id="bo-rationalquadratickernel">
+<h3><span class="kind struct">struct</span>RationalQuadraticKernel</h3>
+<div class="doc"><p>Rational Quadratic kernel (scale mixture of RBF kernels).</p></div>
+<pre class="sig">pub(all) struct RationalQuadraticKernel {</pre>
+<ul class="variants"><li>length_scale : Double</li><li>alpha : Double</li><li>variance : Double</li></ul>
+<div class="doc"><p>This type implements <code>GpKernel</code>, and derives <code>Eq</code>, <code>Debug</code>.</p></div>
+<div class="api-entry" data-name="bo RationalQuadraticKernel::new" id="bo-rationalquadratickernel-new">
+<h3><span class="kind">method</span>RationalQuadraticKernel::new</h3>
+<pre class="sig">pub fn RationalQuadraticKernel::new(length_scale? : Double, alpha? : Double, variance? : Double) -&gt; Self</pre>
+<div class="doc"><p>Construct a Rational Quadratic kernel.</p></div>
+</div>
+<div class="api-entry" data-name="bo RbfKernel" id="bo-rbfkernel">
+<h3><span class="kind struct">struct</span>RbfKernel</h3>
+<div class="doc"><p>Radial Basis Function (squared exponential) kernel.</p></div>
+<pre class="sig">pub(all) struct RbfKernel {</pre>
+<ul class="variants"><li>length_scale : Double</li><li>variance : Double</li></ul>
+<div class="doc"><p>This type implements <code>GpKernel</code>, and derives <code>Eq</code>, <code>Debug</code>.</p></div>
+<div class="api-entry" data-name="bo RbfKernel::new" id="bo-rbfkernel-new">
+<h3><span class="kind">method</span>RbfKernel::new</h3>
+<pre class="sig">pub fn RbfKernel::new(length_scale? : Double, variance? : Double) -&gt; Self</pre>
+<div class="doc"><p>Construct an RBF kernel with length scale and signal variance.</p></div>
+</div>
+<div class="api-entry" data-name="bo RgpeOptimizer" id="bo-rgpeoptimizer">
+<h3><span class="kind struct">struct</span>RgpeOptimizer</h3>
+<div class="doc"><p>Ranking-weighted GP ensemble (RGPE) transferring knowledge from prior related tasks.</p></div>
+<pre class="sig">pub struct RgpeOptimizer {</pre>
+<ul class="variants"><li>space : @spec.SearchSpace</li><li>prior_tasks : Array[Array[@spec.Trial]]</li><li>inner : GpEiOptimizer</li></ul>
+<div class="api-entry" data-name="bo RgpeOptimizer::new" id="bo-rgpeoptimizer-new">
+<h3><span class="kind">method</span>RgpeOptimizer::new</h3>
+<pre class="sig">pub fn RgpeOptimizer::new(@spec.SearchSpace, Array[Array[@spec.Trial]], seed? : UInt64) -&gt; Self</pre>
+<div class="doc"><p>Create an <code>RgpeOptimizer</code> initialized with completed <code>prior_tasks</code> observations.</p></div>
+</div>
+<div class="api-entry" data-name="bo RgpeOptimizer::task_weights" id="bo-rgpeoptimizer-task_weights">
+<h3><span class="kind">method</span>RgpeOptimizer::task_weights</h3>
+<pre class="sig">pub fn RgpeOptimizer::task_weights(Self) -&gt; Array[Double]</pre>
+<div class="doc"><p>Compute ranking-loss transfer weights combining prior task GPs with the target task.</p></div>
+</div>
+<div class="api-entry" data-name="bo SumKernel" id="bo-sumkernel">
+<h3><span class="kind struct">struct</span>SumKernel</h3>
+<div class="doc"><p>Additive combination <code>k1(x, y) + k2(x, y)</code> of two kernels.</p></div>
+<pre class="sig">pub struct SumKernel {</pre>
+<ul class="variants"><li>k1 : &amp;GpKernel</li><li>k2 : &amp;GpKernel</li></ul>
+<div class="doc"><p>This type implements <code>GpKernel</code>.</p></div>
+<div class="api-entry" data-name="bo SumKernel::new" id="bo-sumkernel-new">
+<h3><span class="kind">method</span>SumKernel::new</h3>
+<pre class="sig">pub fn SumKernel::new(&amp;GpKernel, &amp;GpKernel) -&gt; Self</pre>
+<div class="doc"><p>Combine two kernels additively.</p></div>
+</div>
+<div class="api-entry" data-name="bo Surrogate" id="bo-surrogate">
+<h3><span class="kind trait">trait</span>Surrogate</h3>
+<div class="doc"><p>Open surrogate model contract allowing external regressors (e.g. random forests) to plug into BO.</p></div>
+<pre class="sig">pub(open) trait Surrogate {</pre>
+<ul class="variants"><li>fn fit(Self, Array[Array[Double]], ArrayView[Double]) -&gt; Unit raise @spec.Refused</li><li>fn predict(Self, ArrayView[Double]) -&gt; (Double, Double) raise @spec.Refused</li></ul>
+<div class="api-entry" data-name="bo TpeOptimizer" id="bo-tpeoptimizer">
+<h3><span class="kind struct">struct</span>TpeOptimizer</h3>
+<div class="doc"><p>Tree-structured Parzen Estimator (TPE) with conditional space support and MOTPE multi-objective split.</p></div>
+<pre class="sig">pub struct TpeOptimizer {</pre>
+<ul class="variants"><li>space : @spec.SearchSpace</li><li>gamma : Double</li><li>n_startup : Int32</li><li>n_candidates : Int32</li><li>seed : UInt64</li><li>trials : Array[@spec.Trial]</li><li>mut ask_count : Int32</li></ul>
+<div class="api-entry" data-name="bo TpeOptimizer::new" id="bo-tpeoptimizer-new">
+<h3><span class="kind">method</span>TpeOptimizer::new</h3>
+<pre class="sig">pub fn TpeOptimizer::new(@spec.SearchSpace, gamma? : Double, n_startup? : Int32, n_candidates? : Int32, seed? : UInt64) -&gt; Self</pre>
+<div class="doc"><p>Create a <code>TpeOptimizer</code> with good-split quantile <code>gamma</code>.</p></div>
+</div>
+</section>
+<section class="api-pkg" id="evo-top">
+<div class="api-band"><h2>evo</h2><span class="route">moonbitstack/moonopt/evo</span></div>
+<p class="api-intro">Separable CMA-ES (Ask-Tell), Differential Evolution, Pareto dominance, and multi-objective NSGA-II.</p>
+<div class="api-entry" data-name="evo dominates" id="evo-dominates">
+<h3><span class="kind">fn</span>dominates</h3>
+<pre class="sig">pub fn dominates(ArrayView[Double], ArrayView[Double]) -&gt; Bool</pre>
+<div class="doc"><p>Return <code>true</code> when minimization objective vector <code>a</code> Pareto-dominates <code>b</code>.</p></div>
+</div>
+<div class="api-entry" data-name="evo pareto_front_indices" id="evo-pareto_front_indices">
+<h3><span class="kind">fn</span>pareto_front_indices</h3>
+<pre class="sig">pub fn pareto_front_indices(Array[Array[Double]]) -&gt; Array[Int32]</pre>
+<div class="doc"><p>Extract non-dominated Pareto front indices from a list of minimization objective vectors.</p></div>
+</div>
+<div class="api-entry" data-name="evo solve_de" id="evo-solve_de">
+<h3><span class="kind">fn</span>solve_de</h3>
+<pre class="sig">pub fn solve_de((Array[Double]) -&gt; Double, Array[Double], Array[Double], pop_size? : Int32, max_gen? : Int32, f_weight? : Double, crossover? : Double, seed? : UInt64) -&gt; @spec.SolveResult</pre>
+<div class="doc"><p>Differential Evolution (<code>rand/1/bin</code>) box-constrained global minimizer.</p></div>
+</div>
+<div class="api-entry" data-name="evo solve_nsga2" id="evo-solve_nsga2">
+<h3><span class="kind">fn</span>solve_nsga2</h3>
+<pre class="sig">pub fn solve_nsga2((Array[Double]) -&gt; Array[Double], Array[Double], Array[Double], pop_size? : Int32, max_gen? : Int32, seed? : UInt64) -&gt; Nsga2Result</pre>
+<div class="doc"><p>Multi-objective NSGA-II optimizer using non-dominated sorting and crowding distance.</p></div>
+</div>
+<div class="api-entry" data-name="evo Nsga2Result" id="evo-nsga2result">
+<h3><span class="kind struct">struct</span>Nsga2Result</h3>
+<div class="doc"><p>Result of multi-objective NSGA-II optimization returning the non-dominated Pareto archive.</p></div>
+<pre class="sig">pub(all) struct Nsga2Result {</pre>
+<ul class="variants"><li>pareto_x : Array[Array[Double]]</li><li>pareto_f : Array[Array[Double]]</li><li>generations : Int32</li></ul>
+<div class="doc"><p>This type derives <code>Debug</code>.</p></div>
+<div class="api-entry" data-name="evo SepCmaEs" id="evo-sepcmaes">
+<h3><span class="kind struct">struct</span>SepCmaEs</h3>
+<div class="doc"><p>Separable (linear-complexity diagonal) CMA-ES optimizer supporting Ask-Tell and <code>IPOP</code> restarts.</p></div>
+<pre class="sig">pub struct SepCmaEs {</pre>
+<ul class="variants"><li>space : @spec.SearchSpace</li><li>pop_size : Int32</li><li>mean : Array[Double]</li><li>diag_std : Array[Double]</li><li>mut sigma : Double</li><li>mut best : @spec.Trial?</li><li>mut gen : Int32</li><li>mut cursor : Int32</li><li>gen_trials : Array[(@spec.Trial, Array[Double])]</li><li>pending_z : Array[Array[Double]]</li><li>seed : UInt64</li></ul>
+<div class="api-entry" data-name="evo SepCmaEs::new" id="evo-sepcmaes-new">
+<h3><span class="kind">method</span>SepCmaEs::new</h3>
+<pre class="sig">pub fn SepCmaEs::new(@spec.SearchSpace, pop_size? : Int32, sigma? : Double, seed? : UInt64) -&gt; Self</pre>
+<div class="doc"><p>Create a <code>SepCmaEs</code> optimizer over <code>space</code>.</p></div>
+</div>
+</section>
+<section class="api-pkg" id="dfo-top">
+<div class="api-band"><h2>dfo</h2><span class="route">moonbitstack/moonopt/dfo</span></div>
+<p class="api-intro">Derivative-free Nelder-Mead simplex and simulated annealing black-box minimizers.</p>
+<div class="api-entry" data-name="dfo solve_nelder_mead" id="dfo-solve_nelder_mead">
+<h3><span class="kind">fn</span>solve_nelder_mead</h3>
+<pre class="sig">pub fn solve_nelder_mead((Array[Double]) -&gt; Double, Array[Double], step? : Double, max_iter? : Int32, tol? : Double) -&gt; @spec.SolveResult</pre>
+<div class="doc"><p>Derivative-free Nelder-Mead simplex minimization.</p></div>
+</div>
+<div class="api-entry" data-name="dfo solve_simulated_annealing" id="dfo-solve_simulated_annealing">
+<h3><span class="kind">fn</span>solve_simulated_annealing</h3>
+<pre class="sig">pub fn solve_simulated_annealing((Array[Double]) -&gt; Double, Array[Double], Array[Double], max_iter? : Int32, t_init? : Double, seed? : UInt64) -&gt; @spec.SolveResult</pre>
+<div class="doc"><p>Simulated annealing global box-constrained black-box minimizer.</p></div>
+</div>
+</section>
+<section class="api-pkg" id="io-top">
+<div class="api-band"><h2>io</h2><span class="route">moonbitstack/moonopt/io</span></div>
+<p class="api-intro">LP format reader/writer and `.prm` parameter file parser.</p>
+<div class="api-entry" data-name="io read_lp" id="io-read_lp">
+<h3><span class="kind">fn</span>read_lp</h3>
+<pre class="sig">pub fn read_lp(StringView) -&gt; @spec.OptModel raise @spec.Refused</pre>
+<div class="doc"><p>Parse a compact LP format model string into an <code>@spec.OptModel</code>.</p></div>
+</div>
+<div class="api-entry" data-name="io read_prm" id="io-read_prm">
+<h3><span class="kind">fn</span>read_prm</h3>
+<pre class="sig">pub fn read_prm(StringView) -&gt; Map[String, String]</pre>
+<div class="doc"><p>Parse a <code>.prm</code> key-value solver parameter file, ignoring blank lines and <code>#</code> comments.</p></div>
+</div>
+<div class="api-entry" data-name="io write_lp" id="io-write_lp">
+<h3><span class="kind">fn</span>write_lp</h3>
+<pre class="sig">pub fn write_lp(@spec.OptModel) -&gt; String</pre>
+<div class="doc"><p>Serialize an <code>OptModel</code> to a clean LP format string.</p></div>
+</div>
+</section>
+<section class="api-pkg" id="auto-top">
+<div class="api-band"><h2>auto</h2><span class="route">moonbitstack/moonopt/auto</span></div>
+<p class="api-intro">Structure-aware solver portfolio with presolve and DD128 independent verification.</p>
+<div class="api-entry" data-name="auto solve_auto" id="auto-solve_auto">
+<h3><span class="kind">fn</span>solve_auto</h3>
+<pre class="sig">pub fn solve_auto(@spec.OptModel, options? : @spec.SolveOptions) -&gt; (@spec.SolveResult, @verify.VerifyReport)</pre>
+<div class="doc"><p>Automatic structure-aware solver portfolio with presolve and DD128 independent verification.</p></div>
+</div>
 </section>
 <section class="api-pkg" id="laws-top">
 <div class="api-band"><h2>laws</h2><span class="route">moonbitstack/moonopt/laws</span></div>
 <p class="api-intro">Formal invariant obligations checked with `moon prove`.</p>
+<div class="api-entry" data-name="laws law_asha_rung_monotone" id="laws-law_asha_rung_monotone">
+<h3><span class="kind">fn</span>law_asha_rung_monotone</h3>
+<pre class="sig">pub fn law_asha_rung_monotone(Int32, Int32) -&gt; Int32</pre>
+<div class="doc"><p>Proof obligation: ASHA successive-halving rung promotion quota is non-negative and bounded.</p></div>
+</div>
 <div class="api-entry" data-name="laws law_box_bounds_order" id="laws-law_box_bounds_order">
 <h3><span class="kind">fn</span>law_box_bounds_order</h3>
 <pre class="sig">pub fn law_box_bounds_order(Int32, Int32) -&gt; Bool</pre>
@@ -340,6 +1180,16 @@ for min c^T x s.t. A x &lt;= b, lb &lt;= x &lt;= ub.</p></div>
 <pre class="sig">pub fn law_duality_gap_nonneg(Int32, Int32) -&gt; Bool</pre>
 <div class="doc"><p>Proof obligation: weak duality gap is non-negative for feasible primal and dual values.</p></div>
 </div>
+<div class="api-entry" data-name="laws law_relu_bigm_bounds" id="laws-law_relu_bigm_bounds">
+<h3><span class="kind">fn</span>law_relu_bigm_bounds</h3>
+<pre class="sig">pub fn law_relu_bigm_bounds(Int32, Int32) -&gt; Bool</pre>
+<div class="doc"><p>Proof obligation: tight Big-M ReLU encoding bounds remain non-negative when <code>lb &lt;= 0 &lt;= ub</code>.</p></div>
+</div>
+<div class="api-entry" data-name="laws law_ruiz_scale_iters_bounded" id="laws-law_ruiz_scale_iters_bounded">
+<h3><span class="kind">fn</span>law_ruiz_scale_iters_bounded</h3>
+<pre class="sig">pub fn law_ruiz_scale_iters_bounded(Int32, Int32) -&gt; Int32</pre>
+<div class="doc"><p>Proof obligation: Ruiz equilibration iteration count stays inside <code>[1, max_iter]</code>.</p></div>
+</div>
 <div class="api-entry" data-name="laws law_slack_complementarity" id="laws-law_slack_complementarity">
 <h3><span class="kind">fn</span>law_slack_complementarity</h3>
 <pre class="sig">pub fn law_slack_complementarity(Int32, Int32, Int32) -&gt; Bool</pre>
@@ -349,6 +1199,11 @@ for min c^T x s.t. A x &lt;= b, lb &lt;= x &lt;= ub.</p></div>
 <h3><span class="kind">fn</span>law_step_clamped</h3>
 <pre class="sig">pub fn law_step_clamped(Int32, Int32) -&gt; Bool</pre>
 <div class="doc"><p>Proof obligation: step length clamping keeps progress non-negative.</p></div>
+</div>
+<div class="api-entry" data-name="laws law_work_budget_nonneg" id="laws-law_work_budget_nonneg">
+<h3><span class="kind">fn</span>law_work_budget_nonneg</h3>
+<pre class="sig">pub fn law_work_budget_nonneg(Int32, Int32) -&gt; Int32</pre>
+<div class="doc"><p>Proof obligation: deterministic WorkBudget deduction never drops below zero.</p></div>
 </div>
 </section>
       <p class="api-empty" data-zh="没有匹配的条目。">No entries match that filter.</p>

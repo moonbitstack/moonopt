@@ -1,0 +1,29 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonopt/admm"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitstack/moonopt/spec",
+}
+
+// Values
+pub fn solve_qp_admm(Array[Array[Double]], Array[Double], Array[Array[Double]], Array[Double], Array[Double], rho? : Double, sigma? : Double, max_iter? : Int32, tol? : Double, warm_x? : Array[Double], warm_y? : Array[Double]) -> AdmmResult
+
+// Errors
+
+// Types and methods
+#derive(@debug.Debug)
+pub(all) struct AdmmResult {
+  status : @spec.OptStatus
+  objective : Double
+  x : Array[Double]
+  y : Array[Double]
+  z : Array[Double]
+  iterations : Int32
+  primal_res : Double
+  dual_res : Double
+}
+
+// Type aliases
+
+// Traits

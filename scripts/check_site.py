@@ -15,7 +15,12 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 DOCS = ROOT / "docs"
 PAGES = ["index.html", "guide.html", "api.html", "workbench.html"]
 REQUIRED_ASSETS = ["assets/logo.svg", "assets/site.css", "assets/site.js"]
-PKG_DIRS = ["src", "src/spec", "src/detect", "src/kkt", "src/verify", "src/simplex", "src/pdhg", "src/mip", "src/nlp", "src/cp", "src/bo", "src/laws"]
+PKG_DIRS = [
+    "src", "src/spec", "src/form", "src/presolve", "src/detect", "src/cone",
+    "src/kkt", "src/verify", "src/simplex", "src/ipm", "src/pdhg", "src/admm",
+    "src/qp", "src/sdp", "src/mip", "src/nlp", "src/cp", "src/diff", "src/bo",
+    "src/evo", "src/dfo", "src/io", "src/auto", "src/laws",
+]
 
 errors = []
 
@@ -152,7 +157,7 @@ if api_text:
             continue
         for line in mbti.read_text(encoding="utf-8").splitlines():
             m = re.match(
-                r"pub(?:\(all\)|\(open\))?\s+(?:fn|let|struct|enum|suberror|trait|type|typealias)\s+([A-Za-z_]\w*(?:::[A-Za-z_]\w*)?)",
+                r"pub(?:\(all\)|\(open\))?\s+(?:fn(?:\[[^\]]*\])?|let|struct|enum|suberror|trait|type|typealias)\s+([A-Za-z_]\w*(?:::[A-Za-z_]\w*)?)",
                 line,
             )
             if m:

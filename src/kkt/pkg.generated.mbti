@@ -3,14 +3,40 @@ package "moonbitstack/moonopt/kkt"
 
 import {
   "moonbitlang/core/debug",
+  "moonbitstack/moonopt/spec",
 }
 
 // Values
 pub fn check_lp_kkt(Array[Double], Array[Array[Double]], Array[Double], Array[Double], Array[Double], tol? : Double) -> KktReport
 
+pub fn cholesky(Array[Array[Double]]) -> Array[Array[Double]] raise @spec.Refused
+
+pub fn cholesky_solve(Array[Array[Double]], ArrayView[Double]) -> Array[Double]
+
+pub fn solve_bbd(Array[Array[Array[Double]]], Array[Array[Array[Double]]], Array[Array[Double]], Array[Array[Double]], ArrayView[Double]) -> (Array[Array[Double]], Array[Double]) raise @spec.Refused
+
+pub fn solve_dense(Array[Array[Double]], ArrayView[Double]) -> Array[Double] raise @spec.Refused
+
+pub fn solve_ir(Array[Array[Double]], ArrayView[Double], max_iter? : Int32, tol? : Double) -> Array[Double] raise @spec.Refused
+
+pub fn solve_sid(Array[Array[Double]], Array[Array[Double]], ArrayView[Double], ArrayView[Double], reg? : Double) -> (Array[Double], Array[Double]) raise @spec.Refused
+
+pub fn solve_spd(Array[Array[Double]], ArrayView[Double]) -> Array[Double] raise @spec.Refused
+
+pub fn solve_sqd(Array[Array[Double]], ArrayView[Double], reg? : Double) -> Array[Double] raise @spec.Refused
+
 // Errors
 
 // Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) enum KktKind {
+  Spd
+  Sqd
+  SqdReduced
+  Sid
+  Bbd
+}
+
 #derive(Eq, @debug.Debug)
 pub(all) struct KktReport {
   primal_res : Double

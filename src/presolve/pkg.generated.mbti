@@ -1,0 +1,37 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonopt/presolve"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitstack/moonopt/spec",
+}
+
+// Values
+pub fn postsolve_lp(PresolveResult, ArrayView[Double]) -> Array[Double]
+
+pub fn presolve_lp(@spec.OptModel, tol? : Double) -> PresolveResult
+
+pub fn ruiz_equilibrate(Array[Array[Double]], max_iter? : Int32, tol? : Double) -> RuizScaling
+
+// Errors
+
+// Types and methods
+#derive(@debug.Debug)
+pub(all) struct PresolveResult {
+  reduced_model : @spec.OptModel
+  fixed_vars : Map[Int32, Double]
+  var_map : Array[Int32]
+  n_eliminated_vars : Int32
+  n_eliminated_rows : Int32
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct RuizScaling {
+  row_scale : Array[Double]
+  col_scale : Array[Double]
+  iters : Int32
+}
+
+// Type aliases
+
+// Traits

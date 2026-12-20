@@ -14,7 +14,15 @@ description: Use when modelling or solving LP, MILP, NLP, CP, or black-box optim
 
 ## Subpackages
 
-- `@pdhg.solve_pdhg`: first-order LP solver for box-constrained inequalities.
-- `@nlp.solve_bfgs` / `@nlp.solve_symbolic_nlp`: quasi-Newton NLP with optional `moonsym` symbolic gradients.
-- `@cp.check_int_lin_sat`: `QF_LIA` integer feasibility via `moonsmt`.
-- `@bo.solve_pso`: derivative-free box-constrained particle swarm optimisation.
+- `@form`: `DcpExpr` convexity checks, CVaR constraints, `@moonnum/iv` interval propagation, and ReLU/tree MILP encoders.
+- `@presolve`: `presolve_lp` / `postsolve_lp` and `ruiz_equilibrate`.
+- `@cone`: open `Cone` trait (`Zero`, `NonNeg`, `SOC`, `RotatedSOC`, `Exp`, `Power`, `PSD`) and `jacobi_eigh`.
+- `@kkt`: `check_lp_kkt`, `solve_spd`, `solve_sqd`, `solve_sid`, `solve_bbd`, and `DD128` `solve_ir`.
+- `@verify`: `verify_solution`, `verify_solution_dd128`, `compute_conflict` (IIS), and `feas_relax`.
+- `@ipm` / `@admm` / `@qp` / `@sdp`: primal-dual QP/LP IPM, OSQP-style ADMM, proximal MPC QP, and ALS/low-rank SDP.
+- `@pdhg`: first-order LP solver for box-constrained inequalities.
+- `@nlp`: `solve_bfgs`, `solve_lbfgs_b`, `solve_constrained_al`, `solve_lm`, and `solve_symbolic_nlp`.
+- `@mip` / `@cp`: `solve_mip_pool`, `solve_minlp_oa`, `check_int_lin_sat`, `solve_all_different`, `solve_no_overlap`, and `solve_cumulative`.
+- `@diff`: implicit KKT sensitivity differentiation (`qp_kkt_jvp` and `qp_kkt_vjp`).
+- `@bo` / `@evo` / `@dfo`: `ExactGp`, `GpEiOptimizer`, `TpeOptimizer`, `ParegoOptimizer`, `RgpeOptimizer`, `CfoOptimizer`, `AshaScheduler`, `fanova_importance`, `SepCmaEs`, `solve_de`, `solve_nsga2`, `solve_nelder_mead`, `solve_simulated_annealing`, and `solve_pso`.
+- `@io` / `@auto`: LP format `read_lp`/`write_lp`, `read_prm`, and `solve_auto`.

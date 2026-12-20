@@ -2,16 +2,164 @@
 package "moonbitstack/moonopt/bo"
 
 import {
+  "moonbitlang/core/debug",
   "moonbitstack/moonopt/spec",
 }
 
 // Values
+pub fn fanova_importance(Array[@spec.Trial], Array[String], n_bins? : Int32) -> Map[String, Double]
+
 pub fn solve_pso((Array[Double]) -> Double, Array[Double], Array[Double], n_particles? : Int32, max_iter? : Int32, seed? : UInt64) -> @spec.SolveResult
 
 // Errors
 
 // Types and methods
+pub struct AshaScheduler {
+  min_resource : Double
+  max_resource : Double
+  reduction_factor : Double
+  rungs : Array[Double]
+  rung_scores : Map[Int32, Array[Double]]
+}
+pub fn AshaScheduler::new(min_resource~ : Double, max_resource~ : Double, reduction_factor? : Double) -> Self
+pub impl @spec.MultiFidelityScheduler for AshaScheduler
+
+pub struct CfoOptimizer {
+  space : @spec.SearchSpace
+  seed : UInt64
+  mut step_size : Double
+  mut best_u : Array[Double]
+  mut best : @spec.Trial?
+  mut ask_count : Int32
+}
+pub fn CfoOptimizer::new(@spec.SearchSpace, initial_step? : Double, seed? : UInt64) -> Self
+pub impl @spec.AskTellOptimizer for CfoOptimizer
+
+pub struct CustomKernel {
+  eval_fn : (ArrayView[Double], ArrayView[Double]) -> Double
+}
+pub fn CustomKernel::new((ArrayView[Double], ArrayView[Double]) -> Double) -> Self
+pub impl GpKernel for CustomKernel
+
+pub struct ExactGp {
+  kernel : &GpKernel
+  noise : Double
+  mut x_train : Array[Array[Double]]
+  mut y_mean : Double
+  mut l_mat : Array[Array[Double]]
+  mut alpha : Array[Double]
+  mut fitted : Bool
+}
+pub fn ExactGp::log_marginal_likelihood(Self) -> Double raise @spec.Refused
+pub fn ExactGp::new(&GpKernel, noise? : Double) -> Self
+pub impl Surrogate for ExactGp
+
+pub struct GpEiOptimizer {
+  space : @spec.SearchSpace
+  n_startup : Int32
+  n_candidates : Int32
+  xi : Double
+  seed : UInt64
+  trials : Array[@spec.Trial]
+  mut ask_count : Int32
+}
+pub fn GpEiOptimizer::new(@spec.SearchSpace, n_startup? : Int32, n_candidates? : Int32, xi? : Double, seed? : UInt64) -> Self
+pub impl @spec.AskTellOptimizer for GpEiOptimizer
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Matern32Kernel {
+  length_scale : Double
+  variance : Double
+}
+pub fn Matern32Kernel::new(length_scale? : Double, variance? : Double) -> Self
+pub impl GpKernel for Matern32Kernel
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Matern52Kernel {
+  length_scale : Double
+  variance : Double
+}
+pub fn Matern52Kernel::new(length_scale? : Double, variance? : Double) -> Self
+pub impl GpKernel for Matern52Kernel
+
+pub struct ParegoOptimizer {
+  inner : GpEiOptimizer
+  n_objectives : Int32
+  seed : UInt64
+  mut weight_step : Int32
+}
+pub fn ParegoOptimizer::new(@spec.SearchSpace, n_objectives~ : Int32, seed? : UInt64) -> Self
+pub impl @spec.AskTellOptimizer for ParegoOptimizer
+
+#derive(Eq, @debug.Debug)
+pub(all) struct PeriodicKernel {
+  length_scale : Double
+  period : Double
+  variance : Double
+}
+pub fn PeriodicKernel::new(length_scale? : Double, period? : Double, variance? : Double) -> Self
+pub impl GpKernel for PeriodicKernel
+
+pub struct ProdKernel {
+  k1 : &GpKernel
+  k2 : &GpKernel
+}
+pub fn ProdKernel::new(&GpKernel, &GpKernel) -> Self
+pub impl GpKernel for ProdKernel
+
+#derive(Eq, @debug.Debug)
+pub(all) struct RationalQuadraticKernel {
+  length_scale : Double
+  alpha : Double
+  variance : Double
+}
+pub fn RationalQuadraticKernel::new(length_scale? : Double, alpha? : Double, variance? : Double) -> Self
+pub impl GpKernel for RationalQuadraticKernel
+
+#derive(Eq, @debug.Debug)
+pub(all) struct RbfKernel {
+  length_scale : Double
+  variance : Double
+}
+pub fn RbfKernel::new(length_scale? : Double, variance? : Double) -> Self
+pub impl GpKernel for RbfKernel
+
+pub struct RgpeOptimizer {
+  space : @spec.SearchSpace
+  prior_tasks : Array[Array[@spec.Trial]]
+  inner : GpEiOptimizer
+}
+pub fn RgpeOptimizer::new(@spec.SearchSpace, Array[Array[@spec.Trial]], seed? : UInt64) -> Self
+pub fn RgpeOptimizer::task_weights(Self) -> Array[Double]
+pub impl @spec.AskTellOptimizer for RgpeOptimizer
+
+pub struct SumKernel {
+  k1 : &GpKernel
+  k2 : &GpKernel
+}
+pub fn SumKernel::new(&GpKernel, &GpKernel) -> Self
+pub impl GpKernel for SumKernel
+
+pub struct TpeOptimizer {
+  space : @spec.SearchSpace
+  gamma : Double
+  n_startup : Int32
+  n_candidates : Int32
+  seed : UInt64
+  trials : Array[@spec.Trial]
+  mut ask_count : Int32
+}
+pub fn TpeOptimizer::new(@spec.SearchSpace, gamma? : Double, n_startup? : Int32, n_candidates? : Int32, seed? : UInt64) -> Self
+pub impl @spec.AskTellOptimizer for TpeOptimizer
 
 // Type aliases
 
 // Traits
+pub(open) trait GpKernel {
+  fn eval(Self, ArrayView[Double], ArrayView[Double]) -> Double
+}
+
+pub(open) trait Surrogate {
+  fn fit(Self, Array[Array[Double]], ArrayView[Double]) -> Unit raise @spec.Refused
+  fn predict(Self, ArrayView[Double]) -> (Double, Double) raise @spec.Refused
+}

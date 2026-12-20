@@ -1,0 +1,46 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonopt/evo"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitstack/moonopt/spec",
+}
+
+// Values
+pub fn dominates(ArrayView[Double], ArrayView[Double]) -> Bool
+
+pub fn pareto_front_indices(Array[Array[Double]]) -> Array[Int32]
+
+pub fn solve_de((Array[Double]) -> Double, Array[Double], Array[Double], pop_size? : Int32, max_gen? : Int32, f_weight? : Double, crossover? : Double, seed? : UInt64) -> @spec.SolveResult
+
+pub fn solve_nsga2((Array[Double]) -> Array[Double], Array[Double], Array[Double], pop_size? : Int32, max_gen? : Int32, seed? : UInt64) -> Nsga2Result
+
+// Errors
+
+// Types and methods
+#derive(@debug.Debug)
+pub(all) struct Nsga2Result {
+  pareto_x : Array[Array[Double]]
+  pareto_f : Array[Array[Double]]
+  generations : Int32
+}
+
+pub struct SepCmaEs {
+  space : @spec.SearchSpace
+  pop_size : Int32
+  mean : Array[Double]
+  diag_std : Array[Double]
+  mut sigma : Double
+  mut best : @spec.Trial?
+  mut gen : Int32
+  mut cursor : Int32
+  gen_trials : Array[(@spec.Trial, Array[Double])]
+  pending_z : Array[Array[Double]]
+  seed : UInt64
+}
+pub fn SepCmaEs::new(@spec.SearchSpace, pop_size? : Int32, sigma? : Double, seed? : UInt64) -> Self
+pub impl @spec.AskTellOptimizer for SepCmaEs
+
+// Type aliases
+
+// Traits

@@ -8,6 +8,14 @@ import {
 // Values
 
 // Errors
+#derive(Eq, @debug.Debug)
+pub(all) suberror Refused {
+  InvalidParam(String)
+  ShapeMismatch(String)
+  NonConvex(String)
+  NumericalFailure(String)
+}
+pub fn Refused::message(Self) -> String
 
 // Types and methods
 #derive(Eq, @debug.Debug)
@@ -24,6 +32,14 @@ pub(all) struct LinearTerm {
   coeff : Double
 }
 
+#derive(Eq, @debug.Debug)
+pub(all) enum NumericFocus {
+  Default
+  Moderate
+  High
+  Exact
+}
+
 #derive(@debug.Debug)
 pub(all) struct OptModel {
   sense : Sense
@@ -36,8 +52,11 @@ pub(all) struct OptModel {
 pub fn OptModel::add_constraint(Self, String, Array[(Int32, Double)], RelOp, Double) -> Unit
 pub fn OptModel::add_quad_obj(Self, Int32, Int32, Double) -> Unit
 pub fn OptModel::add_var(Self, String, Double, Double, kind? : VarKind) -> Int32
+pub fn OptModel::copy(Self) -> Self
 pub fn OptModel::eval_obj(Self, Array[Double]) -> Double
 pub fn OptModel::new(sense? : Sense) -> Self
+pub fn OptModel::relax(Self) -> Self
+pub fn OptModel::reset_obj(Self) -> Self
 pub fn OptModel::set_linear_obj(Self, Array[Double]) -> Unit
 pub fn OptModel::set_obj_coeff(Self, Int32, Double) -> Unit
 
@@ -50,6 +69,23 @@ pub(all) enum OptStatus {
   TimeLimit
   Numerical
 }
+
+#derive(Eq, @debug.Debug)
+pub(all) enum ParamDomain {
+  Float(lo~ : Double, hi~ : Double, log_scale~ : Bool)
+  Int(lo~ : Int32, hi~ : Int32, log_scale~ : Bool)
+  Categorical(choices~ : Array[String])
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct ParamSpec {
+  name : String
+  domain : ParamDomain
+  cond_parent : String?
+  cond_value : Double?
+}
+pub fn ParamSpec::from_unit(Self, Double) -> Double
+pub fn ParamSpec::to_unit(Self, Double) -> Double
 
 #derive(Eq, @debug.Debug)
 pub(all) struct QuadTerm {
@@ -66,10 +102,32 @@ pub(all) enum RelOp {
 }
 
 #derive(Eq, @debug.Debug)
+pub struct SearchSpace {
+  params : Array[ParamSpec]
+}
+pub fn SearchSpace::add_categorical(Self, String, Array[String], cond_parent? : String, cond_value? : Double) -> Self raise Refused
+pub fn SearchSpace::add_float(Self, String, Double, Double, log_scale? : Bool, cond_parent? : String, cond_value? : Double) -> Self raise Refused
+pub fn SearchSpace::add_int(Self, String, Int32, Int32, log_scale? : Bool, cond_parent? : String, cond_value? : Double) -> Self raise Refused
+pub fn SearchSpace::clip(Self, ParamSpec, Double) -> Double
+pub fn SearchSpace::dim(Self) -> Int32
+pub fn SearchSpace::is_active(Self, ParamSpec, Map[String, Double]) -> Bool
+pub fn SearchSpace::new() -> Self
+
+#derive(Eq, @debug.Debug)
 pub(all) enum Sense {
   Minimize
   Maximize
 }
+
+#derive(@debug.Debug)
+pub struct SolutionPool {
+  solutions : Array[SolveResult]
+  max_size : Int32
+  sense : Sense
+}
+pub fn SolutionPool::best(Self) -> SolveResult?
+pub fn SolutionPool::new(max_size? : Int32, sense? : Sense) -> Self
+pub fn SolutionPool::push(Self, SolveResult) -> Unit
 
 #derive(@debug.Debug)
 pub(all) struct SolveOptions {
@@ -86,6 +144,27 @@ pub(all) struct SolveResult {
   x : Array[Double]
   iterations : Int32
   nodes : Int32
+}
+
+#derive(@debug.Debug)
+pub(all) struct Trial {
+  id : Int32
+  params : Map[String, Double]
+  values : Array[Double]
+  constraints : Array[Double]
+  fidelity : Double
+  state : TrialState
+}
+pub fn Trial::complete(Int32, Map[String, Double], Array[Double], constraints? : Array[Double], fidelity? : Double) -> Self
+pub fn Trial::is_feasible(Self) -> Bool
+pub fn Trial::primary_value(Self) -> Double
+
+#derive(Eq, @debug.Debug)
+pub(all) enum TrialState {
+  Running
+  Complete
+  Pruned
+  Failed
 }
 
 #derive(Eq, @debug.Debug)
@@ -107,3 +186,13 @@ pub(all) enum VarKind {
 // Type aliases
 
 // Traits
+pub(open) trait AskTellOptimizer {
+  fn ask(Self) -> Map[String, Double]
+  fn tell(Self, Trial) -> Unit
+  fn best_trial(Self) -> Trial?
+}
+
+pub(open) trait MultiFidelityScheduler {
+  fn should_prune(Self, Int32, Double, Double) -> Bool
+  fn next_rung(Self, Double) -> Double?
+}

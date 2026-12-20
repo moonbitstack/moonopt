@@ -2,15 +2,23 @@
 package "moonbitstack/moonopt/laws"
 
 // Values
+pub fn law_asha_rung_monotone(Int32, Int32) -> Int32
+
 pub fn law_box_bounds_order(Int32, Int32) -> Bool
 
 pub fn law_branch_partition_covers(Int32, Int32, Int32) -> Bool
 
 pub fn law_duality_gap_nonneg(Int32, Int32) -> Bool
 
+pub fn law_relu_bigm_bounds(Int32, Int32) -> Bool
+
+pub fn law_ruiz_scale_iters_bounded(Int32, Int32) -> Int32
+
 pub fn law_slack_complementarity(Int32, Int32, Int32) -> Bool
 
 pub fn law_step_clamped(Int32, Int32) -> Bool
+
+pub fn law_work_budget_nonneg(Int32, Int32) -> Int32
 
 // Errors
 

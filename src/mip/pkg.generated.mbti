@@ -6,7 +6,11 @@ import {
 }
 
 // Values
+pub fn solve_minlp_oa(@spec.OptModel, (Array[Double]) -> (Double, Array[Double], Array[Double]), max_iters? : Int32, max_nodes? : Int32, tol? : Double) -> @spec.SolveResult
+
 pub fn solve_mip(@spec.OptModel, max_nodes? : Int32, tol? : Double) -> @spec.SolveResult
+
+pub fn solve_mip_pool(@spec.OptModel, max_solutions? : Int32, max_nodes? : Int32, tol? : Double) -> @spec.SolutionPool
 
 // Errors
 

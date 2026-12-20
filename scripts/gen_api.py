@@ -14,20 +14,32 @@ DOCS = ROOT / "docs"
 
 PACKAGES = [
     ("moonopt", "src", "moonbitstack/moonopt", "Root facade and turnkey entry points: solve a model and verify a returned point against the original model."),
-    ("spec", "src/spec", "moonbitstack/moonopt/spec", "The contract: variables, linear and quadratic terms, constraints, model container, options, result record and termination status."),
+    ("spec", "src/spec", "moonbitstack/moonopt/spec", "The contract: variables, linear and quadratic terms, constraints, model container, options, result record, termination status, and Ask-Tell search spaces."),
+    ("form", "src/form", "moonbitstack/moonopt/form", "DCP symbolic convexity checks, Rockafellar-Uryasev CVaR, interval bound propagation, and shared ReLU/tree MILP encoders."),
+    ("presolve", "src/presolve", "moonbitstack/moonopt/presolve", "LP presolve/postsolve variable elimination and Ruiz infinity-norm equilibration scaling."),
     ("detect", "src/detect", "moonbitstack/moonopt/detect", "Structural fingerprinting that classifies a model as LP, MILP, QP or MIQP before routing."),
-    ("kkt", "src/kkt", "moonbitstack/moonopt/kkt", "KKT residual checks for linear programs: primal feasibility, dual feasibility and complementary slackness."),
-    ("verify", "src/verify", "moonbitstack/moonopt/verify", "Independent substitution of a candidate point back into the untouched original model."),
+    ("cone", "src/cone", "moonbitstack/moonopt/cone", "Open Cone trait with Zero, NonNeg, SOC, RotatedSOC, Exp, Power, and PSD cones plus Jacobi eigendecomposition."),
+    ("kkt", "src/kkt", "moonbitstack/moonopt/kkt", "KKT residual checks and SPD, SQD, SID, BBD, and DD128 iterative-refinement linear solvers."),
+    ("verify", "src/verify", "moonbitstack/moonopt/verify", "Independent substitution (F64 and DD128), deletion-filter IIS conflict detection, and minimum-L1 feasibility relaxation."),
     ("simplex", "src/simplex", "moonbitstack/moonopt/simplex", "Revised two-phase simplex solver for linear programs with equality, inequality and ranged bounds."),
+    ("ipm", "src/ipm", "moonbitstack/moonopt/ipm", "Primal-dual interior-point solver (Mehrotra/Gondzio/Newton) for LP and convex QP."),
     ("pdhg", "src/pdhg", "moonbitstack/moonopt/pdhg", "First-order Chambolle-Pock primal-dual hybrid gradient method for box-constrained linear programs."),
-    ("mip", "src/mip", "moonbitstack/moonopt/mip", "Depth-first branch-and-bound solver for mixed-integer linear programs."),
-    ("nlp", "src/nlp", "moonbitstack/moonopt/nlp", "Derivative-supplied BFGS and symbolic-autodiff nonlinear solvers built on `moonsym`."),
-    ("cp", "src/cp", "moonbitstack/moonopt/cp", "SMT-backed integer-linear feasibility and raw SMT-LIB2 queries through `moonsmt`."),
-    ("bo", "src/bo", "moonbitstack/moonopt/bo", "Derivative-free particle swarm optimisation for box-constrained black-box functions."),
+    ("admm", "src/admm", "moonbitstack/moonopt/admm", "OSQP-style ADMM operator-splitting convex QP solver with warm start."),
+    ("qp", "src/qp", "moonbitstack/moonopt/qp", "Proximal augmented-Lagrangian dense QP solver suited for repeated MPC solves."),
+    ("sdp", "src/sdp", "moonbitstack/moonopt/sdp", "Semidefinite programming solvers using ADMM PSD projection and Burer-Monteiro low-rank factorization."),
+    ("mip", "src/mip", "moonbitstack/moonopt/mip", "Depth-first branch-and-bound MILP solver, solution pool, and outer-approximation MINLP driver."),
+    ("nlp", "src/nlp", "moonbitstack/moonopt/nlp", "BFGS, L-BFGS-B, Augmented Lagrangian constrained NLP, Levenberg-Marquardt least squares, and symbolic autodiff solvers."),
+    ("cp", "src/cp", "moonbitstack/moonopt/cp", "SMT-backed integer-linear feasibility and global AllDifferent, NoOverlap, and Cumulative scheduling constraints."),
+    ("diff", "src/diff", "moonbitstack/moonopt/diff", "Implicit KKT forward (JVP) and adjoint (VJP) sensitivity differentiation for convex QP layers."),
+    ("bo", "src/bo", "moonbitstack/moonopt/bo", "GP kernel algebra, ExactGp Cholesky surrogate, GP-EI/ConstrainedEI, TPE, ParEGO, RGPE, CFO, ASHA, fANOVA, and PSO."),
+    ("evo", "src/evo", "moonbitstack/moonopt/evo", "Separable CMA-ES (Ask-Tell), Differential Evolution, Pareto dominance, and multi-objective NSGA-II."),
+    ("dfo", "src/dfo", "moonbitstack/moonopt/dfo", "Derivative-free Nelder-Mead simplex and simulated annealing black-box minimizers."),
+    ("io", "src/io", "moonbitstack/moonopt/io", "LP format reader/writer and `.prm` parameter file parser."),
+    ("auto", "src/auto", "moonbitstack/moonopt/auto", "Structure-aware solver portfolio with presolve and DD128 independent verification."),
     ("laws", "src/laws", "moonbitstack/moonopt/laws", "Formal invariant obligations checked with `moon prove`."),
 ]
 
-DECL = re.compile(r"^pub(?:\((?:all|open)\))?\s+(fn|let|struct|enum|suberror|trait|typealias|type)\s+([A-Za-z_]\w*(?:::[A-Za-z_]\w*)?)")
+DECL = re.compile(r"^pub(?:\((?:all|open)\))?\s+(fn(?:\[[^\]]*\])?|let|struct|enum|suberror|trait|typealias|type)\s+([A-Za-z_]\w*(?:::[A-Za-z_]\w*)?)")
 VAR = re.compile(r"^\s+([A-Z]\w*)\s*(?:\([^)]*\))?\s*(?://\s*(.*))?$")
 
 

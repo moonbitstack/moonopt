@@ -1,3 +1,7 @@
 import {
+  "moonbitlang/core/cmp",
+  "moonbitlang/core/math",
+  "moonbitstack/moonopt/kkt",
   "moonbitstack/moonopt/spec",
+  "moonbitstack/moonrand/key",
 }

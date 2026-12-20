@@ -1,0 +1,71 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonopt/cone"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn jacobi_eigh(Array[Array[Double]], max_sweeps? : Int32, tol? : Double) -> (Array[Double], Array[Array[Double]])
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct ExpCone {
+}
+pub fn ExpCone::new() -> Self
+pub impl Cone for ExpCone
+
+#derive(Eq, @debug.Debug)
+pub(all) struct NonNegCone {
+  n : Int32
+}
+pub fn NonNegCone::new(Int32) -> Self
+pub impl Cone for NonNegCone
+
+#derive(Eq, @debug.Debug)
+pub(all) struct PowerCone {
+  alpha : Double
+}
+pub fn PowerCone::new(Double) -> Self
+pub impl Cone for PowerCone
+
+#derive(Eq, @debug.Debug)
+pub(all) struct PsdCone {
+  n : Int32
+}
+pub fn PsdCone::new(Int32) -> Self
+pub impl Cone for PsdCone
+
+#derive(Eq, @debug.Debug)
+pub(all) struct RotatedSocCone {
+  n : Int32
+}
+pub fn RotatedSocCone::new(Int32) -> Self
+pub impl Cone for RotatedSocCone
+
+#derive(Eq, @debug.Debug)
+pub(all) struct SecondOrderCone {
+  n : Int32
+}
+pub fn SecondOrderCone::new(Int32) -> Self
+pub impl Cone for SecondOrderCone
+
+#derive(Eq, @debug.Debug)
+pub(all) struct ZeroCone {
+  n : Int32
+}
+pub fn ZeroCone::new(Int32) -> Self
+pub impl Cone for ZeroCone
+
+// Type aliases
+
+// Traits
+pub(open) trait Cone {
+  fn dim(Self) -> Int32
+  fn degree(Self) -> Int32
+  fn project(Self, ArrayView[Double]) -> Array[Double]
+  fn in_cone(Self, ArrayView[Double], tol~ : Double) -> Bool
+  fn step_to_boundary(Self, ArrayView[Double], ArrayView[Double]) -> Double
+}

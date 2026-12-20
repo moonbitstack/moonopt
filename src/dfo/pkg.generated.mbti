@@ -1,0 +1,19 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonopt/dfo"
+
+import {
+  "moonbitstack/moonopt/spec",
+}
+
+// Values
+pub fn solve_nelder_mead((Array[Double]) -> Double, Array[Double], step? : Double, max_iter? : Int32, tol? : Double) -> @spec.SolveResult
+
+pub fn solve_simulated_annealing((Array[Double]) -> Double, Array[Double], Array[Double], max_iter? : Int32, t_init? : Double, seed? : UInt64) -> @spec.SolveResult
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

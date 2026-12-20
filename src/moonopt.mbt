@@ -1,6 +1,6 @@
 ///|
 /// Unified solver entry point: inspects `model` via `detect_problem`
-/// and routes to LP Simplex or MILP Branch-and-Bound.
+/// and routes to LP Simplex, QP IPM, or MILP Branch-and-Bound.
 pub fn solve(
   model : @spec.OptModel,
   options~ : @spec.SolveOptions = @spec.SolveOptions::default(),
@@ -11,8 +11,10 @@ pub fn solve(
       @simplex.solve_lp(model, max_iter=options.max_iter, tol=options.tol)
     @detect.ProblemClass::MILP =>
       @mip.solve_mip(model, max_nodes=options.max_nodes, tol=options.tol)
-    @detect.ProblemClass::QP | @detect.ProblemClass::MIQP =>
-      @simplex.solve_lp(model, max_iter=options.max_iter, tol=options.tol)
+    @detect.ProblemClass::QP =>
+      @ipm.solve_qp_ipm(model, max_iter=options.max_iter, tol=options.tol)
+    @detect.ProblemClass::MIQP =>
+      @mip.solve_mip(model, max_nodes=options.max_nodes, tol=options.tol)
   }
 }
 
