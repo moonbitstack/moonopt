@@ -2,11 +2,14 @@
 package "moonbitstack/moonopt/nlp"
 
 import {
+  "moonbitlang/core/debug",
   "moonbitstack/moonopt/spec",
   "moonbitstack/moonsym/expr",
 }
 
 // Values
+pub fn restoration_phase(Array[(Array[Double]) -> Double], Array[(Array[Double]) -> Array[Double]], Array[(Array[Double]) -> Double], Array[(Array[Double]) -> Array[Double]], Array[Double], Array[Double], Array[Double], max_iter? : Int32, tol? : Double) -> Array[Double]
+
 pub fn solve_bfgs((Array[Double]) -> Double, (Array[Double]) -> Array[Double], Array[Double], max_iter? : Int32, tol? : Double) -> @spec.SolveResult
 
 pub fn solve_constrained_al((Array[Double]) -> Double, (Array[Double]) -> Array[Double], Array[(Array[Double]) -> Double], Array[(Array[Double]) -> Array[Double]], Array[(Array[Double]) -> Double], Array[(Array[Double]) -> Array[Double]], Array[Double], Array[Double], Array[Double], max_outer? : Int32, tol? : Double) -> @spec.SolveResult
@@ -15,11 +18,40 @@ pub fn solve_lbfgs_b((Array[Double]) -> Double, (Array[Double]) -> Array[Double]
 
 pub fn solve_lm((Array[Double]) -> Array[Double], (Array[Double]) -> Array[Array[Double]], Array[Double], max_iter? : Int32, tol? : Double) -> @spec.SolveResult
 
+pub fn solve_nlp_filter_ipm((Array[Double]) -> Double, (Array[Double]) -> Array[Double], Array[(Array[Double]) -> Double], Array[(Array[Double]) -> Array[Double]], Array[(Array[Double]) -> Double], Array[(Array[Double]) -> Array[Double]], Array[Double], Array[Double], Array[Double], max_iter? : Int32, tol? : Double) -> @spec.SolveResult
+
+pub fn solve_nlp_sqp((Array[Double]) -> Double, (Array[Double]) -> Array[Double], Array[(Array[Double]) -> Double], Array[(Array[Double]) -> Array[Double]], Array[(Array[Double]) -> Double], Array[(Array[Double]) -> Array[Double]], Array[Double], Array[Double], Array[Double], max_iter? : Int32, tol? : Double) -> @spec.SolveResult
+
 pub fn solve_symbolic_nlp(@expr.SymArena, @expr.ExprId, Array[String], Array[Double], max_iter? : Int32, tol? : Double) -> @spec.SolveResult
 
 // Errors
 
 // Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct FilterEntry {
+  theta : Double
+  phi : Double
+}
+
+#derive(@debug.Debug)
+pub struct LineFilter {
+  entries : Array[FilterEntry]
+  gamma_theta : Double
+  gamma_phi : Double
+}
+pub fn LineFilter::add(Self, Double, Double) -> Unit
+pub fn LineFilter::clear(Self) -> Unit
+pub fn LineFilter::is_acceptable(Self, Double, Double) -> Bool
+pub fn LineFilter::new(gamma_theta? : Double, gamma_phi? : Double) -> Self
+
+#derive(@debug.Debug)
+pub(all) struct WatchdogState {
+  active : Bool
+  ref_x : Array[Double]
+  ref_theta : Double
+  ref_phi : Double
+  countdown : Int32
+}
 
 // Type aliases
 

@@ -9,6 +9,8 @@ import {
 // Values
 pub fn detect_problem(@spec.OptModel) -> ModelProfile
 
+pub fn detect_structure(@spec.OptModel) -> StructureFingerprint
+
 // Errors
 
 // Types and methods
@@ -29,6 +31,17 @@ pub(all) enum ProblemClass {
   MILP
   QP
   MIQP
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct StructureFingerprint {
+  profile : ModelProfile
+  is_network_flow : Bool
+  num_components : Int32
+  has_bbd : Bool
+  linking_rows : Array[Int32]
+  chordal_max_clique : Int32
+  density : Double
 }
 
 // Type aliases

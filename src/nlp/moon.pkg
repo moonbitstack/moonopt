@@ -3,4 +3,5 @@ import {
   "moonbitstack/moonopt/spec",
   "moonbitstack/moonsym/cas",
   "moonbitstack/moonsym/expr",
+  "moonbitlang/core/math",
 }

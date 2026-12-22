@@ -17,9 +17,11 @@ PAGES = ["index.html", "guide.html", "api.html", "workbench.html"]
 REQUIRED_ASSETS = ["assets/logo.svg", "assets/site.css", "assets/site.js"]
 PKG_DIRS = [
     "src", "src/spec", "src/form", "src/presolve", "src/detect", "src/cone",
-    "src/kkt", "src/verify", "src/simplex", "src/ipm", "src/pdhg", "src/admm",
-    "src/qp", "src/sdp", "src/mip", "src/nlp", "src/cp", "src/diff", "src/bo",
-    "src/evo", "src/dfo", "src/io", "src/auto", "src/laws",
+    "src/kkt", "src/verify", "src/simplex", "src/ipm", "src/pdhg",
+    "src/drivers/wgpu", "src/admm", "src/qp", "src/sdp", "src/search",
+    "src/mip", "src/nlp", "src/cp", "src/minlp", "src/stoch", "src/diff",
+    "src/bo", "src/evo", "src/swarm", "src/local", "src/dfo", "src/io",
+    "src/tune", "src/auto", "src/laws",
 ]
 
 errors = []

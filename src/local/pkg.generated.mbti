@@ -1,0 +1,34 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonopt/local"
+
+import {
+  "moonbitstack/moonopt/spec",
+}
+
+// Values
+pub fn solve_simulated_annealing((Array[Double]) -> Double, Array[Double], Array[Double], max_iter? : Int32, t_init? : Double, seed? : UInt64) -> @spec.SolveResult
+
+pub fn solve_tabu((Array[Int32]) -> Double, Array[Int32], (Array[Int32]) -> Array[(Int32, Array[Int32])], tenure? : Int32, max_iter? : Int32) -> (Double, Array[Int32])
+
+pub fn solve_vns((Array[Double]) -> Double, Array[Double], Array[Double], max_k? : Int32, max_iter? : Int32, seed? : UInt64) -> @spec.SolveResult
+
+// Errors
+
+// Types and methods
+pub struct SimulatedAnnealing {
+  space : @spec.SearchSpace
+  t_init : Double
+  max_steps : Int32
+  seed : UInt64
+  mut cur_u : Array[Double]
+  mut cur_f : Double
+  mut best : @spec.Trial?
+  mut step : Int32
+  mut last_u : Array[Double]
+}
+pub fn SimulatedAnnealing::new(@spec.SearchSpace, t_init? : Double, max_steps? : Int32, seed? : UInt64) -> Self
+pub impl @spec.AskTellOptimizer for SimulatedAnnealing
+
+// Type aliases
+
+// Traits

@@ -1,4 +1,5 @@
 import {
   "moonbitstack/moonnum/fp",
   "moonbitstack/moonopt/spec",
+  "moonbitstack/moonvec/sparse",
 }

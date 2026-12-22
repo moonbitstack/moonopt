@@ -1,0 +1,39 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonopt/swarm"
+
+import {
+  "moonbitstack/moonopt/spec",
+}
+
+// Values
+pub fn solve_abc((Array[Double]) -> Double, Array[Double], Array[Double], n_foods? : Int32, max_iter? : Int32, seed? : UInt64) -> @spec.SolveResult
+
+pub fn solve_aco(Array[Array[Double]], n_ants? : Int32, max_iter? : Int32, evap? : Double, seed? : UInt64) -> (Double, Array[Int32])
+
+pub fn solve_gwo((Array[Double]) -> Double, Array[Double], Array[Double], n_wolves? : Int32, max_iter? : Int32, seed? : UInt64) -> @spec.SolveResult
+
+pub fn solve_pso((Array[Double]) -> Double, Array[Double], Array[Double], n_particles? : Int32, max_iter? : Int32, seed? : UInt64) -> @spec.SolveResult
+
+// Errors
+
+// Types and methods
+pub struct PsoOptimizer {
+  space : @spec.SearchSpace
+  n_particles : Int32
+  pos : Array[Array[Double]]
+  vel : Array[Array[Double]]
+  pbest : Array[Array[Double]]
+  pbest_val : Array[Double]
+  gbest : Array[Double]
+  mut gbest_val : Double
+  mut best : @spec.Trial?
+  mut cursor : Int32
+  mut pending_idx : Int32
+  rng_seed : UInt64
+}
+pub fn PsoOptimizer::new(@spec.SearchSpace, n_particles? : Int32, seed? : UInt64) -> Self
+pub impl @spec.AskTellOptimizer for PsoOptimizer
+
+// Type aliases
+
+// Traits

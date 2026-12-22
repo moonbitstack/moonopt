@@ -2,15 +2,28 @@
 package "moonbitstack/moonopt/pdhg"
 
 import {
+  "moonbitlang/core/debug",
   "moonbitstack/moonopt/spec",
 }
 
 // Values
 pub fn solve_pdhg(Array[Double], Array[Array[Double]], Array[Double], Array[Double], Array[Double], max_iter? : Int32, tol? : Double) -> @spec.SolveResult
 
+pub fn solve_pdhg_restarted(Array[Double], Array[Array[Double]], Array[Double], Array[Double], Array[Double], max_iter? : Int32, tol? : Double, use_ruiz? : Bool, use_halpern? : Bool) -> @spec.SolveResult
+
 // Errors
 
 // Types and methods
+#derive(@debug.Debug)
+pub(all) struct PdhgOptions {
+  max_iter : Int32
+  tol : Double
+  use_ruiz : Bool
+  use_halpern : Bool
+  restart_period : Int32
+  beta_sufficient : Double
+}
+pub fn PdhgOptions::default() -> Self
 
 // Type aliases
 

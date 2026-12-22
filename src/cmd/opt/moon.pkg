@@ -1,0 +1,6 @@
+import {
+  "moonbitstack/moonopt/form",
+  "moonbitstack/moonopt/spec",
+}
+
+pkgtype(kind: "executable")

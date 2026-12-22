@@ -6,11 +6,33 @@ import {
 }
 
 // Values
+pub fn exp_barrier_eval(ArrayView[Double], ArrayView[Double]) -> BarrierEval
+
 pub fn jacobi_eigh(Array[Array[Double]], max_sweeps? : Int32, tol? : Double) -> (Array[Double], Array[Array[Double]])
+
+pub fn moreau_check(Array[Double], Array[Double], ArrayView[Double]) -> Double
+
+pub fn nt_apply_soc_sq(ArrayView[Double], ArrayView[Double]) -> Array[Double]
+
+pub fn nt_scaling_nonneg(ArrayView[Double], ArrayView[Double]) -> Array[Double]
+
+pub fn nt_scaling_psd(Array[Array[Double]], Array[Array[Double]]) -> Array[Array[Double]]
+
+pub fn nt_scaling_soc(ArrayView[Double], ArrayView[Double]) -> Array[Double]
+
+pub fn power_barrier_eval(Double, ArrayView[Double], ArrayView[Double]) -> BarrierEval
 
 // Errors
 
 // Types and methods
+#derive(@debug.Debug)
+pub(all) struct BarrierEval {
+  value : Double
+  grad : Array[Double]
+  hess : Array[Array[Double]]
+  third_order_dir : Array[Double]
+}
+
 #derive(Eq, @debug.Debug)
 pub(all) struct ExpCone {
 }

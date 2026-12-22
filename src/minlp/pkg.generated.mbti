@@ -1,0 +1,48 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonopt/minlp"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitstack/moonnum/iv",
+  "moonbitstack/moonopt/spec",
+}
+
+// Values
+pub fn mccormick_relax(Double, Double, Double, Double) -> (Array[(Double, Double, Double, Double)], @iv.Iv)
+
+pub fn solve_global_minlp(BilinearProblem, max_nodes? : Int32, tol? : Double) -> GlobalResult
+
+// Errors
+
+// Types and methods
+pub struct BilinearProblem {
+  lin_obj : Array[Double]
+  obj_terms : Array[BilinearTerm]
+  lb : Array[Double]
+  ub : Array[Double]
+  lin_constraints : Array[(Array[(Int32, Double)], @spec.RelOp, Double)]
+  bilin_constraints : Array[(Array[(Int32, Double)], Array[BilinearTerm], @spec.RelOp, Double)]
+}
+pub fn BilinearProblem::eval_obj(Self, ArrayView[Double]) -> Double
+pub fn BilinearProblem::new(Array[Double], Array[BilinearTerm], Array[Double], Array[Double], lin_constraints? : Array[(Array[(Int32, Double)], @spec.RelOp, Double)], bilin_constraints? : Array[(Array[(Int32, Double)], Array[BilinearTerm], @spec.RelOp, Double)]) -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) struct BilinearTerm {
+  var_i : Int32
+  var_j : Int32
+  coeff : Double
+}
+
+#derive(@debug.Debug)
+pub(all) struct GlobalResult {
+  status : @spec.OptStatus
+  lower_bound : Double
+  upper_bound : Double
+  gap : Double
+  x : Array[Double]
+  nodes : Int32
+}
+
+// Type aliases
+
+// Traits

@@ -6,11 +6,33 @@ import {
 }
 
 // Values
+pub fn read_bas(StringView) -> (Array[String], Array[String])
+
 pub fn read_lp(StringView) -> @spec.OptModel raise @spec.Refused
+
+pub fn read_mps(StringView) -> @spec.OptModel raise @spec.Refused
+
+pub fn read_mps_gz(BytesView) -> @spec.OptModel raise @spec.Refused
 
 pub fn read_prm(StringView) -> Map[String, String]
 
+pub fn read_sol(StringView) -> (Double, Map[String, Double]) raise @spec.Refused
+
+pub fn write_bas(Array[String], Array[String]) -> String
+
+pub fn write_cbf(@spec.OptModel) -> String
+
+pub fn write_flatzinc(@spec.OptModel) -> String
+
 pub fn write_lp(@spec.OptModel) -> String
+
+pub fn write_mps(@spec.OptModel, name? : String) -> String
+
+pub fn write_mps_gz(@spec.OptModel, name? : String) -> Bytes
+
+pub fn write_sdpa(Int32, Array[Int32], Array[Double], Array[(Int32, Int32, Int32, Int32, Double)]) -> String
+
+pub fn write_sol(@spec.OptModel, @spec.SolveResult) -> String
 
 // Errors
 

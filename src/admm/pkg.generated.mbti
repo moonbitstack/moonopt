@@ -9,6 +9,8 @@ import {
 // Values
 pub fn solve_qp_admm(Array[Array[Double]], Array[Double], Array[Array[Double]], Array[Double], Array[Double], rho? : Double, sigma? : Double, max_iter? : Int32, tol? : Double, warm_x? : Array[Double], warm_y? : Array[Double]) -> AdmmResult
 
+pub fn solve_qp_admm_adaptive(Array[Array[Double]], Array[Double], Array[Array[Double]], Array[Double], Array[Double], rho_init? : Double, sigma? : Double, max_iter? : Int32, tol? : Double, adapt_period? : Int32, warm_x? : Array[Double], warm_y? : Array[Double]) -> AdmmResult
+
 // Errors
 
 // Types and methods

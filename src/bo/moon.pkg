@@ -3,5 +3,6 @@ import {
   "moonbitlang/core/math",
   "moonbitstack/moonopt/kkt",
   "moonbitstack/moonopt/spec",
+  "moonbitstack/moonopt/swarm",
   "moonbitstack/moonrand/key",
 }

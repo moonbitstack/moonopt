@@ -1,0 +1,28 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonopt/drivers/wgpu"
+
+import {
+  "moonbitstack/moonopt/spec",
+  "moonbitstack/moontile/kernel",
+}
+
+// Values
+pub fn compile_pdhg_wgpu(Int32, Int32) -> PdhgWgpuPipeline raise @spec.Refused
+
+pub fn run_pdhg_sim_step(PdhgWgpuPipeline, ArrayView[Double], ArrayView[Double], ArrayView[Double], ArrayView[Double], ArrayView[Double], ArrayView[Double], ArrayView[Double], ArrayView[Double], Double, Double) -> (Array[Double], Array[Double]) raise @spec.Refused
+
+pub fn solve_via_cpu_fallback(Array[Double], Array[Array[Double]], Array[Double], Array[Double], Array[Double], max_iter? : Int32, tol? : Double) -> @spec.SolveResult
+
+// Errors
+
+// Types and methods
+pub struct PdhgWgpuPipeline {
+  m : Int32
+  n : Int32
+  specs : Array[@kernel.KernelSpec]
+  wgsl : Array[String]
+}
+
+// Type aliases
+
+// Traits

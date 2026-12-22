@@ -1,0 +1,36 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonopt/tune"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitstack/moonopt/detect",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) enum EngineChoice {
+  Simplex
+  NetworkSimplex
+  Ipm
+  Pdhg
+  Mip
+  ExactSimplex
+}
+
+pub struct FingerprintSelector {
+  pdhg_nnz_threshold : Int32
+  ipm_density_threshold : Double
+}
+pub fn FingerprintSelector::default() -> Self
+pub impl Selector for FingerprintSelector
+
+// Type aliases
+
+// Traits
+pub(open) trait Selector {
+  fn select(Self, @detect.StructureFingerprint) -> Array[EngineChoice]
+}

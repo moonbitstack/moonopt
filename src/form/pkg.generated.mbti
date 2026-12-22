@@ -14,11 +14,80 @@ pub fn add_relu_piecewise(@spec.OptModel, Int32, Int32, Int32, Double, Double) -
 
 pub fn add_tree_split_indicator(@spec.OptModel, Int32, Int32, Double, Double, Double, eps? : Double) -> Unit
 
+pub fn chordal_decompose(Int32, Array[(Int32, Int32)]) -> CliqueTree
+
+pub fn emit_opt_model_code(String) -> String raise @spec.Refused
+
+pub fn encode_gdp_bigm(@spec.OptModel, Disjunction, big_m? : Double) -> Array[Int32]
+
+pub fn encode_gdp_hull(@spec.OptModel, Disjunction, ArrayView[Double], ArrayView[Double]) -> Array[Int32]
+
+pub fn encode_robust_box(@spec.OptModel, String, Array[(Int32, Double)], Array[(Int32, Double)], Double) -> Unit
+
+pub fn encode_robust_ellipsoid_margin(ArrayView[Double], ArrayView[Double], Double) -> Double
+
+pub fn encode_robust_polyhedral(@spec.OptModel, String, Array[(Int32, Double)], ArrayView[Int32], Array[Array[Double]], ArrayView[Double], Double) -> Unit
+
+pub fn is_quasiconvex_ratio(DcpExpr, DcpExpr, den_positive? : Bool) -> DqcpKind
+
+pub fn parse_opt_dsl(String) -> @spec.OptModel raise @spec.Refused
+
 pub fn propagate_linear_interval(ArrayView[Double], Double, Array[@iv.Iv]) -> @iv.Iv
+
+pub fn solve_dqcp_bisection((Double) -> Bool, Double, Double, tol? : Double, max_iter? : Int32) -> Double
 
 // Errors
 
 // Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) enum AtomKind {
+  Zero
+  NonNeg
+  NonPos
+  Interval
+  Soc
+  RotatedSoc
+  Exp
+  Power
+  Psd
+  LinearLe
+  LinearGe
+  LinearEq
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct BridgeEdge {
+  name : String
+  src : AtomKind
+  dst : AtomKind
+  cost : Int32
+}
+
+#derive(@debug.Debug)
+pub struct BridgeGraph {
+  edges : Array[BridgeEdge]
+}
+pub fn BridgeGraph::add_edge(Self, String, AtomKind, AtomKind, cost? : Int32) -> Unit
+pub fn BridgeGraph::default_moi_graph() -> Self
+pub fn BridgeGraph::new() -> Self
+pub fn BridgeGraph::shortest_path(Self, AtomKind, Array[AtomKind]) -> Array[BridgeEdge]?
+
+#derive(@debug.Debug)
+pub struct BridgeStack {
+  entries : Array[DualMapEntry]
+}
+pub fn BridgeStack::map_duals(Self, Int32, ArrayView[Double]) -> Array[Double]
+pub fn BridgeStack::new() -> Self
+pub fn BridgeStack::push(Self, Int32, Int32, scale? : Double) -> Unit
+
+#derive(@debug.Debug)
+pub(all) struct CliqueTree {
+  n : Int32
+  cliques : Array[Array[Int32]]
+  edges : Array[(Int32, Int32, Array[Int32])]
+  max_clique_size : Int32
+}
+
 #derive(Eq, @debug.Debug)
 pub(all) enum Curvature {
   Constant
@@ -46,6 +115,45 @@ pub fn DcpExpr::check_minimize(Self) -> Unit raise @spec.Refused
 pub fn DcpExpr::curvature(Self) -> Curvature
 pub fn DcpExpr::is_dcp(Self) -> Bool
 pub fn DcpExpr::sign(Self) -> Sign
+
+#derive(Eq, @debug.Debug)
+pub(all) enum DgpExpr {
+  PosConst(Double)
+  PosVar(String)
+  Monomial(Double, Array[(String, Double)])
+  Posynomial(Array[DgpExpr])
+  Prod(DgpExpr, DgpExpr)
+  Pow(DgpExpr, Double)
+}
+pub fn DgpExpr::is_dgp(Self) -> Bool
+pub fn DgpExpr::lower_log_exp(Self, Map[String, Double]) -> Double raise @spec.Refused
+
+#derive(@debug.Debug)
+pub(all) struct Disjunct {
+  name : String
+  constraints : Array[(Array[(Int32, Double)], Double)]
+}
+
+#derive(@debug.Debug)
+pub(all) struct Disjunction {
+  name : String
+  disjuncts : Array[Disjunct]
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum DqcpKind {
+  Quasiconvex
+  Quasiconcave
+  Quasilinear
+  Unknown
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct DualMapEntry {
+  orig_constraint : Int32
+  bridged_constraint : Int32
+  scale : Double
+}
 
 #derive(Eq, @debug.Debug)
 pub(all) enum Sign {

@@ -7,6 +7,8 @@ import {
 }
 
 // Values
+pub fn das_dennis_points(Int32, Int32) -> Array[Array[Double]]
+
 pub fn dominates(ArrayView[Double], ArrayView[Double]) -> Bool
 
 pub fn pareto_front_indices(Array[Array[Double]]) -> Array[Int32]
@@ -15,9 +17,30 @@ pub fn solve_de((Array[Double]) -> Double, Array[Double], Array[Double], pop_siz
 
 pub fn solve_nsga2((Array[Double]) -> Array[Double], Array[Double], Array[Double], pop_size? : Int32, max_gen? : Int32, seed? : UInt64) -> Nsga2Result
 
+pub fn solve_nsga3((Array[Double]) -> Array[Double], Array[Double], Array[Double], n_obj? : Int32, divisions? : Int32, pop_size? : Int32, max_gen? : Int32, seed? : UInt64) -> Nsga2Result
+
 // Errors
 
 // Types and methods
+pub struct CmaEs {
+  dim : Int32
+  mut pop_size : Int32
+  mean : Array[Double]
+  cov : Array[Array[Double]]
+  b_mat : Array[Array[Double]]
+  d_vec : Array[Double]
+  p_sigma : Array[Double]
+  p_c : Array[Double]
+  mut sigma : Double
+  mut gen : Int32
+  cursor : Int32
+  mut best_x : Array[Double]
+  mut best_f : Double
+  seed : UInt64
+}
+pub fn CmaEs::minimize(Self, (Array[Double]) -> Double, max_gen? : Int32, tol? : Double, ipop_restarts? : Int32) -> @spec.SolveResult
+pub fn CmaEs::new(Array[Double], sigma? : Double, pop_size? : Int32, seed? : UInt64) -> Self
+
 #derive(@debug.Debug)
 pub(all) struct Nsga2Result {
   pareto_x : Array[Array[Double]]

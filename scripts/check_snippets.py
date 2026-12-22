@@ -67,7 +67,7 @@ def packages(module, src, deps):
     found = {}
     for pkg in sorted(src.rglob("moon.pkg")):
         rel = pkg.parent.relative_to(src).as_posix()
-        if rel.startswith("snippet_check") or "examples" in rel.split("/") or "internal" in rel.split("/"):
+        if rel.startswith("snippet_check") or "examples" in rel.split("/") or "internal" in rel.split("/") or "cmd" in rel.split("/"):
             continue
         path = module if rel == "." else f"{module}/{rel}"
         found.setdefault(path.rsplit("/", 1)[-1], path)

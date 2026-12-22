@@ -18,6 +18,34 @@ pub(all) suberror Refused {
 pub fn Refused::message(Self) -> String
 
 // Types and methods
+pub(all) struct Events {
+  on_iter : (Int32, Double, Double) -> Bool
+  on_incumbent : (Int32, Double, ArrayView[Double]) -> Unit
+}
+pub fn Events::none() -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Goal {
+  priority : Int32
+  weight : Double
+  lin_obj : Array[Double]
+}
+
+#derive(@debug.Debug)
+pub(all) struct Goals {
+  goals : Array[Goal]
+}
+pub fn Goals::add(Self, Int32, Double, Array[Double]) -> Unit
+pub fn Goals::new() -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) struct IndicatorConstraint {
+  name : String
+  ind_var : Int32
+  active_val : Bool
+  linear : LinearConstraint
+}
+
 #derive(Eq, @debug.Debug)
 pub(all) struct LinearConstraint {
   name : String
@@ -71,6 +99,13 @@ pub(all) enum OptStatus {
 }
 
 #derive(Eq, @debug.Debug)
+pub(all) struct Param {
+  id : Int32
+  name : String
+  value : Double
+}
+
+#derive(Eq, @debug.Debug)
 pub(all) enum ParamDomain {
   Float(lo~ : Double, hi~ : Double, log_scale~ : Bool)
   Int(lo~ : Int32, hi~ : Int32, log_scale~ : Bool)
@@ -87,11 +122,28 @@ pub(all) struct ParamSpec {
 pub fn ParamSpec::from_unit(Self, Double) -> Double
 pub fn ParamSpec::to_unit(Self, Double) -> Double
 
+#derive(@debug.Debug)
+pub(all) struct PsdConstraint {
+  name : String
+  dim : Int32
+  var_ids : Array[Int32]
+  coeffs : Array[Array[Double]]
+  rhs : Array[Double]
+}
+
 #derive(Eq, @debug.Debug)
 pub(all) struct QuadTerm {
   var_i : Int32
   var_j : Int32
   coeff : Double
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct RangeConstraint {
+  name : String
+  terms : Array[LinearTerm]
+  lhs : Double
+  rhs : Double
 }
 
 #derive(Eq, @debug.Debug)
@@ -146,6 +198,40 @@ pub(all) struct SolveResult {
   nodes : Int32
 }
 
+#derive(Eq, @debug.Debug)
+pub(all) struct SosConstraint {
+  name : String
+  kind : SosKind
+  vars : Array[Int32]
+  weights : Array[Double]
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum SosKind {
+  Sos1
+  Sos2
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum Termination {
+  Optimal
+  Infeasible
+  Unbounded
+  InfeasibleOrUnbounded
+  DualInfeasible
+  AlmostOptimal
+  IterLimit
+  NodeLimit
+  WorkLimit
+  TimeLimit
+  SolutionLimit
+  NumericalError
+  UserInterrupt
+  NotSolved
+}
+pub fn Termination::from_status(OptStatus) -> Self
+pub fn Termination::to_status(Self) -> OptStatus
+
 #derive(@debug.Debug)
 pub(all) struct Trial {
   id : Int32
@@ -183,6 +269,16 @@ pub(all) enum VarKind {
   Binary
 }
 
+#derive(Eq, @debug.Debug)
+pub(all) struct WorkBudget {
+  max_work : Double
+  max_iters : Int32
+  max_nodes : Int32
+  deterministic : Bool
+}
+pub fn WorkBudget::default() -> Self
+pub fn WorkBudget::exhausted(Self, Int32, Int32, Double) -> Bool
+
 // Type aliases
 
 // Traits
@@ -190,6 +286,13 @@ pub(open) trait AskTellOptimizer {
   fn ask(Self) -> Map[String, Double]
   fn tell(Self, Trial) -> Unit
   fn best_trial(Self) -> Trial?
+}
+
+pub(open) trait Evaluator {
+  fn eval_obj(Self, ArrayView[Double]) -> Double
+  fn eval_grad(Self, ArrayView[Double]) -> Array[Double]
+  fn eval_constraints(Self, ArrayView[Double]) -> Array[Double]
+  fn eval_jacobian(Self, ArrayView[Double]) -> Array[Array[Double]]
 }
 
 pub(open) trait MultiFidelityScheduler {

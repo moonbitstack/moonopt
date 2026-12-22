@@ -1,4 +1,5 @@
 import {
   "moonbitstack/moonopt/admm",
+  "moonbitstack/moonopt/kkt",
   "moonbitstack/moonopt/spec",
 }

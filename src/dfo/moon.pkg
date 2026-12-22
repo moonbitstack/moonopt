@@ -1,5 +1,4 @@
 import {
-  "moonbitlang/core/math",
+  "moonbitstack/moonopt/local",
   "moonbitstack/moonopt/spec",
-  "moonbitstack/moonrand/key",
 }

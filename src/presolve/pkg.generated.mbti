@@ -7,7 +7,11 @@ import {
 }
 
 // Values
+pub fn postsolve_full(PresolveResult, PresolveStack, ArrayView[Double]) -> Array[Double]
+
 pub fn postsolve_lp(PresolveResult, ArrayView[Double]) -> Array[Double]
+
+pub fn presolve_full(@spec.OptModel, tol? : Double) -> (PresolveResult, PresolveStack)
 
 pub fn presolve_lp(@spec.OptModel, tol? : Double) -> PresolveResult
 
@@ -17,6 +21,16 @@ pub fn ruiz_equilibrate(Array[Array[Double]], max_iter? : Int32, tol? : Double) 
 
 // Types and methods
 #derive(@debug.Debug)
+pub(all) enum PresolveAction {
+  FixVar(Int32, Double)
+  SingletonRowElim(Int32)
+  RedundantRow(Int32)
+  FreeColSubst(Int32, Array[(Int32, Double)], Double)
+  BoundTighten(Int32, Double, Double)
+  ProbeImplication(Int32, Double)
+}
+
+#derive(@debug.Debug)
 pub(all) struct PresolveResult {
   reduced_model : @spec.OptModel
   fixed_vars : Map[Int32, Double]
@@ -24,6 +38,13 @@ pub(all) struct PresolveResult {
   n_eliminated_vars : Int32
   n_eliminated_rows : Int32
 }
+
+#derive(@debug.Debug)
+pub struct PresolveStack {
+  actions : Array[PresolveAction]
+  orig_n : Int32
+}
+pub fn PresolveStack::new(Int32) -> Self
 
 #derive(Eq, @debug.Debug)
 pub(all) struct RuizScaling {

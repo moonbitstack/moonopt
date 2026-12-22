@@ -9,13 +9,23 @@ import {
 // Values
 pub fn check_int_lin_sat(Array[(String, Int32, Int32)], Array[(Array[(String, Int32)], @spec.RelOp, Int32)]) -> Result[Bool, String]
 
+pub fn check_lcg_int_lin(Array[Int32], Array[Int32], Array[(Array[(Int32, Int32)], Int32)]) -> Bool
+
 pub fn solve_all_different(Array[Array[Int32]]) -> Array[Int32]?
+
+pub fn solve_circuit(Array[Array[Int32]]) -> Array[Int32]?
 
 pub fn solve_cp_smt(StringView) -> Result[Array[String], String]
 
 pub fn solve_cumulative(Array[IntervalTask], Int32) -> Array[Int32]?
 
+pub fn solve_element(Array[Int32], Array[Int32], Array[Int32]) -> (Int32, Int32)?
+
+pub fn solve_lns(Array[Int32], Array[Array[Int32]], (Array[Int32]) -> Bool, (Array[Int32]) -> Int32, max_iter? : Int32, window? : Int32, seed? : UInt64) -> Array[Int32]
+
 pub fn solve_no_overlap(Array[IntervalTask]) -> Array[Int32]?
+
+pub fn solve_table(Array[Array[Int32]], Array[Array[Int32]]) -> Array[Int32]?
 
 // Errors
 

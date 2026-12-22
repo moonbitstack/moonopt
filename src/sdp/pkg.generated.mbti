@@ -11,9 +11,19 @@ pub fn solve_sdp_als(SdpProblem, rho? : Double, max_iter? : Int32, tol? : Double
 
 pub fn solve_sdp_lrs(SdpProblem, rank? : Int32, max_iter? : Int32, tol? : Double) -> SdpResult
 
+pub fn solve_sdp_pd(SdpProblem, direction? : SdpDirection, max_iter? : Int32, tol? : Double) -> SdpResult
+
+pub fn solve_sdp_sd(SdpProblem, max_iter? : Int32, tol? : Double) -> SdpResult
+
 // Errors
 
 // Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) enum SdpDirection {
+  Hkm
+  Nt
+}
+
 #derive(@debug.Debug)
 pub(all) struct SdpProblem {
   n : Int32

@@ -1,0 +1,48 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonopt/stoch"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitstack/moonopt/spec",
+}
+
+// Values
+pub fn solve_extensive_form(TwoStageProblem, tol? : Double) -> StochResult
+
+pub fn solve_l_shaped(TwoStageProblem, max_iter? : Int32, tol? : Double) -> StochResult
+
+// Errors
+
+// Types and methods
+#derive(@debug.Debug)
+pub(all) struct Scenario {
+  prob : Double
+  q : Array[Double]
+  t_mat : Array[Array[Double]]
+  w_mat : Array[Array[Double]]
+  h : Array[Double]
+}
+
+#derive(@debug.Debug)
+pub(all) struct StochResult {
+  status : @spec.OptStatus
+  objective : Double
+  x : Array[Double]
+  y : Array[Array[Double]]
+  cuts : Int32
+  iterations : Int32
+}
+
+#derive(@debug.Debug)
+pub(all) struct TwoStageProblem {
+  c : Array[Double]
+  a : Array[Array[Double]]
+  b : Array[Double]
+  x_lb : Array[Double]
+  x_ub : Array[Double]
+  scenarios : Array[Scenario]
+}
+
+// Type aliases
+
+// Traits

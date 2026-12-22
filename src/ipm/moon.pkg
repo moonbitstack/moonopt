@@ -1,4 +1,7 @@
 import {
   "moonbitstack/moonopt/kkt",
   "moonbitstack/moonopt/spec",
+  "moonbitstack/moonopt/cone",
+  "moonbitstack/moonopt/simplex",
+  "moonbitlang/core/math",
 }

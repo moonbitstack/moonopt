@@ -1,0 +1,68 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonopt/search"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitstack/moonsmt/ir",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct BoundAtom {
+  sat_var : Int32
+  var_id : Int32
+  bound : Int32
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct BoundChange {
+  var_id : Int32
+  is_lower : Bool
+  old_val : Int32
+  new_val : Int32
+  reason_lit : Int32
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct IntLinConstraint {
+  terms : Array[(Int32, Int32)]
+  rhs : Int32
+}
+
+pub struct LcgPropagator {
+  trail : Trail
+  constraints : Array[IntLinConstraint]
+  atoms : Map[Int32, BoundAtom]
+  assigned : Array[Int32]
+  assigned_marks : Array[Int32]
+}
+pub fn LcgPropagator::add_linear_le(Self, Array[(Int32, Int32)], Int32) -> Unit
+pub fn LcgPropagator::new(Array[Int32], Array[Int32]) -> Self
+pub fn LcgPropagator::propagate_linear(Self) -> Array[Int32]?
+pub fn LcgPropagator::register_ge_atom(Self, Int32, Int32, Int32) -> Unit
+pub impl @ir.TheoryPropagator for LcgPropagator
+
+pub struct Trail {
+  lbs : Array[Int32]
+  ubs : Array[Int32]
+  entries : Array[BoundChange]
+  levels : Array[Int32]
+}
+pub fn Trail::is_fixed(Self, Int32) -> Bool
+pub fn Trail::lb(Self, Int32) -> Int32
+pub fn Trail::level(Self) -> Int32
+pub fn Trail::new(Array[Int32], Array[Int32]) -> Self
+pub fn Trail::num_vars(Self) -> Int32
+pub fn Trail::pop_to(Self, Int32) -> Unit
+pub fn Trail::push_level(Self) -> Unit
+pub fn Trail::tighten_lb(Self, Int32, Int32, reason_lit? : Int32) -> Bool
+pub fn Trail::tighten_ub(Self, Int32, Int32, reason_lit? : Int32) -> Bool
+pub fn Trail::ub(Self, Int32) -> Int32
+
+// Type aliases
+
+// Traits

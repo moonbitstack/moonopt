@@ -6,7 +6,15 @@ import {
 }
 
 // Values
+pub fn solve_bobyqa((Array[Double]) -> Double, Array[Double], Array[Double], Array[Double], rhobeg? : Double, max_iter? : Int32, tol? : Double) -> @spec.SolveResult
+
+pub fn solve_cobyla((Array[Double]) -> Double, Array[(Array[Double]) -> Double], Array[Double], rhobeg? : Double, max_iter? : Int32, tol? : Double) -> @spec.SolveResult
+
+pub fn solve_direct((Array[Double]) -> Double, Array[Double], Array[Double], max_evals? : Int32) -> @spec.SolveResult
+
 pub fn solve_nelder_mead((Array[Double]) -> Double, Array[Double], step? : Double, max_iter? : Int32, tol? : Double) -> @spec.SolveResult
+
+pub fn solve_powell((Array[Double]) -> Double, Array[Double], step? : Double, max_iter? : Int32, tol? : Double) -> @spec.SolveResult
 
 pub fn solve_simulated_annealing((Array[Double]) -> Double, Array[Double], Array[Double], max_iter? : Int32, t_init? : Double, seed? : UInt64) -> @spec.SolveResult
 

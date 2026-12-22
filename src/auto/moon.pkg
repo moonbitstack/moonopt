@@ -2,8 +2,10 @@ import {
   "moonbitstack/moonopt/detect",
   "moonbitstack/moonopt/ipm",
   "moonbitstack/moonopt/mip",
+  "moonbitstack/moonopt/pdhg",
   "moonbitstack/moonopt/presolve",
   "moonbitstack/moonopt/simplex",
   "moonbitstack/moonopt/spec",
+  "moonbitstack/moonopt/tune",
   "moonbitstack/moonopt/verify",
 }

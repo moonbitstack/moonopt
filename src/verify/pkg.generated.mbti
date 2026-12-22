@@ -11,6 +11,10 @@ pub fn compute_conflict(@spec.OptModel, tol? : Double) -> IisReport
 
 pub fn feas_relax(@spec.OptModel, tol? : Double) -> FeasRelaxReport
 
+pub fn feas_relax_mode(@spec.OptModel, mode? : FeasRelaxMode, tol? : Double) -> FeasRelaxReport
+
+pub fn verify_and_escalate(@spec.OptModel, Array[Double], tol? : Double) -> EscalationReport
+
 pub fn verify_solution(@spec.OptModel, Array[Double], tol? : Double) -> VerifyReport
 
 pub fn verify_solution_dd128(@spec.OptModel, Array[Double], tol? : Double) -> VerifyReport
@@ -18,6 +22,20 @@ pub fn verify_solution_dd128(@spec.OptModel, Array[Double], tol? : Double) -> Ve
 // Errors
 
 // Types and methods
+#derive(@debug.Debug)
+pub(all) struct EscalationReport {
+  x : Array[Double]
+  report : VerifyReport
+  focus : @spec.NumericFocus
+  escalated : Bool
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum FeasRelaxMode {
+  MinL1
+  MinCard
+}
+
 #derive(@debug.Debug)
 pub(all) struct FeasRelaxReport {
   min_violation : Double

@@ -2,10 +2,13 @@
 package "moonbitstack/moonopt/qp"
 
 import {
+  "moonbitlang/core/debug",
   "moonbitstack/moonopt/spec",
 }
 
 // Values
+pub fn solve_qp_daqp(Array[Array[Double]], Array[Double], Array[Array[Double]], Array[Double], Array[Double], warm_active? : Array[Int32], max_iter? : Int32, tol? : Double) -> DaqpResult
+
 pub fn solve_qp_ineq(Array[Array[Double]], Array[Double], Array[Array[Double]], Array[Double], max_iter? : Int32, tol? : Double) -> @spec.SolveResult
 
 pub fn solve_qp_prox(Array[Array[Double]], Array[Double], Array[Array[Double]], Array[Double], Array[Double], rho? : Double, max_iter? : Int32, tol? : Double, warm_x? : Array[Double]) -> @spec.SolveResult
@@ -13,6 +16,14 @@ pub fn solve_qp_prox(Array[Array[Double]], Array[Double], Array[Array[Double]], 
 // Errors
 
 // Types and methods
+#derive(@debug.Debug)
+pub(all) struct DaqpResult {
+  status : @spec.OptStatus
+  objective : Double
+  x : Array[Double]
+  active_set : Array[Int32]
+  iterations : Int32
+}
 
 // Type aliases
 

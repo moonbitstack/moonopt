@@ -221,3 +221,191 @@ pub fn OptModel::eval_obj(self : OptModel, x : Array[Double]) -> Double {
   }
   val
 }
+
+///|
+/// Rich fourteen-state solver termination status aligned with mathematical programming standards.
+#derive(Eq, Debug)
+pub(all) enum Termination {
+  Optimal
+  Infeasible
+  Unbounded
+  InfeasibleOrUnbounded
+  DualInfeasible
+  AlmostOptimal
+  IterLimit
+  NodeLimit
+  WorkLimit
+  TimeLimit
+  SolutionLimit
+  NumericalError
+  UserInterrupt
+  NotSolved
+}
+
+///|
+/// Convert a legacy six-state `OptStatus` into its `Termination` counterpart.
+pub fn Termination::from_status(st : OptStatus) -> Termination {
+  match st {
+    OptStatus::Optimal => Optimal
+    OptStatus::Infeasible => Infeasible
+    OptStatus::Unbounded => Unbounded
+    OptStatus::MaxIter => IterLimit
+    OptStatus::TimeLimit => TimeLimit
+    OptStatus::Numerical => NumericalError
+  }
+}
+
+///|
+/// Project a `Termination` status back onto the compact `OptStatus` enum.
+pub fn Termination::to_status(self : Termination) -> OptStatus {
+  match self {
+    Optimal | AlmostOptimal | SolutionLimit => OptStatus::Optimal
+    Infeasible | InfeasibleOrUnbounded => OptStatus::Infeasible
+    Unbounded | DualInfeasible => OptStatus::Unbounded
+    IterLimit | NodeLimit | WorkLimit | UserInterrupt | NotSolved =>
+      OptStatus::MaxIter
+    TimeLimit => OptStatus::TimeLimit
+    NumericalError => OptStatus::Numerical
+  }
+}
+
+///|
+/// Deterministic solver effort budget replacing wall-clock timeouts for reproducible runs.
+#derive(Eq, Debug)
+pub(all) struct WorkBudget {
+  max_work : Double
+  max_iters : Int32
+  max_nodes : Int32
+  deterministic : Bool
+}
+
+///|
+/// Construct the default deterministic work budget.
+pub fn WorkBudget::default() -> WorkBudget {
+  { max_work: 1.0e7, max_iters: 2000, max_nodes: 2000, deterministic: true, }
+}
+
+///|
+/// Return whether `iters`, `nodes`, or `work` has exhausted this budget.
+pub fn WorkBudget::exhausted(
+  self : WorkBudget,
+  iters : Int32,
+  nodes : Int32,
+  work : Double,
+) -> Bool {
+  iters >= self.max_iters || nodes >= self.max_nodes || work >= self.max_work
+}
+
+///|
+/// Named symbolic parameter enabling sensitivity differentiation and model updates.
+#derive(Eq, Debug)
+pub(all) struct Param {
+  id : Int32
+  name : String
+  value : Double
+}
+
+///|
+/// One weighted/lexicographic objective layer in a multi-objective specification.
+#derive(Eq, Debug)
+pub(all) struct Goal {
+  priority : Int32
+  weight : Double
+  lin_obj : Array[Double]
+}
+
+///|
+/// Container for multi-objective hierarchical and weighted goals.
+#derive(Debug)
+pub(all) struct Goals {
+  goals : Array[Goal]
+}
+
+///|
+/// Create an empty multi-objective `Goals` list.
+pub fn Goals::new() -> Goals {
+  { goals: [], }
+}
+
+///|
+/// Append a goal sorted by descending `priority`.
+pub fn Goals::add(
+  self : Goals,
+  priority : Int32,
+  weight : Double,
+  lin_obj : Array[Double],
+) -> Unit {
+  self.goals.push({ priority, weight, lin_obj, })
+  self.goals.sort_by(fn(a, b) { b.priority - a.priority })
+}
+
+///|
+/// Special Ordered Set constraint kind (`SOS1`: at most one nonzero; `SOS2`: at most two adjacent nonzeros).
+#derive(Eq, Debug)
+pub(all) enum SosKind {
+  Sos1
+  Sos2
+}
+
+///|
+/// Special Ordered Set constraint over weighted variable references.
+#derive(Eq, Debug)
+pub(all) struct SosConstraint {
+  name : String
+  kind : SosKind
+  vars : Array[Int32]
+  weights : Array[Double]
+}
+
+///|
+/// Indicator constraint: when binary `ind_var == active_val`, enforce `linear`.
+#derive(Eq, Debug)
+pub(all) struct IndicatorConstraint {
+  name : String
+  ind_var : Int32
+  active_val : Bool
+  linear : LinearConstraint
+}
+
+///|
+/// Two-sided ranged linear constraint `lhs <= sum(coeff * x_j) <= rhs`.
+#derive(Eq, Debug)
+pub(all) struct RangeConstraint {
+  name : String
+  terms : Array[LinearTerm]
+  lhs : Double
+  rhs : Double
+}
+
+///|
+/// Symmetric positive semidefinite linear matrix inequality constraint `sum x_k A_k - B >= 0`.
+#derive(Debug)
+pub(all) struct PsdConstraint {
+  name : String
+  dim : Int32
+  var_ids : Array[Int32]
+  coeffs : Array[Array[Double]]
+  rhs : Array[Double]
+}
+
+///|
+/// Lifecycle progress callback bundle invoked during long solves.
+pub(all) struct Events {
+  on_iter : (Int32, Double, Double) -> Bool
+  on_incumbent : (Int32, Double, ArrayView[Double]) -> Unit
+}
+
+///|
+/// Construct a no-op `Events` callback bundle that never interrupts.
+pub fn Events::none() -> Events {
+  { on_iter: fn(_, _, _) { true }, on_incumbent: fn(_, _, _) { () }, }
+}
+
+///|
+/// Open nonlinear oracle contract separating objective/constraint evaluation from solvers.
+pub(open) trait Evaluator {
+  fn eval_obj(Self, ArrayView[Double]) -> Double
+  fn eval_grad(Self, ArrayView[Double]) -> Array[Double]
+  fn eval_constraints(Self, ArrayView[Double]) -> Array[Double]
+  fn eval_jacobian(Self, ArrayView[Double]) -> Array[Array[Double]]
+}

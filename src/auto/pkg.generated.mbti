@@ -3,11 +3,14 @@ package "moonbitstack/moonopt/auto"
 
 import {
   "moonbitstack/moonopt/spec",
+  "moonbitstack/moonopt/tune",
   "moonbitstack/moonopt/verify",
 }
 
 // Values
 pub fn solve_auto(@spec.OptModel, options? : @spec.SolveOptions) -> (@spec.SolveResult, @verify.VerifyReport)
+
+pub fn solve_portfolio(@spec.OptModel, options? : @spec.SolveOptions, selector? : &@tune.Selector, deterministic? : Bool) -> (@spec.SolveResult, @verify.VerifyReport)
 
 // Errors
 

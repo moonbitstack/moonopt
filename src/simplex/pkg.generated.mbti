@@ -2,15 +2,90 @@
 package "moonbitstack/moonopt/simplex"
 
 import {
+  "moonbitlang/core/debug",
+  "moonbitstack/moonnum",
   "moonbitstack/moonopt/spec",
 }
 
 // Values
+pub fn harris_ratio_test(ArrayView[Double], ArrayView[Double], eps? : Double, tol? : Double) -> Int32
+
+pub fn lp_ranging(@spec.OptModel, tol? : Double) -> Array[SensitivityRange]
+
 pub fn solve_lp(@spec.OptModel, max_iter? : Int32, tol? : Double) -> @spec.SolveResult
+
+pub fn solve_lp_exact(@spec.OptModel, max_iter? : Int32) -> ExactSolveResult
+
+pub fn solve_lp_pricing(@spec.OptModel, pricing? : PricingRule, max_iter? : Int32, tol? : Double) -> @spec.SolveResult
+
+pub fn solve_lp_sifting(@spec.OptModel, batch_size? : Int32, max_iter? : Int32, tol? : Double) -> @spec.SolveResult
+
+pub fn solve_min_cost_flow(NetworkProblem) -> NetworkResult
 
 // Errors
 
 // Types and methods
+#derive(@debug.Debug)
+pub(all) struct EtaFactor {
+  pivot_row : Int32
+  pivot_val : Double
+  entries : Array[(Int32, Double)]
+}
+
+pub(all) struct ExactSolveResult {
+  status : @spec.OptStatus
+  objective : @moonnum.Fraction
+  x : Array[@moonnum.Fraction]
+  x_f64 : Array[Double]
+  iterations : Int32
+}
+
+#derive(@debug.Debug)
+pub struct ForrestTomlinBasis {
+  dim : Int32
+  etas : Array[EtaFactor]
+}
+pub fn ForrestTomlinBasis::btran(Self, ArrayView[Double]) -> Array[Double]
+pub fn ForrestTomlinBasis::ftran(Self, ArrayView[Double]) -> Array[Double]
+pub fn ForrestTomlinBasis::new(Int32) -> Self
+pub fn ForrestTomlinBasis::update(Self, Int32, ArrayView[Double]) -> Unit
+
+#derive(Eq, @debug.Debug)
+pub(all) struct NetworkArc {
+  from : Int32
+  to : Int32
+  cap : Double
+  cost : Double
+}
+
+#derive(@debug.Debug)
+pub(all) struct NetworkProblem {
+  num_nodes : Int32
+  supply : Array[Double]
+  arcs : Array[NetworkArc]
+}
+
+#derive(@debug.Debug)
+pub(all) struct NetworkResult {
+  status : @spec.OptStatus
+  cost : Double
+  flows : Array[Double]
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum PricingRule {
+  Dantzig
+  Devex
+  SteepestEdge
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct SensitivityRange {
+  var_id : Int32
+  current : Double
+  allow_decrease : Double
+  allow_increase : Double
+}
 
 // Type aliases
 

@@ -42,19 +42,27 @@
 | `verify` | `verify_solution`, `verify_solution_dd128`, deletion-filter IIS (`compute_conflict`), and minimum-L1 `feas_relax`. |
 | `simplex` | `solve_lp` revised two-phase simplex with explicit inequalities, equalities and free variables. |
 | `ipm` | Primal-dual interior-point solver (`solve_lp_ipm`, `solve_qp_ipm` with `Mehrotra`/`Gondzio`/`Newton`). |
-| `pdhg` | `solve_pdhg` first-order Chambolle-Pock primal-dual hybrid gradient on box-constrained LPs. |
-| `admm` | `solve_qp_admm` OSQP-style operator splitting convex QP solver with warm start. |
-| `qp` | `solve_qp_prox` and `solve_qp_ineq` proximal augmented-Lagrangian dense QP solvers for MPC. |
-| `sdp` | `solve_sdp_als` (ADMM PSD projection) and `solve_sdp_lrs` (Burer-Monteiro low-rank factorization). |
-| `mip` | `solve_mip`, `solve_mip_pool` (no-good exclusion pool), and `solve_minlp_oa` outer-approximation MINLP driver. |
-| `nlp` | `solve_bfgs`, `solve_lbfgs_b`, `solve_constrained_al` (equality/inequality AL), `solve_lm` (Levenberg-Marquardt), and `solve_symbolic_nlp`. |
-| `cp` | `check_int_lin_sat`, `solve_cp_smt`, and global `solve_all_different`, `solve_no_overlap`, and `solve_cumulative` scheduling constraints. |
+| `pdhg` | `solve_pdhg` and restarted Halpern `solve_pdhg_restarted` with Ruiz equilibration on box-constrained LPs. |
+| `drivers/wgpu` | Optional isolated WebGPU five-stage PDHG kernel pipeline backed by `moontile` (zero GPU deps in core). |
+| `admm` | `solve_qp_admm` and adaptive-`rho` `solve_qp_admm_adaptive` OSQP-style convex QP solvers with sparse KKT reuse. |
+| `qp` | `solve_qp_prox`, `solve_qp_ineq`, and warm-started dual active-set `solve_qp_daqp` dense QP solvers for MPC. |
+| `sdp` | `solve_sdp_als`, `solve_sdp_lrs`, primal-dual `solve_sdp_pd` (HKM/NT), and dual-scaling `solve_sdp_sd`. |
+| `search` | Rollbackable integer-interval `Trail` and `LcgPropagator` implementing `moonsmt/ir.TheoryPropagator`. |
+| `mip` | `solve_mip`, `solve_mip_pool`, `solve_minlp_oa`, five cut families (`gomory`/`mir`/`cover`/`clique`/`flow_cover`), `PseudocostTable`, `no_rel_dive`, `feasibility_pump`, `rins_search`, `solve_benders`, `solve_logic_benders`, and `solve_dantzig_wolfe`. |
+| `nlp` | `solve_bfgs`, `solve_lbfgs_b`, `solve_constrained_al`, `solve_lm`, `solve_symbolic_nlp`, filter line-search IPM (`solve_nlp_filter_ipm`), and `solve_nlp_sqp`. |
+| `cp` | `check_int_lin_sat`, `check_lcg_int_lin`, `solve_cp_smt`, `solve_lns`, and global `solve_all_different`, `solve_no_overlap`, `solve_cumulative`, `solve_circuit`, `solve_element`, and `solve_table`. |
+| `minlp` | Deterministic global nonconvex bilinear MINLP (`mccormick_relax`, `BilinearProblem`, `solve_global_minlp`) with `@moonnum/iv` spatial branch-and-bound. |
+| `stoch` | Two-stage stochastic LP via `solve_extensive_form` and L-shaped Benders `solve_l_shaped`. |
 | `diff` | Implicit KKT sensitivity differentiation (`qp_kkt_jvp` and `qp_kkt_vjp`) for differentiable QP layers. |
-| `bo` | `GpKernel` algebra, `Surrogate`, `ExactGp`, `GpEiOptimizer` (`ConstrainedEI`), `TpeOptimizer`, `ParegoOptimizer`, `RgpeOptimizer`, `CfoOptimizer`, `AshaScheduler`, `fanova_importance`, and `solve_pso`. |
-| `evo` | `SepCmaEs` (Ask-Tell), `solve_de`, `dominates`, `pareto_front_indices`, and multi-objective `solve_nsga2`. |
-| `dfo` | `solve_nelder_mead` simplex and `solve_simulated_annealing` black-box minimizers. |
-| `io` | `read_lp` / `write_lp` LP format round-trip and `read_prm` parameter parser. |
-| `auto` | `solve_auto` combining detection, LP presolve/postsolve, routing, and `DD128` verification. |
+| `bo` | `GpKernel` algebra, `Surrogate`, `ExactGp`, `GpEiOptimizer`, `ConstrainedEiOptimizer`, `hypervolume_2d`, `QehviOptimizer`, `TpeOptimizer`, `MotpeOptimizer`, `ParegoOptimizer`, `RgpeOptimizer`, `CfoOptimizer`, `AshaScheduler`, `fanova_importance`, and `solve_pso` delegate. |
+| `evo` | `SepCmaEs`, full-covariance `CmaEs` (IPOP restarts), `solve_de`, `dominates`, `pareto_front_indices`, `solve_nsga2`, `das_dennis_points`, and `solve_nsga3`. |
+| `swarm` | `solve_pso`, Ask-Tell `PsoOptimizer`, `solve_aco`, `solve_abc`, and `solve_gwo`. |
+| `local` | `solve_simulated_annealing`, Ask-Tell `SimulatedAnnealing`, `solve_tabu`, and `solve_vns`. |
+| `dfo` | `solve_nelder_mead`, `solve_powell`, `solve_cobyla`, `solve_bobyqa`, `solve_direct`, and `solve_simulated_annealing` delegate. |
+| `io` | `read_lp` / `write_lp`, `read_mps` / `write_mps` (QPS), `read_mps_gz` / `write_mps_gz`, `write_cbf`, `write_sdpa`, `write_flatzinc`, `read_sol` / `write_sol`, `read_bas` / `write_bas`, and `read_prm`. |
+| `tune` | Open `Selector` trait and rule-based `FingerprintSelector`. |
+| `auto` | `solve_auto` and `solve_portfolio` combining structural detection, presolve, routing, and `DD128`/exact verification escalation. |
+| `cmd/opt` · `cmd/moonopt` | DSL code generator (`cmd/opt`) and standalone CLI solver (`cmd/moonopt`). |
 | `laws` | Formal invariant obligations for `moon prove`: bounds, duality gap, branch coverage, complementarity, step clamping, ASHA rungs, Ruiz bounds, Big-M ReLU, and WorkBudget. |
 
 ## Quick start

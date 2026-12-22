@@ -1,0 +1,8 @@
+import {
+  "moonbitstack/moonopt" @lib,
+  "moonbitstack/moonopt/spec",
+  "moonbitstack/moonopt/form",
+  "moonbitstack/moonopt/verify",
+}
+
+pkgtype(kind: "executable")

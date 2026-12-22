@@ -9,6 +9,8 @@ import {
 // Values
 pub fn fanova_importance(Array[@spec.Trial], Array[String], n_bins? : Int32) -> Map[String, Double]
 
+pub fn hypervolume_2d(Array[(Double, Double)], (Double, Double)) -> Double
+
 pub fn solve_pso((Array[Double]) -> Double, Array[Double], Array[Double], n_particles? : Int32, max_iter? : Int32, seed? : UInt64) -> @spec.SolveResult
 
 // Errors
@@ -34,6 +36,13 @@ pub struct CfoOptimizer {
 }
 pub fn CfoOptimizer::new(@spec.SearchSpace, initial_step? : Double, seed? : UInt64) -> Self
 pub impl @spec.AskTellOptimizer for CfoOptimizer
+
+pub struct ConstrainedEiOptimizer {
+  inner : GpEiOptimizer
+  feas_weight : Double
+}
+pub fn ConstrainedEiOptimizer::new(@spec.SearchSpace, n_startup? : Int32, n_candidates? : Int32, xi? : Double, feas_weight? : Double, seed? : UInt64) -> Self
+pub impl @spec.AskTellOptimizer for ConstrainedEiOptimizer
 
 pub struct CustomKernel {
   eval_fn : (ArrayView[Double], ArrayView[Double]) -> Double
@@ -82,6 +91,18 @@ pub(all) struct Matern52Kernel {
 pub fn Matern52Kernel::new(length_scale? : Double, variance? : Double) -> Self
 pub impl GpKernel for Matern52Kernel
 
+pub struct MotpeOptimizer {
+  space : @spec.SearchSpace
+  gamma : Double
+  n_startup : Int32
+  n_candidates : Int32
+  seed : UInt64
+  trials : Array[@spec.Trial]
+  mut ask_count : Int32
+}
+pub fn MotpeOptimizer::new(@spec.SearchSpace, gamma? : Double, n_startup? : Int32, n_candidates? : Int32, seed? : UInt64) -> Self
+pub impl @spec.AskTellOptimizer for MotpeOptimizer
+
 pub struct ParegoOptimizer {
   inner : GpEiOptimizer
   n_objectives : Int32
@@ -106,6 +127,18 @@ pub struct ProdKernel {
 }
 pub fn ProdKernel::new(&GpKernel, &GpKernel) -> Self
 pub impl GpKernel for ProdKernel
+
+pub struct QehviOptimizer {
+  space : @spec.SearchSpace
+  ref_pt : (Double, Double)
+  n_startup : Int32
+  n_candidates : Int32
+  seed : UInt64
+  trials : Array[@spec.Trial]
+  mut ask_count : Int32
+}
+pub fn QehviOptimizer::new(@spec.SearchSpace, ref_pt? : (Double, Double), n_startup? : Int32, n_candidates? : Int32, seed? : UInt64) -> Self
+pub impl @spec.AskTellOptimizer for QehviOptimizer
 
 #derive(Eq, @debug.Debug)
 pub(all) struct RationalQuadraticKernel {

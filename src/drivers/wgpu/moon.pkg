@@ -1,0 +1,7 @@
+import {
+  "moonbitstack/moonopt/spec",
+  "moonbitstack/moonopt/pdhg",
+  "moonbitstack/moontile/kernel",
+  "moonbitstack/moontile/wgpu" @tilewgpu,
+  "moonbitstack/moontile/sim",
+}

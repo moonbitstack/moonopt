@@ -7,6 +7,16 @@ import {
 }
 
 // Values
+pub fn compute_start_point(StartPointKind, Int32, ArrayView[Double], Double, warm_s? : Array[Double], warm_z? : Array[Double]) -> (Array[Double], Array[Double])
+
+pub fn crossover_to_basis(@spec.OptModel, ArrayView[Double], tol? : Double) -> @spec.SolveResult
+
+pub fn diagnose_stall(Double, Double, Double, Double, Double, Double) -> StallKind
+
+pub fn gondzio_correct_target(ArrayView[Double], ArrayView[Double], ArrayView[Double], ArrayView[Double], Double, beta_min? : Double, beta_max? : Double) -> Array[Double]
+
+pub fn solve_conic_ipm(ConicProblem, max_iter? : Int32, tol? : Double) -> ConicResult
+
 pub fn solve_lp_ipm(@spec.OptModel, direction? : DirectionKind, max_iter? : Int32, tol? : Double) -> @spec.SolveResult
 
 pub fn solve_qp_ipm(@spec.OptModel, direction? : DirectionKind, max_iter? : Int32, tol? : Double) -> @spec.SolveResult
@@ -15,10 +25,68 @@ pub fn solve_qp_ipm(@spec.OptModel, direction? : DirectionKind, max_iter? : Int3
 
 // Types and methods
 #derive(Eq, @debug.Debug)
+pub(all) enum ConicBlock {
+  Zero(Int32)
+  NonNeg(Int32)
+  Soc(Int32)
+  Exp
+}
+
+#derive(@debug.Debug)
+pub(all) struct ConicProblem {
+  c : Array[Double]
+  a : Array[Array[Double]]
+  b : Array[Double]
+  cones : Array[ConicBlock]
+}
+
+#derive(@debug.Debug)
+pub(all) struct ConicResult {
+  status : @spec.OptStatus
+  objective : Double
+  x : Array[Double]
+  s : Array[Double]
+  z : Array[Double]
+  duality_gap : Double
+  iterations : Int32
+  stall : StallKind
+}
+
+#derive(Eq, @debug.Debug)
 pub(all) enum DirectionKind {
   Mehrotra
   Gondzio
   Newton
+}
+
+#derive(@debug.Debug)
+pub(all) struct GondzioConfig {
+  beta_min : Double
+  beta_max : Double
+  max_corrections : Int32
+}
+pub fn GondzioConfig::default() -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) enum StallKind {
+  Healthy
+  TinyStep
+  ComplementarityStall
+  PrimalInfeasSuspect
+  DualInfeasSuspect
+  NumericalBreakdown
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum StartPointKind {
+  Unit
+  LeastSquares
+  MehrotraInit
+  ScaledShift
+  PrimalCenter
+  DualCenter
+  WarmStart
+  CentralPath
 }
 
 // Type aliases

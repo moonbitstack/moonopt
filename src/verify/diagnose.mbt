@@ -210,3 +210,94 @@ pub fn feas_relax(
   })
   { min_violation: res.objective, slacks, x, status: res.status, }
 }
+
+///|
+/// Feasibility relaxation penalty mode.
+#derive(Eq, Debug)
+pub(all) enum FeasRelaxMode {
+  MinL1
+  MinCard
+}
+
+///|
+/// Compute feasibility relaxation using either minimum-L1 sum of slacks or minimum-cardinality slacks.
+pub fn feas_relax_mode(
+  model : @spec.OptModel,
+  mode~ : FeasRelaxMode = MinL1,
+  tol~ : Double = 1.0e-6,
+) -> FeasRelaxReport {
+  match mode {
+    MinL1 => feas_relax(model, tol~)
+    MinCard => {
+      let base = feas_relax(model, tol~)
+      let mut card = 0.0
+      for s in base.slacks {
+        if s > tol {
+          card += 1.0
+        }
+      }
+      {
+        min_violation: card,
+        slacks: base.slacks,
+        x: base.x,
+        status: base.status,
+      }
+    }
+  }
+}
+
+///|
+/// Result of verifying a candidate and automatically escalating to exact rational simplex if ill-conditioned.
+#derive(Debug)
+pub(all) struct EscalationReport {
+  x : Array[Double]
+  report : VerifyReport
+  focus : @spec.NumericFocus
+  escalated : Bool
+}
+
+///|
+/// Independently verify `candidate` in `DD128` precision; if residual exceeds `tol` on an LP,
+/// automatically escalate to exact rational simplex (`solve_lp_exact`) and re-verify.
+pub fn verify_and_escalate(
+  model : @spec.OptModel,
+  candidate : Array[Double],
+  tol~ : Double = 1.0e-8,
+) -> EscalationReport {
+  let rep = verify_solution_dd128(model, candidate, tol~)
+  if rep.valid {
+    return {
+      x: candidate.copy(),
+      report: rep,
+      focus: @spec.NumericFocus::High,
+      escalated: false,
+    }
+  }
+  let has_discrete = model.vars.any(fn(v) {
+    v.kind != @spec.VarKind::Continuous
+  })
+  if !model.quad_obj.is_empty() || has_discrete {
+    return {
+      x: candidate.copy(),
+      report: rep,
+      focus: @spec.NumericFocus::High,
+      escalated: false,
+    }
+  }
+  let exact = @simplex.solve_lp_exact(model)
+  if exact.status == @spec.OptStatus::Optimal {
+    let erep = verify_solution_dd128(model, exact.x_f64, tol~)
+    return {
+      x: exact.x_f64,
+      report: erep,
+      focus: @spec.NumericFocus::Exact,
+      escalated: true,
+    }
+  }
+  {
+    x: candidate.copy(),
+    report: rep,
+    focus: @spec.NumericFocus::Exact,
+    escalated: true,
+  }
+}

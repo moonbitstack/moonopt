@@ -1,4 +1,6 @@
 import {
+  "moonbitstack/moonopt/search",
   "moonbitstack/moonopt/spec",
   "moonbitstack/moonsmt",
+  "moonbitstack/moonsmt/sat",
 }

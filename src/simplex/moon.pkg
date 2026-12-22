@@ -1,3 +1,4 @@
 import {
   "moonbitstack/moonopt/spec",
+  "moonbitstack/moonnum",
 }

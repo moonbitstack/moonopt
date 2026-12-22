@@ -2,10 +2,37 @@
 package "moonbitstack/moonopt/mip"
 
 import {
+  "moonbitlang/core/debug",
   "moonbitstack/moonopt/spec",
 }
 
 // Values
+pub fn clique_cut(ArrayView[Int32], Array[Array[Bool]], ArrayView[Double], tol? : Double) -> LinearCut?
+
+pub fn cover_cut(ArrayView[Int32], ArrayView[Double], Double, ArrayView[Double], tol? : Double) -> LinearCut?
+
+pub fn feasibility_pump(@spec.OptModel, max_iters? : Int32, tol? : Double) -> @spec.SolveResult?
+
+pub fn filter_diverse(@spec.SolutionPool, min_l1? : Double) -> Array[@spec.SolveResult]
+
+pub fn flow_cover_cut(ArrayView[Int32], ArrayView[Int32], ArrayView[Double], Double, ArrayView[Double], tol? : Double) -> LinearCut?
+
+pub fn gomory_cut(ArrayView[Double], Double, ArrayView[Bool], tol? : Double) -> LinearCut?
+
+pub fn mir_cut(ArrayView[Double], Double, ArrayView[Bool], tol? : Double) -> LinearCut?
+
+pub fn no_rel_dive(@spec.OptModel, max_steps? : Int32, tol? : Double) -> @spec.SolveResult?
+
+pub fn pool_diversity_score(@spec.SolutionPool, ArrayView[Double]) -> Double
+
+pub fn rins_search(@spec.OptModel, ArrayView[Double], ArrayView[Double], max_nodes? : Int32, tol? : Double) -> @spec.SolveResult
+
+pub fn solve_benders(Array[Double], Array[Double], Array[Array[Double]], Array[Double], Array[Array[Double]], Array[Array[Double]], Array[Double], Array[Double], Array[Double], is_int? : Array[Bool], max_iter? : Int32, tol? : Double) -> DecompResult
+
+pub fn solve_dantzig_wolfe(Array[Double], Array[(Double, Array[Double])], (Array[Double]) -> (Double, Array[Double])?, max_iter? : Int32, tol? : Double) -> @spec.SolveResult
+
+pub fn solve_logic_benders(@spec.OptModel, (Array[Double]) -> Result[Double, (Array[(Int32, Double)], @spec.RelOp, Double)], max_iter? : Int32, tol? : Double) -> @spec.SolveResult
+
 pub fn solve_minlp_oa(@spec.OptModel, (Array[Double]) -> (Double, Array[Double], Array[Double]), max_iters? : Int32, max_nodes? : Int32, tol? : Double) -> @spec.SolveResult
 
 pub fn solve_mip(@spec.OptModel, max_nodes? : Int32, tol? : Double) -> @spec.SolveResult
@@ -15,6 +42,41 @@ pub fn solve_mip_pool(@spec.OptModel, max_solutions? : Int32, max_nodes? : Int32
 // Errors
 
 // Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) enum CutKind {
+  Gomory
+  Mir
+  Cover
+  Clique
+  FlowCover
+}
+
+#derive(@debug.Debug)
+pub(all) struct DecompResult {
+  status : @spec.OptStatus
+  objective : Double
+  x : Array[Double]
+  y : Array[Double]
+  cuts : Int32
+  iterations : Int32
+}
+
+#derive(@debug.Debug)
+pub(all) struct LinearCut {
+  kind : CutKind
+  terms : Array[(Int32, Double)]
+  rhs : Double
+}
+
+pub struct PseudocostTable {
+  up_sum : Array[Double]
+  up_cnt : Array[Int32]
+  down_sum : Array[Double]
+  down_cnt : Array[Int32]
+}
+pub fn PseudocostTable::new(Int32) -> Self
+pub fn PseudocostTable::record(Self, Int32, Bool, Double, Double) -> Unit
+pub fn PseudocostTable::score(Self, Int32, Double) -> Double
 
 // Type aliases
 
