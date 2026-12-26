@@ -1,6 +1,6 @@
 name = "moonbitstack/moonopt"
 
-version = "0.2.3"
+version = "0.2.4"
 
 readme = "README.md"
 
@@ -32,18 +32,18 @@ description = "Mathematical optimization, conic/IPM/ADMM/SDP/NLP/MIP/CP solvers,
 source = "src"
 
 import {
-  "moonbitstack/moonvec@0.2.6",
-  "moonbitstack/moonnum@0.5.0",
-  "moonbitstack/moonmath@0.5.0",
-  "moonbitstack/moonstl@0.7.1",
-  "moonbitstack/moonrand@0.3.1",
+  "moonbitstack/moonvec@0.2.7",
+  "moonbitstack/moonnum@0.6.1",
+  "moonbitstack/moonmath@0.5.1",
+  "moonbitstack/moonstl@0.7.2",
+  "moonbitstack/moonrand@0.4.0",
   "moonbitstack/moonknob@0.4.0",
-  "moonbitstack/moondask@0.1.7",
-  "moonbitstack/moonast@0.4.0",
-  "moonbitstack/moonsmt@0.1.6",
-  "moonbitstack/moongraph@0.4.1",
-  "moonbitstack/moonzip@0.7.1",
-  "moonbitstack/mooncli@0.2.1",
-  "moonbitstack/moonsym@0.1.6",
-  "moonbitstack/moontile@0.1.6",
+  "moonbitstack/moondask@0.1.8",
+  "moonbitstack/moonast@0.5.0",
+  "moonbitstack/moonsmt@0.1.7",
+  "moonbitstack/moongraph@0.4.2",
+  "moonbitstack/moonzip@0.8.1",
+  "moonbitstack/mooncli@0.3.0",
+  "moonbitstack/moonsym@0.1.7",
+  "moonbitstack/moontile@0.1.7",
 }
