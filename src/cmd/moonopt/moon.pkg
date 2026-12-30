@@ -1,7 +1,8 @@
 import {
+  "moonbitstack/mooncli",
   "moonbitstack/moonopt" @lib,
-  "moonbitstack/moonopt/spec",
   "moonbitstack/moonopt/form",
+  "moonbitstack/moonopt/spec",
   "moonbitstack/moonopt/verify",
 }
 

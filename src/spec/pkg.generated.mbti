@@ -3,6 +3,8 @@ package "moonbitstack/moonopt/spec"
 
 import {
   "moonbitlang/core/debug",
+  "moonbitstack/moonknob",
+  "moonbitstack/moonward",
 }
 
 // Values
@@ -15,7 +17,9 @@ pub(all) suberror Refused {
   NonConvex(String)
   NumericalFailure(String)
 }
+pub fn Refused::error_class(Self) -> @moonward.ErrorClass
 pub fn Refused::message(Self) -> String
+pub impl @moonward.ErrorClassified for Refused
 
 // Types and methods
 pub(all) struct Events {
@@ -199,6 +203,32 @@ pub(all) struct SolveResult {
 }
 
 #derive(Eq, @debug.Debug)
+pub(all) struct SolverConfig {
+  primal_tol : Double
+  dual_tol : Double
+  gap_tol : Double
+  max_iter : Int32
+  max_nodes : Int32
+  budget : Int32
+  presolve : Bool
+  verify_escalate : Bool
+  deterministic : Bool
+}
+pub fn SolverConfig::preset(SolverPreset) -> Self
+#callsite(autofill(loc))
+pub fn SolverConfig::resolve(preset? : SolverPreset, config? : Self, primal_tol? : Double, dual_tol? : Double, gap_tol? : Double, max_iter? : Int32, max_nodes? : Int32, budget? : Int32, presolve? : Bool, verify_escalate? : Bool, deterministic? : Bool, wins? : @moonknob.Wins, loc~ : SourceLoc) -> Self
+pub fn SolverConfig::to_options(Self) -> SolveOptions
+pub impl @moonknob.Mergeable for SolverConfig
+
+#derive(Eq, @debug.Debug)
+pub(all) enum SolverPreset {
+  Fast
+  Balanced
+  Accurate
+  Deterministic
+}
+
+#derive(Eq, @debug.Debug)
 pub(all) struct SosConstraint {
   name : String
   kind : SosKind
@@ -211,6 +241,20 @@ pub(all) enum SosKind {
   Sos1
   Sos2
 }
+
+pub struct Study {
+  name : String
+  sense : Sense
+  trials : Array[Trial]
+  mut next_id : Int32
+  seed : UInt64
+  optimizer : &AskTellOptimizer?
+  scheduler : &MultiFidelityScheduler?
+}
+pub fn Study::best_trial(Self) -> Trial?
+pub fn Study::history(Self) -> ArrayView[Trial]
+pub fn Study::new(name? : String, sense? : Sense, seed? : UInt64, optimizer? : &AskTellOptimizer, scheduler? : &MultiFidelityScheduler) -> Self
+pub fn Study::optimize(Self, Int32, (TrialCtx) -> Double raise Refused) -> Trial?
 
 #derive(Eq, @debug.Debug)
 pub(all) enum Termination {
@@ -244,6 +288,21 @@ pub(all) struct Trial {
 pub fn Trial::complete(Int32, Map[String, Double], Array[Double], constraints? : Array[Double], fidelity? : Double) -> Self
 pub fn Trial::is_feasible(Self) -> Bool
 pub fn Trial::primary_value(Self) -> Double
+
+pub struct TrialCtx {
+  id : Int32
+  params : Map[String, Double]
+  mut state : TrialState
+  mut last_step : Double
+  mut last_value : Double
+  mut rng : UInt64
+  scheduler : &MultiFidelityScheduler?
+}
+pub fn TrialCtx::report(Self, Double, Double) -> Unit
+pub fn TrialCtx::should_prune(Self) -> Bool
+pub fn TrialCtx::suggest_categorical(Self, String, Array[String]) -> String raise Refused
+pub fn TrialCtx::suggest_float(Self, String, Double, Double, log_scale? : Bool) -> Double raise Refused
+pub fn TrialCtx::suggest_int(Self, String, Int32, Int32, log_scale? : Bool) -> Int32 raise Refused
 
 #derive(Eq, @debug.Debug)
 pub(all) enum TrialState {

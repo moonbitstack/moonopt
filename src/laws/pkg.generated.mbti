@@ -10,13 +10,27 @@ pub fn law_branch_partition_covers(Int32, Int32, Int32) -> Bool
 
 pub fn law_duality_gap_nonneg(Int32, Int32) -> Bool
 
+pub fn law_forrest_tomlin_dim_preserved(Int32, Int32) -> Int32
+
+pub fn law_hsde_tau_kappa_mutex(Int32, Int32) -> Bool
+
+pub fn law_hyperband_budget_bounded(Int32) -> Int32
+
+pub fn law_moead_weight_sum_bounded(Int32, Int32, Int32) -> Bool
+
 pub fn law_relu_bigm_bounds(Int32, Int32) -> Bool
 
 pub fn law_ruiz_scale_iters_bounded(Int32, Int32) -> Int32
 
 pub fn law_slack_complementarity(Int32, Int32, Int32) -> Bool
 
+pub fn law_solver_config_idempotent(Int32, Bool, Int32) -> Int32
+
 pub fn law_step_clamped(Int32, Int32) -> Bool
+
+pub fn law_tr_ncg_radius_positive(Int32, Int32) -> Int32
+
+pub fn law_turbo_radius_bounded(Int32, Int32, Int32) -> Int32
 
 pub fn law_work_budget_nonneg(Int32, Int32) -> Int32
 

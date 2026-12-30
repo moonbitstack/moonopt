@@ -15,6 +15,8 @@ pub fn diagnose_stall(Double, Double, Double, Double, Double, Double) -> StallKi
 
 pub fn gondzio_correct_target(ArrayView[Double], ArrayView[Double], ArrayView[Double], ArrayView[Double], Double, beta_min? : Double, beta_max? : Double) -> Array[Double]
 
+pub fn solve_conic_hsde(ConicProblem, max_iter? : Int32, tol? : Double) -> HsdeResult
+
 pub fn solve_conic_ipm(ConicProblem, max_iter? : Int32, tol? : Double) -> ConicResult
 
 pub fn solve_lp_ipm(@spec.OptModel, direction? : DirectionKind, max_iter? : Int32, tol? : Double) -> @spec.SolveResult
@@ -66,6 +68,19 @@ pub(all) struct GondzioConfig {
   max_corrections : Int32
 }
 pub fn GondzioConfig::default() -> Self
+
+#derive(@debug.Debug)
+pub(all) struct HsdeResult {
+  status : @spec.OptStatus
+  objective : Double
+  x : Array[Double]
+  z : Array[Double]
+  s : Array[Double]
+  tau : Double
+  kappa : Double
+  iterations : Int32
+  duality_gap : Double
+}
 
 #derive(Eq, @debug.Debug)
 pub(all) enum StallKind {

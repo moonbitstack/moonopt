@@ -4,6 +4,7 @@ package "moonbitstack/moonopt/bo"
 import {
   "moonbitlang/core/debug",
   "moonbitstack/moonopt/spec",
+  "moonbitstack/moonrand/key",
 }
 
 // Values
@@ -74,6 +75,17 @@ pub struct GpEiOptimizer {
 }
 pub fn GpEiOptimizer::new(@spec.SearchSpace, n_startup? : Int32, n_candidates? : Int32, xi? : Double, seed? : UInt64) -> Self
 pub impl @spec.AskTellOptimizer for GpEiOptimizer
+
+pub struct HyperbandScheduler {
+  max_resource : Double
+  eta : Double
+  s_max : Int32
+  rungs : Array[Double]
+  rung_scores : Map[Int32, Array[Double]]
+}
+pub fn HyperbandScheduler::bracket_config(Self, Int32) -> (Int32, Double)
+pub fn HyperbandScheduler::new(max_resource~ : Double, eta? : Double) -> Self
+pub impl @spec.MultiFidelityScheduler for HyperbandScheduler
 
 #derive(Eq, @debug.Debug)
 pub(all) struct Matern32Kernel {
@@ -184,6 +196,25 @@ pub struct TpeOptimizer {
 }
 pub fn TpeOptimizer::new(@spec.SearchSpace, gamma? : Double, n_startup? : Int32, n_candidates? : Int32, seed? : UInt64) -> Self
 pub impl @spec.AskTellOptimizer for TpeOptimizer
+
+pub struct TurboOptimizer {
+  space : @spec.SearchSpace
+  mut length : Double
+  length_min : Double
+  length_max : Double
+  mut success_count : Int32
+  mut fail_count : Int32
+  success_tol : Int32
+  fail_tol : Int32
+  n_init : Int32
+  mut next_id : Int32
+  rng : @key.Key
+  mut rng_idx : UInt64
+  history : Array[@spec.Trial]
+}
+pub fn TurboOptimizer::new(@spec.SearchSpace, seed? : UInt64, n_init? : Int32, length_init? : Double, length_min? : Double, length_max? : Double, success_tol? : Int32, fail_tol? : Int32) -> Self
+pub fn TurboOptimizer::trust_length(Self) -> Double
+pub impl @spec.AskTellOptimizer for TurboOptimizer
 
 // Type aliases
 

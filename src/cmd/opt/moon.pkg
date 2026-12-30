@@ -1,4 +1,5 @@
 import {
+  "moonbitstack/moonast",
   "moonbitstack/moonopt/form",
   "moonbitstack/moonopt/spec",
 }

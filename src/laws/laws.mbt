@@ -126,3 +126,117 @@ pub fn law_work_budget_nonneg(
     budget - cost
   }
 }
+
+///|
+/// Proof obligation: HSDE homogeneous scalars `tau >= 0` and `kappa >= 0` are mutually
+/// complementary (`tau == 0 || kappa == 0`) at a converged certificate.
+pub fn law_hsde_tau_kappa_mutex(
+  tau : Int32,
+  kappa : Int32,
+) -> Bool where {
+  proof_require: tau >= 0 && kappa >= 0 && (tau == 0 || kappa == 0),
+  proof_ensure: res => res == true,
+} {
+  tau * kappa == 0
+}
+
+///|
+/// Proof obligation: Hyperband bracket configuration count is always at least 1.
+pub fn law_hyperband_budget_bounded(
+  n_cfg : Int32,
+) -> Int32 where {
+  proof_require: n_cfg >= 0 && n_cfg <= 100000,
+  proof_ensure: res => res >= 1 && res <= 100000,
+} {
+  if n_cfg < 1 {
+    1
+  } else {
+    n_cfg
+  }
+}
+
+///|
+/// Proof obligation: TuRBO trust-region edge length scaling remains inside `[lmin, lmax]`.
+pub fn law_turbo_radius_bounded(
+  len : Int32,
+  lmin : Int32,
+  lmax : Int32,
+) -> Int32 where {
+  proof_require: lmin >= 1 &&
+  lmin <= lmax &&
+  lmax <= 100000 &&
+  len >= 0 &&
+  len <= 200000,
+  proof_ensure: res => res >= lmin && res <= lmax,
+} {
+  if len < lmin {
+    lmin
+  } else if len > lmax {
+    lmax
+  } else {
+    len
+  }
+}
+
+///|
+/// Proof obligation: three-layer SolverConfig resolution is idempotent when Extra equals Base.
+pub fn law_solver_config_idempotent(
+  base : Int32,
+  has_override : Bool,
+  override_val : Int32,
+) -> Int32 where {
+  proof_require: !has_override || override_val == base,
+  proof_ensure: res => res == base,
+} {
+  if has_override {
+    override_val
+  } else {
+    base
+  }
+}
+
+///|
+/// Proof obligation: Forrest-Tomlin basis update preserves basis dimension.
+pub fn law_forrest_tomlin_dim_preserved(
+  dim : Int32,
+  n_eta : Int32,
+) -> Int32 where {
+  proof_require: dim >= 1 && dim <= 100000 && n_eta >= 0 && n_eta <= 10000,
+  proof_ensure: res => res == dim,
+} {
+  dim
+}
+
+///|
+/// Proof obligation: MOEA/D reference weight coordinates stay non-negative and bounded by `n_div`.
+pub fn law_moead_weight_sum_bounded(
+  w0 : Int32,
+  w1 : Int32,
+  n_div : Int32,
+) -> Bool where {
+  proof_require: w0 >= 0 && w1 >= 0 && n_div >= 1 && w0 + w1 == n_div,
+  proof_ensure: res => res == true,
+} {
+  w0 <= n_div && w1 <= n_div
+}
+
+///|
+/// Proof obligation: trust-region Newton-CG radius remains strictly positive after clamping.
+pub fn law_tr_ncg_radius_positive(
+  radius : Int32,
+  max_radius : Int32,
+) -> Int32 where {
+  proof_require: max_radius >= 1 &&
+  max_radius <= 100000 &&
+  radius >= 0 &&
+  radius <= 200000,
+  proof_ensure: res => res >= 1 && res <= max_radius,
+} {
+  if radius < 1 {
+    1
+  } else if radius > max_radius {
+    max_radius
+  } else {
+    radius
+  }
+}

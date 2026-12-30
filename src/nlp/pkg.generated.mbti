@@ -22,7 +22,11 @@ pub fn solve_nlp_filter_ipm((Array[Double]) -> Double, (Array[Double]) -> Array[
 
 pub fn solve_nlp_sqp((Array[Double]) -> Double, (Array[Double]) -> Array[Double], Array[(Array[Double]) -> Double], Array[(Array[Double]) -> Array[Double]], Array[(Array[Double]) -> Double], Array[(Array[Double]) -> Array[Double]], Array[Double], Array[Double], Array[Double], max_iter? : Int32, tol? : Double) -> @spec.SolveResult
 
+pub fn solve_sparse_lm((Array[Double]) -> Array[Double], (Array[Double]) -> Array[(Int32, Int32, Double)], Array[Double], max_iter? : Int32, tol? : Double, lambda_init? : Double) -> @spec.SolveResult
+
 pub fn solve_symbolic_nlp(@expr.SymArena, @expr.ExprId, Array[String], Array[Double], max_iter? : Int32, tol? : Double) -> @spec.SolveResult
+
+pub fn solve_tr_ncg((Array[Double]) -> Double, (Array[Double]) -> Array[Double], (Array[Double], Array[Double]) -> Array[Double], Array[Double], max_iter? : Int32, tol? : Double, init_radius? : Double, max_radius? : Double, eta? : Double) -> @spec.SolveResult
 
 // Errors
 

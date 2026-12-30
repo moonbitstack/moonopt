@@ -185,3 +185,111 @@ pub fn fanova_importance(
   }
   out
 }
+
+///|
+/// Multi-bracket Hyperband scheduler (`Li et al., JMLR 2018`) balancing exploration across
+/// multiple `(n_configs, initial_resource)` brackets derived from `max_resource` and `eta`.
+pub struct HyperbandScheduler {
+  max_resource : Double
+  eta : Double
+  s_max : Int32
+  rungs : Array[Double]
+  rung_scores : Map[Int32, Array[Double]]
+}
+
+///|
+/// Construct a `HyperbandScheduler` covering brackets `s = s_max .. 0`.
+pub fn HyperbandScheduler::new(
+  max_resource~ : Double,
+  eta~ : Double = 3.0,
+) -> HyperbandScheduler {
+  let ef = if eta >= 2.0 { eta } else { 2.0 }
+  let mr = if max_resource >= 1.0 { max_resource } else { 1.0 }
+  let s_max = (@math.ln(mr) / @math.ln(ef)).floor().to_int()
+  let rungs : Array[Double] = []
+  for s = s_max; s >= 0; s = s - 1 {
+    let r = mr / @math.pow(ef, s.to_double())
+    rungs.push(r)
+  }
+  {
+    max_resource: mr,
+    eta: ef,
+    s_max: if s_max < 0 {
+      0
+    } else {
+      s_max
+    },
+    rungs,
+    rung_scores: Map([]),
+  }
+}
+
+///|
+/// Return `(n_configs, init_resource)` for bracket index `s` in `0 .. s_max`.
+pub fn HyperbandScheduler::bracket_config(
+  self : HyperbandScheduler,
+  s : Int32,
+) -> (Int32, Double) {
+  let sc = if s < 0 { 0 } else if s > self.s_max { self.s_max } else { s }
+  let b_total = (self.s_max + 1).to_double()
+  let n_cfg = (b_total /
+    (sc + 1).to_double() *
+    @math.pow(self.eta, sc.to_double()))
+    .ceil()
+    .to_int()
+  let r_init = self.max_resource / @math.pow(self.eta, sc.to_double())
+  (if n_cfg < 1 { 1 } else { n_cfg }, r_init)
+}
+
+///|
+fn HyperbandScheduler::rung_index(
+  self : HyperbandScheduler,
+  resource : Double,
+) -> Int32 {
+  let mut best = 0
+  for i = 0; i < self.rungs.length(); i = i + 1 {
+    if (resource - self.rungs[i]).abs() < (resource - self.rungs[best]).abs() {
+      best = i
+    }
+  }
+  best
+}
+
+///|
+pub impl @spec.MultiFidelityScheduler for HyperbandScheduler with fn should_prune(
+  self,
+  _trial_id,
+  resource,
+  value,
+) {
+  let idx = self.rung_index(resource)
+  let bucket = match self.rung_scores.get(idx) {
+    Some(arr) => arr
+    None => {
+      let arr : Array[Double] = []
+      self.rung_scores[idx] = arr
+      arr
+    }
+  }
+  bucket.push(value)
+  if bucket.length() < 3 || resource >= self.max_resource {
+    return false
+  }
+  let sorted = bucket.copy()
+  sorted.sort()
+  let keep = @cmp.maximum(1, (sorted.length().to_double() / self.eta).to_int())
+  value > sorted[keep - 1]
+}
+
+///|
+pub impl @spec.MultiFidelityScheduler for HyperbandScheduler with fn next_rung(
+  self,
+  current_resource,
+) {
+  for r in self.rungs {
+    if r > current_resource + 1.0e-9 {
+      return Some(r)
+    }
+  }
+  None
+}

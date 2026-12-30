@@ -7,6 +7,8 @@ import {
 }
 
 // Values
+pub fn solve_conic_admm(Array[Double], Array[Array[Double]], Array[Double], Array[ConicAdmmCone], rho? : Double, alpha? : Double, max_iter? : Int32, tol? : Double) -> ConicAdmmResult
+
 pub fn solve_qp_admm(Array[Array[Double]], Array[Double], Array[Array[Double]], Array[Double], Array[Double], rho? : Double, sigma? : Double, max_iter? : Int32, tol? : Double, warm_x? : Array[Double], warm_y? : Array[Double]) -> AdmmResult
 
 pub fn solve_qp_admm_adaptive(Array[Array[Double]], Array[Double], Array[Array[Double]], Array[Double], Array[Double], rho_init? : Double, sigma? : Double, max_iter? : Int32, tol? : Double, adapt_period? : Int32, warm_x? : Array[Double], warm_y? : Array[Double]) -> AdmmResult
@@ -24,6 +26,28 @@ pub(all) struct AdmmResult {
   iterations : Int32
   primal_res : Double
   dual_res : Double
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum ConicAdmmCone {
+  Zero(Int32)
+  NonNeg(Int32)
+  Soc(Int32)
+  Exp
+  Power(Double)
+}
+
+#derive(@debug.Debug)
+pub(all) struct ConicAdmmResult {
+  status : @spec.OptStatus
+  objective : Double
+  x : Array[Double]
+  y : Array[Double]
+  s : Array[Double]
+  iterations : Int32
+  primal_res : Double
+  dual_res : Double
+  gap : Double
 }
 
 // Type aliases

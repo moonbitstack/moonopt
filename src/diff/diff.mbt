@@ -49,3 +49,35 @@ pub fn qp_kkt_vjp(
   let db = Array::makei(m, fn(i) { -v[i] })
   { dc: u, db, }
 }
+
+///|
+/// Implicit forward sensitivity (JVP) for regularized conic/equality KKT systems
+/// `[H + reg*I, A^T; A, -reg*I] [dx; dlambda] = [-dc; db]`.
+pub fn conic_kkt_jvp(
+  h : Array[Array[Double]],
+  a : Array[Array[Double]],
+  dc : ArrayView[Double],
+  db : ArrayView[Double],
+  reg~ : Double = 1.0e-9,
+) -> KktDiffResult raise @spec.Refused {
+  let neg_dc = Array::makei(dc.length(), fn(i) { -dc[i] })
+  let (dx, dlambda) = @kkt.solve_sid(h, a, neg_dc[:], db, reg~)
+  { dx, dlambda, }
+}
+
+///|
+/// Implicit adjoint sensitivity (VJP) for regularized conic/equality KKT systems,
+/// mapping upstream gradient `grad_x = dL/dx*` back to `(dL/dc, dL/db)`.
+pub fn conic_kkt_vjp(
+  h : Array[Array[Double]],
+  a : Array[Array[Double]],
+  grad_x : ArrayView[Double],
+  reg~ : Double = 1.0e-9,
+) -> KktVjpResult raise @spec.Refused {
+  let m = a.length()
+  let zero_r = Array::make(m, 0.0)
+  let neg_g = Array::makei(grad_x.length(), fn(i) { -grad_x[i] })
+  let (u, v) = @kkt.solve_sid(h, a, neg_g[:], zero_r[:], reg~)
+  let db = Array::makei(m, fn(i) { -v[i] })
+  { dc: u, db, }
+}

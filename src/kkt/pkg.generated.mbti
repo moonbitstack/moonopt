@@ -59,6 +59,7 @@ pub struct SparseKktSolver {
 }
 pub fn SparseKktSolver::analyze(@sparse.Csr, kind? : KktKind, ordering? : @sparse.Ordering, dense_crossover? : Int32, static_reg? : Double) -> Self raise @spec.Refused
 pub fn SparseKktSolver::counts(Self) -> (Int32, Int32)
+pub fn SparseKktSolver::inertia(Self) -> (Int32, Int32)
 pub fn SparseKktSolver::refactor(Self, @sparse.Csr) -> Unit raise @spec.Refused
 pub fn SparseKktSolver::solve(Self, ArrayView[Double]) -> Array[Double] raise @spec.Refused
 pub fn SparseKktSolver::solve_refined(Self, @sparse.Csr, ArrayView[Double], tol? : Double, max_iter? : Int32) -> Array[Double] raise @spec.Refused
