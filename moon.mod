@@ -40,6 +40,7 @@ import {
   "moonbitstack/moonknob@0.5.0",
   "moonbitstack/moondask@0.2.0",
   "moonbitstack/moonast@0.6.0",
+  "moonbitstack/moonjson@0.8.0",
   "moonbitstack/moonsmt@0.2.0",
   "moonbitstack/moongraph@0.5.0",
   "moonbitstack/moonzip@0.9.0",

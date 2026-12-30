@@ -169,7 +169,8 @@ pub fn encode_robust_polyhedral(
 ///|
 fn parse_num_token(raw : String) -> Double raise @spec.Refused {
   let s = raw.trim().to_owned()
-  match (@json.parse(s) catch { _ => Json::null() }) {
+  match
+    (@moonjson.loads(s, flavor=@moonjson.strict) catch { _ => Json::null() }) {
     Number(n, ..) => n
     _ => raise @spec.InvalidParam("expected number, got '\{s}'")
   }
