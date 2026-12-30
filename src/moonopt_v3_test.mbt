@@ -28,7 +28,7 @@ test "study_define_by_run" {
   let (n0, r0) = sched.bracket_config(0)
   assert_true(n0 >= 1 && r0 > 0.0)
   let study = @spec.Study::new(name="quad", seed=7UL, scheduler=sched)
-  let best = study.optimize(16, (ctx) => {
+  let best = study.optimize(16, ctx => {
     let x = ctx.suggest_float("x", -2.0, 2.0)
     let k = ctx.suggest_int("k", 0, 2)
     let _mode = ctx.suggest_categorical("mode", ["a", "b"])
