@@ -137,9 +137,7 @@ test "op23 cp hall conflict, cumulative edge-finding, and unified cp model" {
     }
     None => fail("expected Hall conflict")
   }
-  assert_true(
-    @cp.all_different_hall_conflict([[1, 2], [2, 3], [1, 3]]) is None,
-  )
+  assert_true(@cp.all_different_hall_conflict([[1, 2], [2, 3], [1, 3]]) is None)
   // SCC detects directed 3-cycle
   let sccs = @cp.precedence_sccs(3, [(0, 1), (1, 2), (2, 0)])
   assert_eq(sccs.length(), 1)
