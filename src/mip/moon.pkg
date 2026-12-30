@@ -1,4 +1,6 @@
 import {
+  "moonbitstack/moongraph",
+  "moonbitstack/moongraph/clique",
   "moonbitstack/moonopt/spec",
   "moonbitstack/moonopt/simplex",
 }

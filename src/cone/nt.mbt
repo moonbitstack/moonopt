@@ -54,7 +54,7 @@ pub fn exp_barrier_eval(
   // Component-wise (D^3 f[ds, ds])_i:
   let d3_psi_vec = [
     0.0,
-    1.0 / (y * y) * dy * dy + -2.0 / (z * z) * dy * dz + 1.0 / (z * z) * dz * dz,
+    1.0 / (y * y) * dy * dy - 1.0 / (z * z) * dz * dz,
     -2.0 / (z * z) * dy * dz + 2.0 * y / (z * z * z) * dz * dz,
   ]
   // Actually use direct exact formula for -ln(psi) + -ln(y) + -ln(z):
@@ -109,33 +109,35 @@ pub fn power_barrier_eval(
   let h11 = inv_phi2 * py * py - inv_phi * pyy + a / (y * y)
   let h12 = inv_phi2 * py * pz
   let h22 = inv_phi2 * pz * pz - inv_phi * pzz
-  // 3rd-order directional derivative via symmetric central difference of the exact Hessian.
-  let eps = 1.0e-5
-  let eval_g = fn(
-    tx : Double,
-    ty : Double,
-    tz : Double,
-  ) -> (Double, Double, Double) {
-    let tp = @math.pow(tx, 2.0 * a) * @math.pow(ty, 2.0 * b)
-    let tphi = tp - tz * tz
-    (
-      -(2.0 * a * tp / tx) / tphi - b / tx,
-      -(2.0 * b * tp / ty) / tphi - a / ty,
-      2.0 * tz / tphi,
-    )
-  }
-  let gp = eval_g(x + eps * dx, y + eps * dy, z + eps * dz)
-  let gm = eval_g(x - eps * dx, y - eps * dy, z - eps * dz)
-  let inv_e2 = 1.0 / (eps * eps)
+  let inv_phi3 = inv_phi2 * inv_phi
+  // Exact closed-form 3rd-order directional derivative (D^3 f[ds])[ds]
+  let sx = dx / x
+  let sy = dy / y
+  let d_phi = px * dx + py * dy + pz * dz
+  let q2 = 2.0 * a * (2.0 * a - 1.0) * sx * sx +
+    8.0 * a * b * sx * sy +
+    2.0 * b * (2.0 * b - 1.0) * sy * sy
+  let d2_phi = p * q2 + pzz * dz * dz
+  let hphi_0 = pxx * dx + pxy * dy
+  let hphi_1 = pxy * dx + pyy * dy
+  let hphi_2 = pzz * dz
+  let t0 = px * (q2 - 2.0 * sx * ((2.0 * a - 1.0) * sx + 2.0 * b * sy))
+  let t1 = py * (q2 - 2.0 * sy * (2.0 * a * sx + (2.0 * b - 1.0) * sy))
+  let third_0 = -2.0 * inv_phi3 * d_phi * d_phi * px +
+    inv_phi2 * (d2_phi * px + 2.0 * d_phi * hphi_0) -
+    inv_phi * t0 -
+    2.0 * b * dx * dx / (x * x * x)
+  let third_1 = -2.0 * inv_phi3 * d_phi * d_phi * py +
+    inv_phi2 * (d2_phi * py + 2.0 * d_phi * hphi_1) -
+    inv_phi * t1 -
+    2.0 * a * dy * dy / (y * y * y)
+  let third_2 = -2.0 * inv_phi3 * d_phi * d_phi * pz +
+    inv_phi2 * (d2_phi * pz + 2.0 * d_phi * hphi_2)
   {
     value,
     grad: [g0, g1, g2],
     hess: [[h00, h01, h02], [h01, h11, h12], [h02, h12, h22]],
-    third_order_dir: [
-      (gp.0 - 2.0 * g0 + gm.0) * inv_e2,
-      (gp.1 - 2.0 * g1 + gm.1) * inv_e2,
-      (gp.2 - 2.0 * g2 + gm.2) * inv_e2,
-    ],
+    third_order_dir: [third_0, third_1, third_2],
   }
 }
 

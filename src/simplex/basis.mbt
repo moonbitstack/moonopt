@@ -159,6 +159,54 @@ pub fn ForrestTomlinBasis::ftran(
 }
 
 ///|
+/// Return whether the eta list has reached the periodic refactorization threshold.
+pub fn ForrestTomlinBasis::needs_refactor(
+  self : ForrestTomlinBasis,
+  threshold~ : Int32 = 64,
+) -> Bool {
+  self.etas.length() >= threshold
+}
+
+///|
+/// Clear accumulated eta updates after periodic basis refactorization.
+pub fn ForrestTomlinBasis::clear(self : ForrestTomlinBasis) -> Unit {
+  self.etas.clear()
+}
+
+///|
+/// Variable basis status saved across warm-started dual simplex calls and MIP nodes.
+#derive(Eq, Debug)
+pub(all) enum BasisStatus {
+  Basic
+  AtLower
+  AtUpper
+  Free
+}
+
+///|
+/// Saved simplex basis snapshot enabling O(1) warm-start across bound tightenings.
+#derive(Eq, Debug)
+pub(all) struct SimplexBasis {
+  col_status : Array[BasisStatus]
+  basis : Array[Int32]
+}
+
+///|
+/// Construct a `SimplexBasis` from column statuses and basic row indices.
+pub fn SimplexBasis::new(
+  col_status : Array[BasisStatus],
+  basis : Array[Int32],
+) -> SimplexBasis {
+  { col_status, basis, }
+}
+
+///|
+/// Clone this basis snapshot for an independent child branch-and-bound node.
+pub fn SimplexBasis::copy(self : SimplexBasis) -> SimplexBasis {
+  { col_status: self.col_status.copy(), basis: self.basis.copy(), }
+}
+
+///|
 /// Backward transformation `B^{-T} rhs`.
 pub fn ForrestTomlinBasis::btran(
   self : ForrestTomlinBasis,

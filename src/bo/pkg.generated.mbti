@@ -115,6 +115,20 @@ pub struct MotpeOptimizer {
 pub fn MotpeOptimizer::new(@spec.SearchSpace, gamma? : Double, n_startup? : Int32, n_candidates? : Int32, seed? : UInt64) -> Self
 pub impl @spec.AskTellOptimizer for MotpeOptimizer
 
+pub struct MultivariateTpe {
+  space : @spec.SearchSpace
+  gamma : Double
+  n_startup : Int32
+  n_candidates : Int32
+  group : Bool
+  seed : UInt64
+  trials : Array[@spec.Trial]
+  mut ask_count : Int32
+}
+pub fn MultivariateTpe::ask_batch(Self, batch_size~ : Int32) -> Array[Map[String, Double]]
+pub fn MultivariateTpe::new(@spec.SearchSpace, gamma? : Double, n_startup? : Int32, n_candidates? : Int32, group? : Bool, seed? : UInt64) -> Self
+pub impl @spec.AskTellOptimizer for MultivariateTpe
+
 pub struct ParegoOptimizer {
   inner : GpEiOptimizer
   n_objectives : Int32

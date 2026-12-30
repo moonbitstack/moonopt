@@ -7,9 +7,15 @@ import {
 }
 
 // Values
+pub fn all_different_hall_conflict(Array[Array[Int32]]) -> HallConflict?
+
 pub fn check_int_lin_sat(Array[(String, Int32, Int32)], Array[(Array[(String, Int32)], @spec.RelOp, Int32)]) -> Result[Bool, String]
 
 pub fn check_lcg_int_lin(Array[Int32], Array[Int32], Array[(Array[(Int32, Int32)], Int32)]) -> Bool
+
+pub fn cumulative_edge_finding(Array[IntervalTask], Int32) -> Array[IntervalTask]?
+
+pub fn precedence_sccs(Int32, Array[(Int32, Int32)]) -> Array[Array[Int32]]
 
 pub fn solve_all_different(Array[Array[Int32]]) -> Array[Int32]?
 
@@ -30,6 +36,30 @@ pub fn solve_table(Array[Array[Int32]], Array[Array[Int32]]) -> Array[Int32]?
 // Errors
 
 // Types and methods
+pub struct CpModel {
+  lbs : Array[Int32]
+  ubs : Array[Int32]
+  all_diffs : Array[Array[Int32]]
+  no_overlaps : Array[Array[IntervalTask]]
+  cumulatives : Array[(Array[IntervalTask], Int32)]
+  linear_le : Array[(Array[(Int32, Int32)], Int32)]
+  mut obj_var : Int32
+}
+pub fn CpModel::add_all_different(Self, Array[Int32]) -> Unit
+pub fn CpModel::add_cumulative(Self, Array[IntervalTask], Int32) -> Unit
+pub fn CpModel::add_int_var(Self, Int32, Int32) -> Int32
+pub fn CpModel::add_linear_le(Self, Array[(Int32, Int32)], Int32) -> Unit
+pub fn CpModel::add_no_overlap(Self, Array[IntervalTask]) -> Unit
+pub fn CpModel::minimize_var(Self, Int32) -> Unit
+pub fn CpModel::new() -> Self
+pub fn CpModel::solve(Self, max_tighten? : Int32) -> Bool
+
+#derive(Eq, @debug.Debug)
+pub(all) struct HallConflict {
+  vars : Array[Int32]
+  values : Array[Int32]
+}
+
 #derive(Eq, @debug.Debug)
 pub(all) struct IntervalTask {
   id : Int32

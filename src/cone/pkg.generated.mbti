@@ -40,6 +40,27 @@ pub fn ExpCone::new() -> Self
 pub impl Cone for ExpCone
 
 #derive(Eq, @debug.Debug)
+pub(all) struct L1EpiCone {
+  n : Int32
+}
+pub fn L1EpiCone::new(Int32) -> Self
+pub impl Cone for L1EpiCone
+
+#derive(Eq, @debug.Debug)
+pub(all) struct LinfEpiCone {
+  n : Int32
+}
+pub fn LinfEpiCone::new(Int32) -> Self
+pub impl Cone for LinfEpiCone
+
+#derive(Eq, @debug.Debug)
+pub(all) struct LogDetCone {
+  n : Int32
+}
+pub fn LogDetCone::new(Int32) -> Self
+pub impl Cone for LogDetCone
+
+#derive(Eq, @debug.Debug)
 pub(all) struct NonNegCone {
   n : Int32
 }

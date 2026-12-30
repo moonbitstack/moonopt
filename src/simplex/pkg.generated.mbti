@@ -14,6 +14,8 @@ pub fn lp_ranging(@spec.OptModel, tol? : Double) -> Array[SensitivityRange]
 
 pub fn solve_lp(@spec.OptModel, max_iter? : Int32, tol? : Double) -> @spec.SolveResult
 
+pub fn solve_lp_dual_warm(@spec.OptModel, warm_basis? : SimplexBasis, max_iter? : Int32, tol? : Double) -> (@spec.SolveResult, SimplexBasis)
+
 pub fn solve_lp_exact(@spec.OptModel, max_iter? : Int32) -> ExactSolveResult
 
 pub fn solve_lp_pricing(@spec.OptModel, pricing? : PricingRule, max_iter? : Int32, tol? : Double) -> @spec.SolveResult
@@ -25,6 +27,14 @@ pub fn solve_min_cost_flow(NetworkProblem) -> NetworkResult
 // Errors
 
 // Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) enum BasisStatus {
+  Basic
+  AtLower
+  AtUpper
+  Free
+}
+
 #derive(@debug.Debug)
 pub(all) struct EtaFactor {
   pivot_row : Int32
@@ -46,7 +56,9 @@ pub struct ForrestTomlinBasis {
   etas : Array[EtaFactor]
 }
 pub fn ForrestTomlinBasis::btran(Self, ArrayView[Double]) -> Array[Double]
+pub fn ForrestTomlinBasis::clear(Self) -> Unit
 pub fn ForrestTomlinBasis::ftran(Self, ArrayView[Double]) -> Array[Double]
+pub fn ForrestTomlinBasis::needs_refactor(Self, threshold? : Int32) -> Bool
 pub fn ForrestTomlinBasis::new(Int32) -> Self
 pub fn ForrestTomlinBasis::update(Self, Int32, ArrayView[Double]) -> Unit
 
@@ -86,6 +98,14 @@ pub(all) struct SensitivityRange {
   allow_decrease : Double
   allow_increase : Double
 }
+
+#derive(Eq, @debug.Debug)
+pub(all) struct SimplexBasis {
+  col_status : Array[BasisStatus]
+  basis : Array[Int32]
+}
+pub fn SimplexBasis::copy(Self) -> Self
+pub fn SimplexBasis::new(Array[BasisStatus], Array[Int32]) -> Self
 
 // Type aliases
 

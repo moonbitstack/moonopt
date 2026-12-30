@@ -43,6 +43,7 @@ pub struct CmaEs {
   seed : UInt64
 }
 pub fn CmaEs::minimize(Self, (Array[Double]) -> Double, max_gen? : Int32, tol? : Double, ipop_restarts? : Int32) -> @spec.SolveResult
+pub fn CmaEs::minimize_bipop(Self, (Array[Double]) -> Double, max_gen? : Int32, tol? : Double, bipop_restarts? : Int32, lb? : Array[Double], ub? : Array[Double]) -> @spec.SolveResult
 pub fn CmaEs::new(Array[Double], sigma? : Double, pop_size? : Int32, seed? : UInt64) -> Self
 
 #derive(@debug.Debug)

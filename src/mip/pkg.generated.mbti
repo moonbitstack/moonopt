@@ -11,6 +11,8 @@ pub fn clique_cut(ArrayView[Int32], Array[Array[Bool]], ArrayView[Double], tol? 
 
 pub fn cover_cut(ArrayView[Int32], ArrayView[Double], Double, ArrayView[Double], tol? : Double) -> LinearCut?
 
+pub fn extract_conflict_cliques(@spec.OptModel) -> Array[LinearCut]
+
 pub fn feasibility_pump(@spec.OptModel, max_iters? : Int32, tol? : Double) -> @spec.SolveResult?
 
 pub fn filter_diverse(@spec.SolutionPool, min_l1? : Double) -> Array[@spec.SolveResult]
@@ -36,6 +38,8 @@ pub fn solve_logic_benders(@spec.OptModel, (Array[Double]) -> Result[Double, (Ar
 pub fn solve_minlp_oa(@spec.OptModel, (Array[Double]) -> (Double, Array[Double], Array[Double]), max_iters? : Int32, max_nodes? : Int32, tol? : Double) -> @spec.SolveResult
 
 pub fn solve_mip(@spec.OptModel, max_nodes? : Int32, tol? : Double) -> @spec.SolveResult
+
+pub fn solve_mip_bnc(@spec.OptModel, max_nodes? : Int32, tol? : Double, use_cuts? : Bool, use_heuristics? : Bool) -> @spec.SolveResult
 
 pub fn solve_mip_pool(@spec.OptModel, max_solutions? : Int32, max_nodes? : Int32, tol? : Double) -> @spec.SolutionPool
 

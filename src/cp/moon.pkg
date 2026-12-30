@@ -1,4 +1,7 @@
 import {
+  "moonbitstack/moongraph",
+  "moonbitstack/moongraph/component",
+  "moonbitstack/moongraph/matching",
   "moonbitstack/moonopt/search",
   "moonbitstack/moonopt/spec",
   "moonbitstack/moonsmt",
